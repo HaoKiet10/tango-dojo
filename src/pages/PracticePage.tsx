@@ -7,7 +7,10 @@ import { PageTitle } from "../components/PageTitle";
 import { SettingsControls } from "../components/SettingsControls";
 import { SettingsSheet } from "../components/SettingsSheet";
 import { SettingsSummary } from "../components/SettingsSummary";
+import { GoalBar } from "../components/GoalBar";
+import { GoalReached } from "../components/GoalReached";
 import { StatsLine } from "../components/StatsLine";
+import { goalDays, kanjiOf, loadDays, noonOf, rankFor, recordAnswers, saveDays, streak, type Rank } from "../lib/days";
 import { ITEMS } from "../data/items";
 import { poolFor, remember, type Rand } from "../lib/picker";
 import { dayOf, loadProgress, loadRecent, loadToday, recordAnswer, saveProgress, saveRecent, saveToday, type Settings } from "../lib/progress";
@@ -43,6 +46,8 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
   // Today's running count, kept through refreshes. `day` tells a tab left open past midnight to start over.
   const [session, setSession] = useState(() => ({ ...loadToday(), day: dayOf(Date.now()) }));
   const [answer, setAnswer] = useState<AnswerResult | null>(null);
+  const [days, setDays] = useState(() => loadDays());
+  const [reachedNow, setReachedNow] = useState<{ stamp: string; rankUp?: Rank } | null>(null);
   const answered = useRef<{ at: number } | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [qid, setQid] = useState(0);
@@ -65,6 +70,7 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
   const next = useCallback(() => {
     answered.current = null;
     setAnswer(null);
+    setReachedNow(null);
     setQuestion(makeQuestion());
     setQid(n => n + 1);
   }, [makeQuestion]);
@@ -92,10 +98,17 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
     progressRef.current = p;
     saveProgress(p);
     saveToday({ correct, total, streak }, now);
+    const goal = recordAnswers(days, {
+      now, answered: r.results.length, goal: settings.goal, rand,
+      rightKanji: r.results.filter(x => x.correct).flatMap(x => kanjiOf(x.item)),
+    });
+    setDays(goal.log);
+    saveDays(goal.log);
+    setReachedNow(goal.reached && goal.stamp && !r.skipPanel ? { stamp: goal.stamp, rankUp: goal.rankUp } : null);
     setSession({ correct, total, streak, day });
     speak(r.speakText ?? r.results[0]?.item.reading ?? "", settings.sound);
     if (r.skipPanel) next(); else setAnswer(r);
-  }, [session, settings.sound, next]);
+  }, [session, settings.sound, settings.goal, days, rand, next]);
 
   useEffect(() => {
     if (!answer) return;
@@ -138,6 +151,9 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
       </SettingsSheet>
       <div className="hidden sm:block"><SettingsControls settings={settings} onChange={onSettings} /></div>
 
+      <GoalBar record={days.find(d => d.day === session.day)} goal={settings.goal}
+        streak={streak(days, noonOf(session.day))} rank={rankFor(goalDays(days))} />
+
       <section data-testid="question" className="mt-3 rounded-card border border-line bg-surface p-4 sm:p-6">
         <span data-testid="mode-tag" className="inline-block rounded-full bg-active px-2.5 py-0.5 text-xs text-muted">
           {settings.mode === "mixed" ? "Hỗn hợp · " : ""}{label.vi} · {label.ja}
@@ -156,6 +172,7 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
 
       {answer && (
         <AnswerPanel correct={allRight} onNext={next}>
+          {reachedNow && <GoalReached stamp={reachedNow.stamp} rankUp={reachedNow.rankUp} />}
           {answer.summary === "match"
             ? <MatchSummary results={answer.results} />
             : <Explanation item={answer.results[0].item} kanjiFirst={isKanjiFirst(question)} example={question.example} />}

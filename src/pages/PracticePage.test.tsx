@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DEFAULT_SETTINGS, loadProgress, type Settings } from "../lib/progress";
 import { seeded } from "../test/seeded";
@@ -126,4 +126,56 @@ test("after a refresh the word just shown doesn't come straight back", () => {
   first.unmount();
   renderPractice({ mode: "choice" }, 5);                 // same random seed: without the saved memory it repeats
   expect(screen.getByTestId("question").textContent).not.toBe(before);
+});
+
+describe("daily goal", () => {
+  const giveUpAndNext = async () => {
+    await userEvent.click(screen.getByTestId("idk-button"));
+    await new Promise(r => setTimeout(r, 320));
+    await userEvent.click(screen.getByTestId("next-button"));
+  };
+
+  test("the goal bar counts answers toward the goal", async () => {
+    renderPractice({ mode: "choice", goal: 10 });
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Mục tiêu 0 / 10");
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("🔥 0 ngày");
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Chưa có cấp");
+    await userEvent.click(screen.getByTestId("idk-button"));
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Mục tiêu 1 / 10");
+  });
+
+  test("reaching the goal stamps the day once, names the new rank, and still waits for Next", async () => {
+    const first = renderPractice({ mode: "choice", goal: 10 });
+    for (let i = 0; i < 9; i++) {
+      await giveUpAndNext();
+      expect(screen.queryByTestId("goal-reached")).not.toBeInTheDocument();
+    }
+    await userEvent.click(screen.getByTestId("idk-button"));
+    const card = screen.getByTestId("goal-reached");
+    expect(card).toHaveTextContent("道");                         // nothing answered right today
+    expect(card).toHaveTextContent("Đạt mục tiêu hôm nay! · 今日の目標達成");
+    expect(card).toHaveTextContent("Lên 10級 (cấp 10)!");
+    expect(screen.getByTestId("next-button")).toBeInTheDocument();
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Đạt mục tiêu");
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("🔥 1 ngày");
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("10級");
+    await new Promise(r => setTimeout(r, 320));
+    await userEvent.click(screen.getByTestId("next-button"));
+    await userEvent.click(screen.getByTestId("idk-button"));
+    expect(screen.queryByTestId("goal-reached")).not.toBeInTheDocument();
+    first.unmount();
+    renderPractice({ mode: "choice", goal: 10 });
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Đạt mục tiêu");
+    expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toHaveTextContent("道");
+  });
+
+  test("flashcards reaching the goal show the stamp in the goal bar", async () => {
+    renderPractice({ mode: "cards", goal: 10 });
+    for (let i = 0; i < 10; i++) {
+      await userEvent.click(screen.getByTestId("flip-card"));
+      await userEvent.click(screen.getByTestId("rate-again"));
+    }
+    expect(screen.queryByTestId("goal-reached")).not.toBeInTheDocument();
+    expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toBeInTheDocument();
+  });
 });

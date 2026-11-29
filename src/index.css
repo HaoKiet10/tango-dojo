@@ -41,3 +41,8 @@ body { background: var(--ground); color: var(--ink); font-family: var(--font-san
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* The goal stamp presses on once. */
+@keyframes stamp-in { from { transform: scale(1.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.stamp-in { animation: stamp-in 350ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .stamp-in { animation: none; } }

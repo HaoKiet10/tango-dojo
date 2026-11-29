@@ -15,6 +15,8 @@ const DAYS_KEY = "tango-dojo:days";
 
 const toDate = (day: string) => { const [y, m, d] = day.split("-").map(Number); return new Date(y, m - 1, d); };
 const shift = (day: string, by: number) => { const d = toDate(day); d.setDate(d.getDate() + by); return dayOf(d.getTime()); };
+/** Noon of a day, as a time: lets the page work from its stored day without reading the clock while rendering. */
+export const noonOf = (day: string): number => toDate(day).getTime() + 12 * 3600 * 1000;
 const byDate = (a: DayRecord, b: DayRecord) => toDate(a.day).getTime() - toDate(b.day).getTime();
 
 export function loadDays(storage: Storage | undefined = store()): DayRecord[] {
