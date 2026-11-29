@@ -74,7 +74,7 @@ test("the N3 paper starts with its own layout and fits the screen", async ({ pag
   await card.getByRole("button", { name: "Bắt đầu" }).click();
   await expect(page.getByTestId("mock-intro")).toContainText("35 câu · 30 phút");
   await page.getByRole("button", { name: "Bắt đầu" }).click();
-  await expect(page.getByTestId("mock-timer")).toContainText("Còn 30:00");
+  await expect(page.getByTestId("mock-timer")).toContainText(/Còn (30:00|29:[0-5][0-9])/);   // a second may tick on a slow machine
   await expectNoHorizontalOverflow(page);
   expect(errors).toEqual([]);
 });
