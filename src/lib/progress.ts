@@ -1,11 +1,11 @@
 import type { Deck } from "../data/types";
-import { GAP, LEARNED_MIN_RIGHT, LEARNED_RIGHT_PER_MISS } from "./tuning";
+import { DEFAULT_GOAL, GAP, GOAL_CHOICES, LEARNED_MIN_RIGHT, LEARNED_RIGHT_PER_MISS } from "./tuning";
 
 export interface ItemRecord { right: number; wrong: number; lastSeen: number }
 export interface Progress { version: 1; items: Record<string, ItemRecord>; bestStreak: number }
 export type LevelFilter = "5" | "4" | "3" | "both";
 export type Mode = "mixed" | "choice" | "match" | "type" | "spell" | "fill" | "cards" | "grammar" | "order";
-export interface Settings { deck: Deck; level: LevelFilter; mode: Mode; sound: boolean }
+export interface Settings { deck: Deck; level: LevelFilter; mode: Mode; sound: boolean; /** answers a day */ goal: number }
 
 const PROGRESS_KEY = "tango-dojo:v1";
 const SETTINGS_KEY = "tango-dojo:settings";
@@ -13,7 +13,7 @@ const DECKS: readonly Deck[] = ["kanji", "vocab", "grammar"];
 const LEVELS: readonly LevelFilter[] = ["5", "4", "3", "both"];
 const MODES: readonly Mode[] = ["mixed", "choice", "match", "type", "spell", "fill", "cards", "grammar", "order"];
 
-export const DEFAULT_SETTINGS: Settings = { deck: "vocab", level: "4", mode: "mixed", sound: true };
+export const DEFAULT_SETTINGS: Settings = { deck: "vocab", level: "4", mode: "mixed", sound: true, goal: DEFAULT_GOAL };
 
 export const emptyProgress = (): Progress => ({ version: 1, items: {}, bestStreak: 0 });
 
@@ -68,6 +68,7 @@ export function loadSettings(storage: Storage | undefined = store()): Settings {
   if (LEVELS.includes(d.level as LevelFilter)) s.level = d.level as LevelFilter;
   if (MODES.includes(d.mode as Mode)) s.mode = d.mode as Mode;
   if (typeof d.sound === "boolean") s.sound = d.sound;
+  if ((GOAL_CHOICES as readonly unknown[]).includes(d.goal)) s.goal = d.goal as number;
   return s;
 }
 

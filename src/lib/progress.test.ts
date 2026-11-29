@@ -52,7 +52,7 @@ test("loadSettings drops invalid values", () => {
     .toEqual({ ...DEFAULT_SETTINGS, level: "3", mode: "fill" });
 });
 
-test("defaults", () => expect(DEFAULT_SETTINGS).toEqual({ deck: "vocab", level: "4", mode: "mixed", sound: true }));
+test("defaults", () => expect(DEFAULT_SETTINGS).toEqual({ deck: "vocab", level: "4", mode: "mixed", sound: true, goal: 20 }));
 
 test("loadSettings keeps a grammar deck and its modes", () => {
   const s = new Map<string, string>([["tango-dojo:settings", JSON.stringify({ deck: "grammar", level: "5", mode: "order", sound: true })]]);
@@ -82,4 +82,14 @@ test("the last questions are kept per deck and level", () => {
   expect(loadRecent("kanji", "4", s)).toEqual([]);
   s.setItem("tango-dojo:recent", "{oops");
   expect(loadRecent("vocab", "4", s)).toEqual([]);
+});
+
+test("the daily goal loads only as one of the offered choices", () => {
+  const s = fake(null);
+  saveSettings({ ...DEFAULT_SETTINGS, goal: 40 }, s);
+  expect(loadSettings(s).goal).toBe(40);
+  for (const goal of [7, "x", undefined]) {
+    s.setItem("tango-dojo:settings", JSON.stringify({ ...DEFAULT_SETTINGS, goal }));
+    expect(loadSettings(s).goal).toBe(20);
+  }
 });

@@ -1,5 +1,6 @@
 import type { Mode, Settings } from "../lib/progress";
 import { availableModes } from "../lib/question";
+import { GOAL_CHOICES } from "../lib/tuning";
 import { Segmented } from "./Segmented";
 import { DECK_LABELS, LEVEL_LABELS, MODE_LABELS } from "./labels";
 
@@ -16,6 +17,8 @@ export function SettingsControls({ settings, onChange }: { settings: Settings; o
         options={(["kanji", "vocab", "grammar"] as const).map(v => ({ value: v, text: DECK_LABELS[v].full }))} />
       <Segmented label="Cấp độ" value={settings.level} onChange={level => onChange({ level })}
         options={levelsFor(settings.deck).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
+      <Segmented label="Mục tiêu mỗi ngày" value={String(settings.goal)} onChange={g => onChange({ goal: Number(g) })}
+        options={GOAL_CHOICES.map(g => ({ value: String(g), text: `${g} câu` }))} />
       <div className="min-w-0 sm:order-last sm:basis-full">
         <Segmented label="Dạng bài" value={settings.mode} onChange={mode => onChange({ mode })} grid
           options={modesFor(settings.deck).map(v => ({ value: v, text: MODE_LABELS[v].vi }))} />
