@@ -11,7 +11,7 @@ import { MOCK_PAPERS } from "../data/mock";
 import type { MockPaper } from "../data/mock/types";
 import { loadDays, recordAnswers, saveDays, type Rank } from "../lib/days";
 import {
-  addResult, allAnswers, choose, clearAttempt, endSection, expireIfDue, isFinished, loadAttempt, loadResults, moveTo,
+  addResult, allAnswers, choose, clearAttempt, endSection, expireIfDue, fitsPaper, isFinished, loadAttempt, loadResults, moveTo,
   newAttempt, saveAttempt, score, startSection, timeLeft, toggleFlag, type Attempt, type Choice, type MockResult,
 } from "../lib/mock";
 import { questionsOf } from "../lib/mockLayout";
@@ -29,7 +29,8 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
   const [gridOpen, setGridOpen] = useState(false);
   const [goalMsg, setGoalMsg] = useState<{ stamp: string; rankUp?: Rank } | null>(null);
   const [results, setResults] = useState(() => loadResults());
-  const paper = attempt && papers.find(p => p.id === attempt.paperId);
+  // A saved attempt that no longer fits its paper (corrupt, or the paper changed) counts as lost: it can be cleared.
+  const paper = attempt && papers.find(p => fitsPaper(attempt, p));
 
   const save = useCallback((a: Attempt | undefined) => { setAttempt(a); if (a) saveAttempt(a); else clearAttempt(); }, []);
 
@@ -104,7 +105,7 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
       if (!window.confirm("Bỏ bài đang làm dở?")) return;
       save(undefined);
     }
-    let a = attempt?.paperId === p.id ? attempt : newAttempt(p);
+    let a = attempt && fitsPaper(attempt, p) ? attempt : newAttempt(p);
     const t = now();
     const after = expireIfDue(a, p, t);
     setGoalMsg(null);
@@ -252,7 +253,7 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
         {papers.map(p => {
           const size = totalOf(p);
           const last = [...results].reverse().find(r => r.paperId === p.id);
-          const inProgress = attempt?.paperId === p.id;
+          const inProgress = !!attempt && fitsPaper(attempt, p);
           return (
             <div key={p.id} className="rounded-card border border-line bg-surface p-4">
               <b className="font-semibold">{p.title}</b>

@@ -100,3 +100,13 @@ test("an attempt for a paper that no longer exists can be cleared", async () => 
   await userEvent.click(screen.getByRole("button", { name: "Xóa" }));
   expect(screen.getByTestId("mock-list")).not.toHaveTextContent("Đề đã bị thay");
 });
+
+test("an attempt that doesn't fit its paper (corrupt or changed) is offered for clearing, not stuck", async () => {
+  localStorage.setItem("tango-dojo:mock-attempt", JSON.stringify({ paperId: "test-1", current: 2,
+    sections: [{ answers: {}, flags: [], position: 0 }, { answers: {}, flags: [], position: 0 }] }));
+  show();
+  expect(screen.getByTestId("mock-list")).toHaveTextContent("Đề đã bị thay");
+  await userEvent.click(screen.getByRole("button", { name: "Xóa" }));
+  await userEvent.click(within(screen.getByTestId("mock-list")).getByRole("button", { name: "Bắt đầu" }));
+  expect(screen.getByTestId("mock-intro")).toBeInTheDocument();
+});

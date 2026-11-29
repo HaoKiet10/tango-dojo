@@ -60,6 +60,10 @@ const emptySection = (): SectionState => ({ answers: {}, flags: [], position: 0 
 const withSection = (a: Attempt, f: (s: SectionState) => SectionState): Attempt =>
   ({ ...a, sections: a.sections.map((s, i) => (i === a.current ? f(s) : s)) });
 
+/** An attempt can only run on the paper it was made for, with the same sections; anything else is stale. */
+export const fitsPaper = (a: Attempt, paper: MockPaper): boolean =>
+  a.paperId === paper.id && a.sections.length === paper.sections.length && Number.isInteger(a.current) && a.current >= 0 && a.current < paper.sections.length;
+
 export const newAttempt = (paper: MockPaper): Attempt => ({ paperId: paper.id, current: 0, sections: paper.sections.map(emptySection) });
 
 export const startSection = (a: Attempt, now: number): Attempt =>
