@@ -37,13 +37,17 @@ test("opening the sheet and choosing N3 updates summary and storage", async () =
   expect(dialog().getByRole("button", { name: "N3" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("fill is disabled for kanji with a reason", async () => {
+test("practice types a deck doesn't have are not shown", async () => {
   render(<Harness />);
   await userEvent.click(summary());
+  const modes = () => within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Điền chỗ trống", "Thẻ ghi nhớ"]);
   await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
-  const fill = dialog().getByRole("button", { name: "Điền chỗ trống" });
-  expect(fill).toBeDisabled();
-  expect(fill).toHaveAttribute("title", "Điền chỗ trống chỉ dùng cho từ vựng");
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Thẻ ghi nhớ"]);
+  await userEvent.click(dialog().getByRole("button", { name: "Ngữ pháp 文法" }));
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Chọn ngữ pháp", "Sắp xếp câu"]);
+  expect(dialog().getAllByRole("button").filter(b => (b as HTMLButtonElement).disabled)).toEqual([]);
+  expect(dialog().queryByText(/chỉ dùng|không dùng/i)).not.toBeInTheDocument();
 });
 
 test("switching to kanji while on fill falls back to mixed", async () => {
@@ -73,24 +77,18 @@ test("Escape and Xong close the sheet", async () => {
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
 
-test("the reason fill is unavailable is visible text, not only a tooltip", async () => {
-  render(<Harness />);
-  await userEvent.click(summary());
-  await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
-  expect(dialog().getByText("Điền chỗ trống chỉ dùng cho từ vựng")).toBeVisible();
-});
 
-test("N5 is kanji-only: disabled for vocab, and switching to vocab from N5 falls back to N4", async () => {
+test("N5 is not shown for vocab, and switching to vocab from N5 falls back to N4", async () => {
   render(<Harness />);
   await userEvent.click(summary());
-  expect(dialog().getByRole("button", { name: "N5" })).toBeDisabled();
-  expect(dialog().getByText("N5 hiện chỉ có kanji")).toBeInTheDocument();
+  expect(dialog().queryByRole("button", { name: "N5" })).not.toBeInTheDocument();
   await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
   await userEvent.click(dialog().getByRole("button", { name: "N5" }));
   expect(summary()).toHaveTextContent("Kanji · N5 · Hỗn hợp");
   await userEvent.click(dialog().getByRole("button", { name: "Từ vựng 語彙" }));
   expect(summary()).toHaveTextContent("Từ vựng · N4 · Hỗn hợp");
   expect(stored()).toMatchObject({ deck: "vocab", level: "4" });
+  expect(dialog().queryByRole("button", { name: "N5" })).not.toBeInTheDocument();
 });
 
 test("a saved vocab + N5 setting loads as N4", () => {
@@ -108,23 +106,15 @@ test("switching to grammar while on Gõ cách đọc falls back to mixed", async
   expect(stored()).toMatchObject({ deck: "grammar", mode: "mixed" });
 });
 
-test("grammar disables the word modes and enables its own", async () => {
+test("grammar shows its own types and N5", async () => {
   render(<Harness />);
   await userEvent.click(summary());
   await userEvent.click(dialog().getByRole("button", { name: "Ngữ pháp 文法" }));
-  expect(dialog().getByRole("button", { name: "Gõ cách đọc" })).toBeDisabled();
-  expect(dialog().getByRole("button", { name: "Gõ cách đọc" })).toHaveAttribute("title", "Không dùng cho ngữ pháp");
+  expect(dialog().queryByRole("button", { name: "Gõ cách đọc" })).not.toBeInTheDocument();
   expect(dialog().getByRole("button", { name: "Chọn ngữ pháp" })).toBeEnabled();
   expect(dialog().getByRole("button", { name: "N5" })).toBeEnabled();
 });
 
-test("grammar-only modes are disabled for kanji", async () => {
-  render(<Harness />);
-  await userEvent.click(summary());
-  await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
-  expect(dialog().getByRole("button", { name: "Sắp xếp câu" })).toBeDisabled();
-  expect(dialog().getByRole("button", { name: "Sắp xếp câu" })).toHaveAttribute("title", "Chỉ dùng cho ngữ pháp");
-});
 
 test("a saved grammar + N5 setting stays N5", () => {
   localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "grammar", level: "5", mode: "mixed", sound: true }));

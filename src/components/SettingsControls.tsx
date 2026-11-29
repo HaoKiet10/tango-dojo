@@ -1,21 +1,12 @@
 import type { Mode, Settings } from "../lib/progress";
 import { availableModes } from "../lib/question";
 import { Segmented } from "./Segmented";
-import {
-  DECK_LABELS, FILL_DISABLED_REASON, GRAMMAR_ONLY_REASON, LEVEL_LABELS, MODE_LABELS, N5_DISABLED_REASON, NOT_GRAMMAR_REASON,
-} from "./labels";
+import { DECK_LABELS, LEVEL_LABELS, MODE_LABELS } from "./labels";
 
-/** Why a practice type can't be used with this deck, or undefined when it can. */
-function modeDisabledReason(mode: Mode, deck: Settings["deck"]): string | undefined {
-  if (mode === "mixed" || availableModes(deck).includes(mode)) return undefined;
-  if (deck === "grammar") return NOT_GRAMMAR_REASON;
-  if (mode === "grammar" || mode === "order") return GRAMMAR_ONLY_REASON;
-  return FILL_DISABLED_REASON;
-}
-
-/** The visible note under the practice types. */
-const deckNote = (deck: Settings["deck"]) =>
-  deck === "kanji" ? FILL_DISABLED_REASON : deck === "vocab" ? N5_DISABLED_REASON : NOT_GRAMMAR_REASON;
+/** Only what the deck has: its practice types (plus Hỗn hợp), and no N5 for vocab yet. */
+const modesFor = (deck: Settings["deck"]): Mode[] => ["mixed", ...availableModes(deck)];
+const levelsFor = (deck: Settings["deck"]): Settings["level"][] =>
+  deck === "vocab" ? ["4", "3", "both"] : ["5", "4", "3", "both"];
 
 export function SettingsControls({ settings, onChange }: { settings: Settings; onChange: (p: Partial<Settings>) => void }) {
   return (
@@ -24,13 +15,10 @@ export function SettingsControls({ settings, onChange }: { settings: Settings; o
       <Segmented label="Bộ thẻ" value={settings.deck} onChange={deck => onChange({ deck })}
         options={(["kanji", "vocab", "grammar"] as const).map(v => ({ value: v, text: DECK_LABELS[v].full }))} />
       <Segmented label="Cấp độ" value={settings.level} onChange={level => onChange({ level })}
-        disabled={l => (l === "5" && settings.deck === "vocab" ? N5_DISABLED_REASON : undefined)}
-        options={(["5", "4", "3", "both"] as const).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
+        options={levelsFor(settings.deck).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
       <div className="min-w-0 sm:order-last sm:basis-full">
         <Segmented label="Dạng bài" value={settings.mode} onChange={mode => onChange({ mode })} grid
-          disabled={m => modeDisabledReason(m, settings.deck)}
-          options={(Object.keys(MODE_LABELS) as (keyof typeof MODE_LABELS)[]).map(v => ({ value: v, text: MODE_LABELS[v].vi }))} />
-        <p className="m-0 mt-1 text-xs text-muted">{deckNote(settings.deck)}</p>
+          options={modesFor(settings.deck).map(v => ({ value: v, text: MODE_LABELS[v].vi }))} />
       </div>
       <label className="flex min-h-11 items-center gap-3 text-sm sm:ml-2">
         <button type="button" role="switch" aria-checked={settings.sound} aria-label="Âm thanh 音"
