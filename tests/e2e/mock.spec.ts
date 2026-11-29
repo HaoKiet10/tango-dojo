@@ -1,0 +1,68 @@
+import { expect, test, type Page } from "@playwright/test";
+import { expectNoHorizontalOverflow, expectTapTargets } from "./helpers";
+
+const BUTTONS = '[data-testid="mock-list"] button, [data-testid="mock-intro"] button, [data-testid="mock-option"], [data-testid="mock-grid"] button, main button';
+
+async function openMock(page: Page) {
+  const errors: string[] = [];
+  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("dialog", d => d.accept());
+  await page.goto("./#/mock");
+  await expect(page.getByTestId("mock-list")).toBeVisible();
+  return errors;
+}
+
+/** The element's centre is on screen and not covered by anything else (e.g. the tab bar). */
+async function onScreen(page: Page, selector: string) {
+  return page.locator(selector).first().evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return r.top >= 0 && r.bottom <= innerHeight && !!hit && (hit === el || el.contains(hit));
+  });
+}
+
+test("the Thi thử list fits the screen", async ({ page }) => {
+  const errors = await openMock(page);
+  await expect(page.getByTestId("mock-list")).toContainText("N4 · Đề 1");
+  await expectNoHorizontalOverflow(page);
+  await expectTapTargets(page, '[data-testid="mock-list"] button');
+  expect(errors).toEqual([]);
+});
+
+test("taking the N4 paper: timer stays in view, answers survive a reload, passages fit, results and review", async ({ page }) => {
+  const errors = await openMock(page);
+  await page.getByTestId("mock-list").getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.getByTestId("mock-intro")).toContainText("28 câu · 25 phút");
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.getByTestId("mock-timer")).toContainText("Còn 2");
+  await expectNoHorizontalOverflow(page);
+  await expectTapTargets(page, BUTTONS);
+
+  await page.mouse.wheel(0, 2000);
+  await page.waitForTimeout(200);
+  expect(await onScreen(page, '[data-testid="mock-timer"]'), "timer visible after scrolling").toBe(true);
+
+  await page.getByTestId("mock-option").nth(1).click();
+  await page.reload();
+  await page.getByTestId("mock-list").getByRole("button", { name: "Làm tiếp" }).click();
+  await expect(page.getByTestId("mock-option").nth(1)).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: "Nộp bài" }).click();
+  await expect(page.getByTestId("mock-intro")).toContainText("29 câu · 55 phút");
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Danh sách câu" }).click();
+  await page.getByRole("button", { name: /^Câu 18:/ }).click();          // the first 文章の文法 question
+  await expect(page.getByTestId("mock-passage")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.getByTestId("mock-option").first().scrollIntoViewIfNeeded();
+  expect(await onScreen(page, '[data-testid="mock-option"]'), "an option reachable under a passage").toBe(true);
+
+  await page.getByRole("button", { name: "Nộp bài" }).click();
+  await expect(page.getByTestId("mock-results")).toContainText("ước tính");
+  await expectNoHorizontalOverflow(page);
+  await page.getByRole("button", { name: "Xem lại bài" }).click();
+  await expect(page.getByTestId("review-item")).toHaveCount(57);
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});

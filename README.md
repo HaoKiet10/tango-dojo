@@ -35,6 +35,15 @@ Luyện Kanji, Từ vựng & Ngữ pháp tiếng Nhật trình độ **N5–N3**
 - Tiến độ lưu trong trình duyệt.
 - Có phát âm tiếng Nhật (bật/tắt trong cài đặt).
 
+## Thi thử 模擬試験
+
+Tab **Thi thử** có đề thi thử theo đúng dạng JLPT: hiện có **N4 · Đề 1** (57 câu: 文字・語彙 25 phút, 文法・読解 55 phút).
+
+- Câu hỏi tự soạn theo đúng dạng đề, không chép đề chính thức; **không có phần nghe (聴解)**.
+- Mỗi phần có đồng hồ chạy theo giờ thật, kể cả khi đóng trang. Bài làm dở được lưu, mở lại là làm tiếp.
+- Trong lúc làm không hiện đáp án. Làm xong mới có điểm **ước tính** từng phần so với mức tối thiểu, số điểm nghe cần để đậu, và phần xem lại từng câu kèm giải thích tiếng Việt.
+- Câu trong đề không bao giờ xuất hiện ở phần Luyện tập.
+
 ## Chạy trên máy
 
 Cần Node.js 22 trở lên.
