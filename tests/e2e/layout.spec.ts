@@ -127,6 +127,8 @@ for (const [deck, mode] of [["vocab", "type"], ["grammar", "order"]] as const) {
 test("reaching the daily goal shows the stamp, fits the screen and waits for Next", async ({ page }) => {
   const errors = await gotoPractice(page, { deck: "vocab", mode: "choice", goal: 10 });
   await expectNoHorizontalOverflow(page);
+  const barWidth = await page.getByRole("progressbar", { name: "Mục tiêu hôm nay" }).evaluate(e => e.getBoundingClientRect().width);
+  expect(barWidth, "goal progress bar is wide enough to read").toBeGreaterThanOrEqual(64);
   for (let i = 0; i < 9; i++) {
     await page.getByTestId("idk-button").click();
     await page.waitForTimeout(350);
