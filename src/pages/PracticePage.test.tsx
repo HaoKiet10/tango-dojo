@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { DEFAULT_SETTINGS, loadProgress, type Settings } from "../lib/progress";
+import { dayOf, DEFAULT_SETTINGS, loadProgress, type Settings } from "../lib/progress";
 import { seeded } from "../test/seeded";
 import { PracticePage } from "./PracticePage";
 
@@ -177,5 +177,31 @@ describe("daily goal", () => {
     }
     expect(screen.queryByTestId("goal-reached")).not.toBeInTheDocument();
     expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toBeInTheDocument();
+  });
+});
+
+describe("daily goal edge cases", () => {
+  afterEach(() => vi.useRealTimers());
+
+  test("a tab left open past midnight shows the new day once it's looked at again", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 7, 23, 0));
+    renderPractice({ mode: "choice", goal: 10 });
+    await userEvent.click(screen.getByTestId("idk-button"));
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Mục tiêu 1 / 10");
+    vi.setSystemTime(new Date(2026, 10, 8, 7, 0));
+    act(() => { document.dispatchEvent(new Event("visibilitychange")); });
+    expect(screen.getByTestId("goal-bar")).toHaveTextContent("Mục tiêu 0 / 10");
+    expect(screen.getByTestId("stats-line")).toHaveTextContent("0 đúng · – · chuỗi 0");
+  });
+
+  test("an answer never overwrites a stamp saved by another tab", async () => {
+    renderPractice({ mode: "choice", goal: 10 });
+    const day = dayOf(Date.now());
+    localStorage.setItem("tango-dojo:days", JSON.stringify([{ day, answers: 10, kanji: [], stamp: "会" }]));
+    await userEvent.click(screen.getByTestId("idk-button"));
+    const saved = JSON.parse(localStorage.getItem("tango-dojo:days")!);
+    expect(saved).toEqual([{ day, answers: 11, kanji: [], stamp: "会" }]);
+    expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toHaveTextContent("会");
   });
 });

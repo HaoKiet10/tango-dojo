@@ -83,6 +83,21 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
     next();
   }, [settings.deck, settings.level, settings.mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A tab left open past midnight (common on phones): when the page is looked at again, or once a
+  // minute, move to the new day so the goal bar and count don't show yesterday. Also picks up other tabs.
+  useEffect(() => {
+    const check = () => {
+      const day = dayOf(Date.now());
+      setSession(s => (s.day === day ? s : { correct: 0, total: 0, streak: 0, day }));
+      setDays(loadDays());
+    };
+    const onVisible = () => { if (document.visibilityState !== "hidden") check(); };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", check);
+    const timer = setInterval(check, 60_000);
+    return () => { document.removeEventListener("visibilitychange", onVisible); window.removeEventListener("focus", check); clearInterval(timer); };
+  }, []);
+
   const onAnswer = useCallback((r: AnswerResult) => {
     if (answered.current) return;                 // one answer per question, however fast the taps
     answered.current = { at: Date.now() };
@@ -98,7 +113,8 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
     progressRef.current = p;
     saveProgress(p);
     saveToday({ correct, total, streak }, now);
-    const goal = recordAnswers(days, {
+    // Start from storage, not state: another tab may have saved today's stamp since this page loaded.
+    const goal = recordAnswers(loadDays(), {
       now, answered: r.results.length, goal: settings.goal, rand,
       rightKanji: r.results.filter(x => x.correct).flatMap(x => kanjiOf(x.item)),
     });
@@ -108,7 +124,7 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
     setSession({ correct, total, streak, day });
     speak(r.speakText ?? r.results[0]?.item.reading ?? "", settings.sound);
     if (r.skipPanel) next(); else setAnswer(r);
-  }, [session, settings.sound, settings.goal, days, rand, next]);
+  }, [session, settings.sound, settings.goal, rand, next]);
 
   useEffect(() => {
     if (!answer) return;

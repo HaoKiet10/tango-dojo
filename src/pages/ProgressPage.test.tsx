@@ -88,3 +88,13 @@ describe("stamp card", () => {
     expect(screen.getByTestId("goal-summary")).toHaveTextContent("Còn 1 ngày nữa lên 10級");
   });
 });
+
+test("screen readers hear each stamp card day with its date and state", () => {
+  const today = dayOf(Date.now());
+  localStorage.setItem("tango-dojo:days", JSON.stringify([{ day: today, answers: 20, kanji: [], stamp: "会" }]));
+  render(<ProgressPage />);
+  const [, m, d] = today.split("-");
+  const card = screen.getByTestId("stamp-card");
+  expect(within(card).getByRole("img", { name: `${d}/${m}: 会 (hôm nay)` })).toBeInTheDocument();
+  expect(within(card).getAllByRole("img", { name: /: chưa đạt$/ }).length).toBeGreaterThan(40);
+});
