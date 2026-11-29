@@ -37,3 +37,11 @@ test("hash change from outside switches page", () => {
   act(() => { window.location.hash = "#/progress"; window.dispatchEvent(new HashChangeEvent("hashchange")); });
   expect(h1()).toHaveTextContent("Tiến độ 進捗");
 });
+
+test("the Thi thử tab sits after Ngữ pháp and opens the mock tests", async () => {
+  render(<App />);
+  expect(tabs().getAllByRole("link").map(a => a.textContent)).toEqual(["Luyện tập", "Ngữ pháp", "Thi thử", "Tiến độ", "Kana"]);
+  await userEvent.click(tabs().getByRole("link", { name: "Thi thử" }));
+  expect(h1()).toHaveTextContent("Thi thử 模擬試験");
+  expect(screen.getByTestId("mock-list")).toBeInTheDocument();
+});
