@@ -66,3 +66,15 @@ test("taking the N4 paper: timer stays in view, answers survive a reload, passag
   await expectNoHorizontalOverflow(page);
   expect(errors).toEqual([]);
 });
+
+test("the N3 paper starts with its own layout and fits the screen", async ({ page }) => {
+  const errors = await openMock(page);
+  const card = page.getByTestId("mock-list").locator("div", { hasText: "N3 · Đề 1" }).last();
+  await expect(card).toContainText("74 câu · 100 phút");
+  await card.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.getByTestId("mock-intro")).toContainText("35 câu · 30 phút");
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.getByTestId("mock-timer")).toContainText("Còn 30:00");
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});
