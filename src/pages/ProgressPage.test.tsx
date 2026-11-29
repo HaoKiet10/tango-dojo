@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { emptyProgress, loadProgress, recordAnswer, saveProgress } from "../lib/progress";
+import { dayOf, emptyProgress, loadProgress, recordAnswer, saveProgress } from "../lib/progress";
 import { ProgressPage } from "./ProgressPage";
 import { GRAMMAR } from "../data/grammar";
 
@@ -58,4 +58,33 @@ test("a missed grammar pattern is listed with its meaning, and empty levels draw
   render(<ProgressPage />);
   expect(screen.getAllByTestId("weak-item")[0]).toHaveTextContent(GRAMMAR[0].pattern + GRAMMAR[0].meaning);
   for (const bar of document.querySelectorAll('[data-testid="deck-bar"] i')) expect((bar as HTMLElement).style.width).not.toContain("NaN");
+});
+
+describe("stamp card", () => {
+  const dayAgo = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return dayOf(d.getTime()); };
+
+  test("shows rank, goal days, streak, the next rank and 8 weeks of stamps", () => {
+    localStorage.setItem("tango-dojo:days", JSON.stringify([
+      { day: dayAgo(2), answers: 20, kanji: [], stamp: "会" },
+      { day: dayAgo(1), answers: 25, kanji: [], stamp: "駅" },
+      { day: dayAgo(0), answers: 20, kanji: [], stamp: "書" },
+    ]));
+    render(<ProgressPage />);
+    const section = screen.getByTestId("goal-summary");
+    expect(section).toHaveTextContent("9級 (cấp 9)");
+    expect(section).toHaveTextContent("3 ngày đạt mục tiêu");
+    expect(section).toHaveTextContent("🔥 3 ngày");
+    expect(section).toHaveTextContent("Còn 3 ngày nữa lên 8級");
+    const cells = within(screen.getByTestId("stamp-card")).getAllByTestId("stamp-cell");
+    expect(cells).toHaveLength(56);
+    expect(cells.map(c => c.textContent).filter(Boolean)).toEqual(["会", "駅", "書"]);
+    expect(cells.filter(c => c.hasAttribute("data-today"))).toHaveLength(1);
+    expect(cells.find(c => c.hasAttribute("data-today"))).toHaveTextContent("書");
+  });
+
+  test("an empty log has no rank yet", () => {
+    render(<ProgressPage />);
+    expect(screen.getByTestId("goal-summary")).toHaveTextContent("Chưa có cấp");
+    expect(screen.getByTestId("goal-summary")).toHaveTextContent("Còn 1 ngày nữa lên 10級");
+  });
 });

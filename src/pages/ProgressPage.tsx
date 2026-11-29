@@ -3,6 +3,8 @@ import { PageTitle } from "../components/PageTitle";
 import { ITEMS } from "../data/items";
 import type { Deck, Level } from "../data/types";
 import { emptyProgress, isLearned, loadProgress, saveProgress } from "../lib/progress";
+import { loadDays } from "../lib/days";
+import { StampCard } from "../components/StampCard";
 
 const DECKS: { deck: Deck; level: Level; label: string }[] = [
   { deck: "kanji", level: 5, label: "Kanji 漢字 · N5" },
@@ -19,6 +21,8 @@ const pct = (n: number, of: number) => `${of ? (n / of) * 100 : 0}%`;
 
 export function ProgressPage() {
   const [progress, setProgress] = useState(loadProgress);
+  const [days] = useState(loadDays);
+  const [now] = useState(() => Date.now());
   const rec = (id: string) => progress.items[id];
 
   const weak = ITEMS.filter(i => (rec(i.id)?.wrong ?? 0) > 0)
@@ -38,7 +42,10 @@ export function ProgressPage() {
   return (
     <>
       <PageTitle>Tiến độ 進捗</PageTitle>
-      <h2 className="mb-2 mt-2 text-base font-semibold">Bạn đã thuộc bao nhiêu</h2>
+      <h2 className="mb-2 mt-2 text-base font-semibold">Mục tiêu mỗi ngày · スタンプカード</h2>
+      <StampCard log={days} now={now} />
+
+      <h2 className="mb-2 mt-6 text-base font-semibold">Bạn đã thuộc bao nhiêu</h2>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {DECKS.map(d => {
           const list = ITEMS.filter(i => i.deck === d.deck && i.level === d.level);
