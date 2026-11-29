@@ -17,11 +17,11 @@ export const DEFAULT_SETTINGS: Settings = { deck: "vocab", level: "4", mode: "mi
 
 export const emptyProgress = (): Progress => ({ version: 1, items: {}, bestStreak: 0 });
 
-const store = (): Storage | undefined => {
+export const store = (): Storage | undefined => {
   try { return globalThis.localStorage; } catch { return undefined; }
 };
 
-function readJson(storage: Storage | undefined, key: string): unknown {
+export function readJson(storage: Storage | undefined, key: string): unknown {
   try {
     const raw = storage?.getItem(key);
     return raw == null ? undefined : JSON.parse(raw);
@@ -30,11 +30,11 @@ function readJson(storage: Storage | undefined, key: string): unknown {
   }
 }
 
-function writeJson(storage: Storage | undefined, key: string, value: unknown): void {
+export function writeJson(storage: Storage | undefined, key: string, value: unknown): void {
   try { storage?.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked: keep working unsaved */ }
 }
 
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
+export const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 
 export function loadProgress(storage: Storage | undefined = store()): Progress {
   const data = readJson(storage, PROGRESS_KEY);

@@ -68,3 +68,35 @@ export const MATCH_PAIRS = 5;
 /** Expand a ticket table into a bag to draw from: { a: 2, b: 1 } → [a, a, b]. */
 export const bag = <K extends string>(tickets: Partial<Record<K, number>>): K[] =>
   (Object.entries(tickets) as [K, number][]).flatMap(([k, n]) => Array<K>(n).fill(k));
+
+// ── Daily goal, stamps and ranks ───────────────────────────────────────────────
+
+/** Answers a day, unless changed in settings. A Kéo nối round counts as 5 (one per word). */
+export const DEFAULT_GOAL = 20;
+
+/** The goals offered in settings. */
+export const GOAL_CHOICES = [10, 20, 40] as const;
+
+/** Weeks shown on the stamp card on Tiến độ. */
+export const STAMP_WEEKS = 8;
+
+/** The stamp for a goal day with no kanji answered right (only grammar, or kana-only words). */
+export const FALLBACK_STAMP = "道";
+
+/** Dojo ranks: reached at `from` total goal days. Missing a day never takes a rank away. */
+export interface Rank { ja: string; vi: string; from: number }
+export const RANKS: Rank[] = [
+  { ja: "10級", vi: "cấp 10", from: 1 },
+  { ja: "9級", vi: "cấp 9", from: 3 },
+  { ja: "8級", vi: "cấp 8", from: 6 },
+  { ja: "7級", vi: "cấp 7", from: 10 },
+  { ja: "6級", vi: "cấp 6", from: 15 },
+  { ja: "5級", vi: "cấp 5", from: 21 },
+  { ja: "4級", vi: "cấp 4", from: 28 },
+  { ja: "3級", vi: "cấp 3", from: 36 },
+  { ja: "2級", vi: "cấp 2", from: 47 },
+  { ja: "1級", vi: "cấp 1", from: 60 },
+  { ja: "初段", vi: "nhất đẳng", from: 100 },
+  { ja: "二段", vi: "nhị đẳng", from: 200 },
+  { ja: "三段", vi: "tam đẳng", from: 365 },
+];
