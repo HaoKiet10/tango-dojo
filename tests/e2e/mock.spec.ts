@@ -32,7 +32,8 @@ test("the Thi thử list fits the screen", async ({ page }) => {
 
 test("taking the N4 paper: timer stays in view, answers survive a reload, passages fit, results and review", async ({ page }) => {
   const errors = await openMock(page);
-  await page.getByTestId("mock-list").getByRole("button", { name: "Bắt đầu" }).click();
+  const card = (title: string) => page.getByTestId("mock-list").locator("div", { hasText: title }).last();
+  await card("N4 · Đề 1").getByRole("button", { name: "Bắt đầu" }).click();
   await expect(page.getByTestId("mock-intro")).toContainText("28 câu · 25 phút");
   await page.getByRole("button", { name: "Bắt đầu" }).click();
   await expect(page.getByTestId("mock-timer")).toContainText("Còn 2");
