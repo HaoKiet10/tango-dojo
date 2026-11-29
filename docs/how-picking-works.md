@@ -54,3 +54,17 @@ The simulation plays 3000 questions per set. One word is missed every time it co
 - **Fewer repeats overall:** raise `GAP`.
 - **New words sooner:** raise `UNSEEN_BONUS`.
 - **Learned words almost never:** lower `LEARNED_FACTOR`.
+
+## Daily goal, stamps and ranks
+
+These numbers are in `tuning.ts` too. They never change what practice asks.
+
+| Setting | Value | What it does |
+|---|---|---|
+| `DEFAULT_GOAL` | 20 | Answers a day until changed in settings. Every answered word counts: a Kéo nối round adds 5. |
+| `GOAL_CHOICES` | 10, 20, 40 | The goals offered in settings. |
+| `FALLBACK_STAMP` | 道 | The stamp for a goal day with no kanji answered right. |
+| `STAMP_WEEKS` | 8 | Weeks on the Tiến độ stamp card. |
+| `RANKS` | 10級 at 1 goal day … 1級 at 60, 初段 at 100, 二段 at 200, 三段 at 365 | Rank by *total* goal days; it never goes down. |
+
+The day log is kept in the browser under `tango-dojo:days`, one record per day. A day counts as a goal day by the goal in force on that day; changing the goal later never rewrites past stamps.

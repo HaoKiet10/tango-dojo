@@ -123,3 +123,38 @@ for (const [deck, mode] of [["vocab", "type"], ["grammar", "order"]] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+test("reaching the daily goal shows the stamp, fits the screen and waits for Next", async ({ page }) => {
+  const errors = await gotoPractice(page, { deck: "vocab", mode: "choice", goal: 10 });
+  await expectNoHorizontalOverflow(page);
+  for (let i = 0; i < 9; i++) {
+    await page.getByTestId("idk-button").click();
+    await page.waitForTimeout(350);
+    await page.getByTestId("next-button").click();
+  }
+  await page.getByTestId("idk-button").click();
+  await expect(page.getByTestId("goal-reached")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.waitForTimeout(1200);
+  await expectReachable(page, "next-button");
+  await expect(page.getByTestId("goal-bar")).toContainText("Đạt mục tiêu");
+  expect(errors).toEqual([]);
+});
+
+test("the stamp card on Tiến độ fits the screen", async ({ page }) => {
+  await page.addInitScript(() => {
+    const day = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+    localStorage.setItem("tango-dojo:days", JSON.stringify([0, 1, 2, 5].map(n => ({ day: day(n), answers: 20, kanji: [], stamp: "会" }))));
+  });
+  await page.goto("./#/progress");
+  await expect(page.getByTestId("stamp-card")).toBeVisible();
+  await expect(page.getByTestId("goal-summary")).toContainText("9級");
+  await expectNoHorizontalOverflow(page);
+});
+
+test("the daily goal chips are at least 36px", async ({ page }, info) => {
+  await gotoPractice(page, {});
+  if (info.project.name.startsWith("phone")) await page.getByTestId("settings-summary").click();
+  await expect(page.locator('[role="group"][aria-label="Mục tiêu mỗi ngày"] button:visible')).toHaveCount(3);
+  await expectTapTargets(page, '[role="group"][aria-label="Mục tiêu mỗi ngày"] button:visible', 36);
+});
