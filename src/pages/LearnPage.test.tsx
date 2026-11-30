@@ -13,3 +13,12 @@ test("switching to Kana shows the kana drills, remembers the part, and keeps one
   render(<LearnPage />);
   expect(screen.getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("a part opened from a link is remembered, and tapping Học keeps it (no restart)", () => {
+  const { rerender } = render(<LearnPage part="kana" />);
+  expect(localStorage.getItem("tango-dojo:learn")).toBe("kana");
+  const before = screen.getByRole("button", { name: "Kana かな" });
+  rerender(<LearnPage />);                       // the Học tab links to #/learn, with no part
+  expect(screen.getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("button", { name: "Kana かな" })).toBe(before);   // same page, not remounted
+});

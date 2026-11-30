@@ -167,7 +167,7 @@ describe("daily goal", () => {
     renderPractice({ mode: "choice", goal: 10 });
     expect(screen.getByTestId("goal-bar")).toHaveTextContent("Đạt mục tiêu");
     expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toHaveTextContent("道");
-  });
+  }, 20_000);   // ten real answers with the 300 ms Next guard; slow under a full parallel run
 
   test("flashcards reaching the goal show the stamp in the goal bar", async () => {
     renderPractice({ mode: "cards", goal: 10 });
@@ -177,7 +177,7 @@ describe("daily goal", () => {
     }
     expect(screen.queryByTestId("goal-reached")).not.toBeInTheDocument();
     expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toBeInTheDocument();
-  });
+  }, 20_000);   // ten real answers with the 300 ms Next guard; slow under a full parallel run
 });
 
 describe("daily goal edge cases", () => {

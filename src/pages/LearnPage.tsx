@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageTitle } from "../components/PageTitle";
 import { Segmented } from "../components/Segmented";
 import type { LearnPart } from "../lib/useHashRoute";
@@ -13,10 +13,14 @@ const saved = (): LearnPart => {
 /** Học: the grammar reference and the kana drills, one tab, a switch between them. Remembers the last part. */
 export function LearnPage({ part }: { part?: LearnPart }) {
   const [chosen, setChosen] = useState<LearnPart>(() => part ?? saved());
+  // A part from the link (#/kana, #/learn/kana) counts as used: adopt it, so tapping Học keeps it.
+  if (part && part !== chosen) setChosen(part);
   const shown = part ?? chosen;
+  useEffect(() => {
+    try { localStorage.setItem(KEY, shown); } catch { /* storage blocked: just don't remember */ }
+  }, [shown]);
   const pick = (p: LearnPart) => {
     setChosen(p);
-    try { localStorage.setItem(KEY, p); } catch { /* storage blocked: just don't remember */ }
     window.location.hash = "#/learn/" + p;
   };
   return (

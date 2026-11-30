@@ -16,7 +16,7 @@ export default function App() {
       <TopBar route={route} />
       <main className="mx-auto max-w-[720px] px-4 pb-[calc(56px+env(safe-area-inset-bottom)+var(--next-space,0px)+16px)] sm:px-6 sm:pb-10">
         {route === "practice" && <PracticePage settings={settings} onSettings={setSettings} />}
-        {route === "learn" && <LearnPage key={part ?? "saved"} part={part} />}
+        {route === "learn" && <LearnPage part={part} />}
         {route === "mock" && <MockPage goal={settings.goal} />}
         {route === "progress" && <ProgressPage />}
         {route === "settings" && <SettingsPage settings={settings} onSettings={setSettings} />}
