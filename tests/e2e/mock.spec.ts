@@ -40,6 +40,7 @@ test("taking the N4 paper: timer stays in view, answers survive a reload, passag
   await expectNoHorizontalOverflow(page);
   await expectTapTargets(page, BUTTONS);
 
+  await page.mouse.move(page.viewportSize()!.width / 2, page.viewportSize()!.height / 2);   // over the content, so the wheel scrolls it
   await page.mouse.wheel(0, 2000);
   await page.waitForTimeout(200);
   expect(await onScreen(page, '[data-testid="mock-timer"]'), "timer visible after scrolling").toBe(true);
