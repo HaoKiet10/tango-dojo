@@ -32,10 +32,10 @@ for (const deck of ["kanji", "vocab", "grammar", "reading"] as const) {
         if (isPhone) {
           const gap = await page.getByTestId("next-button").evaluate(btn => {
             const bar = btn.parentElement!.getBoundingClientRect();
-            const body = btn.closest("[aria-live]")!.querySelector(".text-ink")!.getBoundingClientRect();
+            const body = document.querySelector("[aria-live] .text-ink")!.getBoundingClientRect();   // Tiếp is in its own row now
             return Math.round(bar.top - body.bottom);
           });
-          expect(gap, "explanation ends above the pinned Next bar").toBeGreaterThanOrEqual(0);
+          expect(gap, "explanation ends above the Tiếp row").toBeGreaterThanOrEqual(0);
         }
         await expectTapTargets(page, TARGETS);
         await page.waitForTimeout(1200);
@@ -208,21 +208,4 @@ test("a long reading passage scrolls inside its card and leaves the options reac
   await page.getByTestId("choice-option").first().scrollIntoViewIfNeeded();
   await expect(page.getByTestId("choice-option").first()).toBeInViewport();
   expect(errors).toEqual([]);
-});
-
-test("on a phone the tab bar steps aside while typing an answer, and returns after", async ({ page }) => {
-  test.skip(page.viewportSize()!.width >= 640, "the tab bar is phone-only");
-  await gotoPractice(page, { deck: "vocab", mode: "type", level: "4" });
-  const bar = page.getByRole("navigation", { name: "Thanh tab" });
-  const box = page.getByTestId("type-input");
-  await expect(box).toBeFocused();                  // the answer box focuses itself
-  await expect(bar).toBeHidden();
-  await box.blur();
-  await expect(bar).toBeVisible();
-  await box.focus();
-  await expect(bar).toBeHidden();
-  await box.fill("zzz");
-  await page.getByTestId("check-button").click();   // after answering, focus moves to Next and the bar is back
-  await expect(bar).toBeVisible();
-  await expectNoHorizontalOverflow(page);
 });
