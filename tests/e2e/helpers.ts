@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-export interface TestSettings { deck: "kanji" | "vocab" | "grammar"; level: "5" | "4" | "3" | "both"; mode: string; sound: boolean; goal: number }
+export interface TestSettings { deck: "kanji" | "vocab" | "grammar" | "reading"; level: "5" | "4" | "3" | "both"; mode: string; sound: boolean; goal: number }
 
 /** Open the practice page with the given settings already saved. Collects console and page errors. */
 export async function gotoPractice(page: Page, settings: Partial<TestSettings>): Promise<string[]> {

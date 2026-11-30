@@ -4,11 +4,12 @@ import { answerAny, expectNoHorizontalOverflow, expectReachable, expectTapTarget
 const MODES = {
   kanji: ["mixed", "choice", "match", "type", "spell", "cards"],
   vocab: ["mixed", "choice", "match", "type", "spell", "fill", "cards", "hyouki", "iikae", "youhou"],
-  grammar: ["mixed", "choice", "grammar", "order", "star"],
+  grammar: ["mixed", "choice", "grammar", "order", "star", "bunshou"],
+  reading: ["mixed", "dokkai"],
 } as const;
 const TARGETS = '[data-testid="choice-option"],[data-testid="tile"],[data-testid="match-left"],[data-testid="match-right"],[data-testid="check-button"],[data-testid="next-button"],[data-testid="rate-good"],[data-testid="rate-again"],[data-testid="idk-button"]';
 
-for (const deck of ["kanji", "vocab", "grammar"] as const) {
+for (const deck of ["kanji", "vocab", "grammar", "reading"] as const) {
   for (const mode of MODES[deck]) {
     test(`${deck} · ${mode}: fits the screen, answers, waits for Next`, async ({ page }, info) => {
       const errors = await gotoPractice(page, { deck, mode, level: "both" });
@@ -159,4 +160,16 @@ test("the daily goal chips are at least 36px", async ({ page }, info) => {
   if (info.project.name.startsWith("phone")) await page.getByTestId("settings-summary").click();
   await expect(page.locator('[role="group"][aria-label="Mục tiêu mỗi ngày"] button:visible')).toHaveCount(3);
   await expectTapTargets(page, '[role="group"][aria-label="Mục tiêu mỗi ngày"] button:visible', 36);
+});
+
+test("a long reading passage scrolls inside its card and leaves the options reachable", async ({ page }) => {
+  const errors = await gotoPractice(page, { deck: "reading", mode: "dokkai", level: "3" });
+  const passage = page.getByTestId("passage");
+  await expect(passage).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  const box = (await passage.boundingBox())!;
+  expect(box.height, "passage card is capped, not the whole screen").toBeLessThanOrEqual(page.viewportSize()!.height * 0.45);
+  await page.getByTestId("choice-option").first().scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("choice-option").first()).toBeInViewport();
+  expect(errors).toEqual([]);
 });

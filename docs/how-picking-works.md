@@ -16,9 +16,10 @@ Every number below lives in [`src/lib/tuning.ts`](../src/lib/tuning.ts). To chan
 |---|---|
 | Kanji | choice ×3, type ×2, spell ×2, match ×1 |
 | Vocab | choice ×3, type ×2, spell ×2, match ×1, fill ×3, hyouki (表記) ×1, iikae (言い換え) ×1, youhou (用法) ×1 |
-| Grammar | grammar ×2, order ×1, choice ×1, star (★) ×1 |
+| Grammar | grammar ×2, order ×1, choice ×1, star (★) ×1, bunshou (文章の文法) ×1 |
+| Đọc hiểu | dokkai (読解) ×1 |
 
-表記, 言い換え, 用法 and ★ questions come from their own list (`src/data/jlpt/`), never mixed into the other modes. They wait out the same 12-question gap; in Hỗn hợp, if every one of them is still waiting, a Trắc nghiệm question is asked instead.
+表記, 言い換え, 用法, ★, 文章の文法 and reading questions come from their own list (a passage asks one of its questions at random each time; the Đọc hiểu deck's passages are its whole pool) (`src/data/jlpt/`), never mixed into the other modes. They wait out the same 12-question gap; in Hỗn hợp, if every one of them is still waiting, a Trắc nghiệm question is asked instead.
 
 A Trắc nghiệm question then draws what it asks for from `CHOICE_KINDS`: meaning, Hán Việt, "which word" or reading.
 
