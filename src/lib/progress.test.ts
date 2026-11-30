@@ -84,11 +84,13 @@ test("the last questions are kept per deck and level", () => {
   expect(loadRecent("vocab", "4", s)).toEqual([]);
 });
 
-test("the daily goal loads only as one of the offered choices", () => {
+test("any goal from 5 to 200 is kept; anything else falls back to 20", () => {
   const s = fake(null);
-  saveSettings({ ...DEFAULT_SETTINGS, goal: 40 }, s);
-  expect(loadSettings(s).goal).toBe(40);
-  for (const goal of [7, "x", undefined]) {
+  for (const goal of [7, 35, 200]) {
+    saveSettings({ ...DEFAULT_SETTINGS, goal }, s);
+    expect(loadSettings(s).goal).toBe(goal);
+  }
+  for (const goal of [0, 500, "x", undefined, 4.5]) {
     s.setItem("tango-dojo:settings", JSON.stringify({ ...DEFAULT_SETTINGS, goal }));
     expect(loadSettings(s).goal).toBe(20);
   }

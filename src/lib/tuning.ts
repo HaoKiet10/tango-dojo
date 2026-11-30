@@ -76,8 +76,17 @@ export const bag = <K extends string>(tickets: Partial<Record<K, number>>): K[] 
 /** Answers a day, unless changed in settings. A Kéo nối round counts as 5 (one per word). */
 export const DEFAULT_GOAL = 20;
 
-/** The goals offered in settings. */
+/** The goals offered as one-tap chips on Cài đặt. */
 export const GOAL_CHOICES = [10, 20, 40] as const;
+
+/** A custom goal: any whole number in this range, stepped by GOAL_STEP with − / +. */
+export const GOAL_MIN = 5;
+export const GOAL_MAX = 200;
+export const GOAL_STEP = 5;
+
+/** A goal value made safe: whole, within GOAL_MIN–GOAL_MAX; DEFAULT_GOAL for anything that isn't a number. */
+export const clampGoal = (n: number): number =>
+  Number.isFinite(n) ? Math.min(GOAL_MAX, Math.max(GOAL_MIN, Math.round(n))) : DEFAULT_GOAL;
 
 /** Weeks shown on the stamp card on Tiến độ. */
 export const STAMP_WEEKS = 8;

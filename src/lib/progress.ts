@@ -1,5 +1,5 @@
 import type { Deck } from "../data/types";
-import { DEFAULT_GOAL, GAP, GOAL_CHOICES, LEARNED_MIN_RIGHT, LEARNED_RIGHT_PER_MISS } from "./tuning";
+import { DEFAULT_GOAL, GAP, GOAL_MAX, GOAL_MIN, LEARNED_MIN_RIGHT, LEARNED_RIGHT_PER_MISS } from "./tuning";
 
 export interface ItemRecord { right: number; wrong: number; lastSeen: number }
 export interface Progress { version: 1; items: Record<string, ItemRecord>; bestStreak: number }
@@ -68,7 +68,7 @@ export function loadSettings(storage: Storage | undefined = store()): Settings {
   if (LEVELS.includes(d.level as LevelFilter)) s.level = d.level as LevelFilter;
   if (MODES.includes(d.mode as Mode)) s.mode = d.mode as Mode;
   if (typeof d.sound === "boolean") s.sound = d.sound;
-  if ((GOAL_CHOICES as readonly unknown[]).includes(d.goal)) s.goal = d.goal as number;
+  if (typeof d.goal === "number" && Number.isInteger(d.goal) && d.goal >= GOAL_MIN && d.goal <= GOAL_MAX) s.goal = d.goal;
   return s;
 }
 
