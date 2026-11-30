@@ -184,7 +184,7 @@ describe("JLPT practice modes", () => {
     const c = { ...ctx("vocab", "4", seeded(1)), jlpt: jlptFor("vocab", "4") };
     expect(playableMode("hyouki", c, false)).toBe("hyouki");
     expect(playableMode("hyouki", { ...c, jlpt: [] }, false)).toBe("choice");
-    const waiting = { ...c, recent: c.jlpt.map(i => [i.id]) };
+    const waiting = { ...c, recent: [c.jlpt.map(i => i.id)] };   // all asked in the last question: all inside the gap
     expect(playableMode("hyouki", waiting, true)).toBe("choice");
     expect(playableMode("hyouki", waiting, false)).toBe("hyouki");     // 表記 only: repeat the oldest
     expect(playableMode("choice", waiting, true)).toBe("choice");

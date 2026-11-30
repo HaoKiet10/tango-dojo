@@ -31,3 +31,9 @@ test("levels: 表記 only N4/N3 (vocab has no N5), ★ N5/N4/N3", () => {
   expect(HYOUKI.every(q => q.level === 4 || q.level === 3)).toBe(true);
   expect(STAR.every(q => [5, 4, 3].includes(q.level))).toBe(true);
 });
+
+test("question counts per kind and level", () => {
+  const count = (qs: typeof HYOUKI, level: number) => qs.filter(q => q.level === level).length;
+  expect([count(HYOUKI, 4), count(HYOUKI, 3)]).toEqual([24, 24]);
+  expect([count(STAR, 5), count(STAR, 4), count(STAR, 3)]).toEqual([8, 16, 16]);
+});

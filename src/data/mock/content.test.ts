@@ -1,4 +1,5 @@
 import { GRAMMAR } from "../grammar";
+import { JLPT_ITEMS } from "../jlpt";
 import { VOCAB } from "../vocab";
 import { fullSentence } from "../../lib/question";
 import { questionsOf, validatePaper } from "../../lib/mockLayout";
@@ -9,6 +10,7 @@ const norm = (t: string) => t.replace(/[\s［］]/g, "").split(WIDE_SPACE).join(
 const practiceText = [
   ...VOCAB.flatMap(v => (v.sentence ? [v.sentence.ja] : [])),
   ...GRAMMAR.flatMap(g => g.examples.map(fullSentence)),
+  ...JLPT_ITEMS.flatMap(i => [i.jlpt!.q.prompt, ...i.jlpt!.q.options]),
 ].map(norm).filter(t => t.length >= 6);
 
 test("the published papers", () => {

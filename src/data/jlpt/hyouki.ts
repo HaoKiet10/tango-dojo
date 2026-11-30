@@ -2,9 +2,57 @@ import type { JlptQuestion } from "./types";
 
 /**
  * 表記 practice: a sentence with a word in hiragana (［…］); pick its kanji spelling.
- * Wrong spellings read the same or look alike. Hand-checked.
+ * Wrong spellings read the same (同音) or look alike. Hand-checked.
  */
 export const HYOUKI: JlptQuestion[] = [
+  // ── N4 ──
   { id: "hy-n4-01", level: 4, prompt: "あしたは ［しけん］が あります。", options: ["試験", "試検", "式験", "誌験"], answer: 0, vi: "しけん = 試験 (THÍ NGHIỆM): kỳ thi. 検 (KIỂM) trông giống 験 nhưng là kiểm tra." },
+  { id: "hy-n4-02", level: 4, prompt: "夏休みに 家族と ［りょこう］に 行きます。", options: ["族行", "旅考", "旅行", "旅向"], answer: 2, vi: "りょこう = 旅行 (LỮ HÀNH): du lịch. 族 (TỘC) trông giống 旅; 考 đọc こう nhưng là suy nghĩ." },
+  { id: "hy-n4-03", level: 4, prompt: "週末 友だちと ［えいが］を 見ました。", options: ["英画", "映画", "映絵", "栄画"], answer: 1, vi: "えいが = 映画 (ÁNH HOẠ): phim. 英 và 栄 cũng đọc えい nhưng sai nghĩa." },
+  { id: "hy-n4-04", level: 4, prompt: "熱が あるので ［びょういん］へ 行きます。", options: ["病員", "病完", "秒院", "病院"], answer: 3, vi: "びょういん = 病院 (BỆNH VIỆN). 員 (VIÊN) cũng đọc いん nhưng là người (会社員)." },
+  { id: "hy-n4-05", level: 4, prompt: "質問の ［こたえ］を 書いて ください。", options: ["答え", "応え", "合え", "対え"], answer: 0, vi: "こたえ (câu trả lời cho câu hỏi) = 答え. 応える cũng đọc こたえる nhưng là đáp ứng (kỳ vọng)." },
+  { id: "hy-n4-06", level: 4, prompt: "［つくえ］の 上に 本が あります。", options: ["杭", "札", "机", "朴"], answer: 2, vi: "つくえ = 机: cái bàn. Các chữ còn lại cùng bộ 木 nhưng là cái cọc, tờ tiền, mộc mạc." },
+  { id: "hy-n4-07", level: 4, prompt: "この かばんは とても ［おもい］です。", options: ["思い", "重い", "量い", "動い"], answer: 1, vi: "おもい (nặng) = 重い. 思い cũng đọc おもい nhưng là suy nghĩ, tình cảm." },
+  { id: "hy-n4-08", level: 4, prompt: "古い 本を ［うりました］。", options: ["買りました", "読りました", "続りました", "売りました"], answer: 3, vi: "うる (bán) = 売る. 買う là mua, trông giống nhưng ngược nghĩa." },
+  { id: "hy-n4-09", level: 4, prompt: "みんなの ［いけん］を 聞きましょう。", options: ["意見", "意件", "異見", "医見"], answer: 0, vi: "いけん = 意見 (Ý KIẾN). 件 (KIỆN) đọc けん nhưng là vụ việc." },
+  { id: "hy-n4-10", level: 4, prompt: "［きょうしつ］で 待って います。", options: ["教質", "共室", "教室", "境室"], answer: 2, vi: "きょうしつ = 教室 (GIÁO THẤT): phòng học. 質 (CHẤT) cũng đọc しつ." },
+  { id: "hy-n4-11", level: 4, prompt: "先生の ［せつめい］は わかりやすい。", options: ["設明", "説明", "説名", "節明"], answer: 1, vi: "せつめい = 説明 (THUYẾT MINH): giải thích. 設 (THIẾT) và 節 (TIẾT) cũng đọc せつ." },
+  { id: "hy-n4-12", level: 4, prompt: "［ちかてつ］で 会社へ 行きます。", options: ["池下鉄", "地化鉄", "地下鈇", "地下鉄"], answer: 3, vi: "ちかてつ = 地下鉄 (ĐỊA HẠ THIẾT): tàu điện ngầm. 池 trông giống 地 nhưng là cái ao." },
+  { id: "hy-n4-13", level: 4, prompt: "切手を ［あつめて］ います。", options: ["集めて", "習めて", "乗めて", "雑めて"], answer: 0, vi: "あつめる (sưu tầm, gom) = 集める. 雑 có phần 隹 giống 集 nhưng là tạp." },
+  { id: "hy-n4-14", level: 4, prompt: "荷物を 二階へ ［はこんで］ ください。", options: ["連んで", "軍んで", "運んで", "遠んで"], answer: 2, vi: "はこぶ (chở, mang) = 運ぶ (VẬN). 連 (LIÊN) và 軍 (QUÂN) trông giống 運." },
+  { id: "hy-n4-15", level: 4, prompt: "電車は 九時に ［しゅっぱつ］します。", options: ["出髪", "出発", "出登", "出廃"], answer: 1, vi: "しゅっぱつ = 出発 (XUẤT PHÁT). 髪 (PHÁT, tóc) cùng âm はつ nhưng sai nghĩa." },
+  { id: "hy-n4-16", level: 4, prompt: "海外で はたらいた ［けいけん］が あります。", options: ["経検", "計験", "軽験", "経験"], answer: 3, vi: "けいけん = 経験 (KINH NGHIỆM). 検 trông giống 験; 計 và 軽 cũng đọc けい." },
+  { id: "hy-n4-17", level: 4, prompt: "友だちとの ［やくそく］を 守ります。", options: ["約束", "約速", "薬束", "役束"], answer: 0, vi: "やくそく = 約束 (ƯỚC THÚC): lời hứa. 速 (TỐC) cũng đọc そく; 薬 và 役 cũng đọc やく." },
+  { id: "hy-n4-18", level: 4, prompt: "旅行の ［じゅんび］を して います。", options: ["順備", "準美", "準備", "純備"], answer: 2, vi: "じゅんび = 準備 (CHUẨN BỊ). 順 (THUẬN) và 純 (THUẦN) cũng đọc じゅん." },
+  { id: "hy-n4-19", level: 4, prompt: "この くつの ［ねだん］は いくらですか。", options: ["値談", "値段", "根段", "値断"], answer: 1, vi: "ねだん = 値段 (TRỊ ĐOẠN): giá cả. 談 và 断 cũng đọc だん." },
+  { id: "hy-n4-20", level: 4, prompt: "車に ［ちゅうい］して ください。", options: ["住意", "注衣", "柱意", "注意"], answer: 3, vi: "ちゅうい = 注意 (CHÚ Ý). 住 và 柱 trông giống 注; 衣 cũng đọc い nhưng là áo." },
+  { id: "hy-n4-21", level: 4, prompt: "道で さいふを ［ひろいました］。", options: ["拾いました", "捨いました", "給いました", "治いました"], answer: 0, vi: "ひろう (nhặt) = 拾う. 捨てる (vứt) trông rất giống nhưng ngược nghĩa." },
+  { id: "hy-n4-22", level: 4, prompt: "毎日 自転車で 学校に ［かよって］ います。", options: ["道って", "遇って", "通って", "過って"], answer: 2, vi: "かよう (đi lại đều đặn) = 通う (THÔNG). 道, 遇, 過 cùng bộ 辶 nhưng khác chữ." },
+  { id: "hy-n4-23", level: 4, prompt: "映画の ［さいご］は 少し かなしかった。", options: ["最期", "最後", "細後", "再後"], answer: 1, vi: "さいご (đoạn cuối) = 最後. 最期 cũng đọc さいご nhưng là lúc lâm chung." },
+  { id: "hy-n4-24", level: 4, prompt: "［しょうらい］は 先生に なりたいです。", options: ["招来", "将米", "小来", "将来"], answer: 3, vi: "しょうらい (tương lai) = 将来 (TƯƠNG LAI). 招来 cũng đọc しょうらい nhưng là chiêu mời, gây ra." },
+  // ── N3 ──
   { id: "hy-n3-01", level: 3, prompt: "この 町の ［じんこう］は 増えて いる。", options: ["人口", "人工", "仁口", "人校"], answer: 0, vi: "じんこう = 人口 (NHÂN KHẨU): dân số. 人工 cũng đọc じんこう nhưng là nhân tạo." },
+  { id: "hy-n3-02", level: 3, prompt: "地球の ［かんきょう］を 守る。", options: ["環鏡", "間境", "環境", "還境"], answer: 2, vi: "かんきょう = 環境 (HOÀN CẢNH): môi trường. 鏡 (KÍNH) cũng đọc きょう; 還 trông giống 環." },
+  { id: "hy-n3-03", level: 3, prompt: "会議で 新しい ［ていあん］を した。", options: ["定案", "提案", "提安", "停案"], answer: 1, vi: "ていあん = 提案 (ĐỀ ÁN): đề xuất. 定 và 停 cũng đọc てい." },
+  { id: "hy-n3-04", level: 3, prompt: "上司の ［しじ］に したがう。", options: ["支持", "指持", "師示", "指示"], answer: 3, vi: "しじ (chỉ thị) = 指示. 支持 cũng đọc しじ nhưng là ủng hộ." },
+  { id: "hy-n3-05", level: 3, prompt: "姉は 明るい ［せいかく］だ。", options: ["性格", "正確", "性確", "正格"], answer: 0, vi: "せいかく (tính cách) = 性格. 正確 cũng đọc せいかく nhưng là chính xác." },
+  { id: "hy-n3-06", level: 3, prompt: "時間を かけて 問題を ［かいけつ］した。", options: ["解結", "改決", "解決", "快決"], answer: 2, vi: "かいけつ = 解決 (GIẢI QUYẾT). 結 (KẾT) cũng đọc けつ; 改 và 快 cũng đọc かい." },
+  { id: "hy-n3-07", level: 3, prompt: "この 時計には 一年の ［ほしょう］が ついて いる。", options: ["保障", "保証", "補償", "歩証"], answer: 1, vi: "ほしょう (bảo hành) = 保証. 保障 (bảo đảm an ninh) và 補償 (bồi thường) cũng đọc ほしょう." },
+  { id: "hy-n3-08", level: 3, prompt: "この 薬は よく ［こうか］が ある。", options: ["硬貨", "高価", "効価", "効果"], answer: 3, vi: "こうか (hiệu quả) = 効果. 硬貨 (tiền xu) và 高価 (đắt) cũng đọc こうか." },
+  { id: "hy-n3-09", level: 3, prompt: "みんなで ［きょうりょく］して 準備した。", options: ["協力", "強力", "共力", "協刀"], answer: 0, vi: "きょうりょく (hợp sức) = 協力. 強力 cũng đọc きょうりょく nhưng là mạnh mẽ." },
+  { id: "hy-n3-10", level: 3, prompt: "わたしも その 意見に ［さんせい］です。", options: ["参成", "賛正", "賛成", "酸成"], answer: 2, vi: "さんせい = 賛成 (TÁN THÀNH). 参 và 酸 cũng đọc さん; 正 cũng đọc せい." },
+  { id: "hy-n3-11", level: 3, prompt: "試験の ［けっか］が 出た。", options: ["決果", "結果", "結課", "血果"], answer: 1, vi: "けっか = 結果 (KẾT QUẢ). 決 và 血 cũng đọc けつ; 課 cũng đọc か." },
+  { id: "hy-n3-12", level: 3, prompt: "祖母は 庭で 野菜を ［そだてて］ いる。", options: ["背てて", "有てて", "青てて", "育てて"], answer: 3, vi: "そだてる (nuôi, trồng) = 育てる (DỤC). 背, 有, 青 có phần 月 trông giống." },
+  { id: "hy-n3-13", level: 3, prompt: "二つの 商品を ［くらべて］から 買う。", options: ["比べて", "化べて", "北べて", "此べて"], answer: 0, vi: "くらべる (so sánh) = 比べる (TỈ). 化, 北, 此 trông giống 比." },
+  { id: "hy-n3-14", level: 3, prompt: "子どもに 自由な 時間を ［あたえる］。", options: ["写える", "当える", "与える", "予える"], answer: 2, vi: "あたえる (cho, trao) = 与える (DỮ). 写 và 予 trông giống 与." },
+  { id: "hy-n3-15", level: 3, prompt: "かぜを ［ふせぐ］ ために 手を 洗う。", options: ["妨ぐ", "防ぐ", "坊ぐ", "房ぐ"], answer: 1, vi: "ふせぐ (phòng ngừa) = 防ぐ (PHÒNG). 妨, 坊, 房 cùng phần 方, đọc ぼう." },
+  { id: "hy-n3-16", level: 3, prompt: "家庭の ごみを ［へらす］ 工夫を する。", options: ["滅らす", "域らす", "感らす", "減らす"], answer: 3, vi: "へらす (giảm) = 減らす (GIẢM). 滅 (DIỆT) trông rất giống 減." },
+  { id: "hy-n3-17", level: 3, prompt: "黒板の 字を ノートに ［うつす］。", options: ["写す", "映す", "移す", "冩す"], answer: 0, vi: "うつす (chép lại) = 写す. 映す (chiếu, phản chiếu) và 移す (di chuyển) cũng đọc うつす." },
+  { id: "hy-n3-18", level: 3, prompt: "うれしい 気持ちを ことばで ［あらわす］。", options: ["現す", "著す", "表す", "顕す"], answer: 2, vi: "あらわす (biểu đạt) = 表す. 現す (xuất hiện) và 著す (viết sách) cũng đọc あらわす." },
+  { id: "hy-n3-19", level: 3, prompt: "毎月 一万円 ［ちょきん］して いる。", options: ["貯全", "貯金", "貯今", "著金"], answer: 1, vi: "ちょきん = 貯金 (TRỮ KIM): tiền tiết kiệm. 全 và 今 trông giống 金; 著 cũng đọc ちょ." },
+  { id: "hy-n3-20", level: 3, prompt: "インターネットで ［じょうほう］を 集める。", options: ["状報", "情宝", "常報", "情報"], answer: 3, vi: "じょうほう = 情報 (TÌNH BÁO): thông tin. 状 và 常 cũng đọc じょう; 宝 cũng đọc ほう." },
+  { id: "hy-n3-21", level: 3, prompt: "その 説明には ［ぎもん］が 残る。", options: ["疑問", "疑門", "義問", "擬問"], answer: 0, vi: "ぎもん = 疑問 (NGHI VẤN). 門 (MÔN) có trong 問; 義 và 擬 cũng đọc ぎ." },
+  { id: "hy-n3-22", level: 3, prompt: "この 会社は 車を 外国へ ［ゆしゅつ］して いる。", options: ["輪出", "諭出", "輸出", "愉出"], answer: 2, vi: "ゆしゅつ = 輸出 (THÂU XUẤT): xuất khẩu. 輪 (LUÂN) trông rất giống 輸; 諭 và 愉 cũng đọc ゆ." },
+  { id: "hy-n3-23", level: 3, prompt: "メールを もう 一度 ［かくにん］して ください。", options: ["確任", "確認", "角認", "確忍"], answer: 1, vi: "かくにん = 確認 (XÁC NHẬN). 任 và 忍 cũng đọc にん; 角 cũng đọc かく." },
+  { id: "hy-n3-24", level: 3, prompt: "この 機械の 音は 少し ［いじょう］だ。", options: ["以上", "以状", "位上", "異常"], answer: 3, vi: "いじょう (bất thường) = 異常. 以上 cũng đọc いじょう nhưng là trở lên, trên đây." },
 ];
