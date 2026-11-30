@@ -1,7 +1,8 @@
 import { ITEMS } from "../data/items";
+import { JLPT_ITEMS } from "../data/jlpt";
 import { emptyProgress } from "./progress";
 import { poolFor } from "./picker";
-import { availableModes, barePattern, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode } from "./question";
+import { availableModes, barePattern, playableMode, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode } from "./question";
 import { kanaUnits } from "./romaji";
 import { seeded } from "../test/seeded";
 import type { Deck, Grammar, Item } from "../data/types";
@@ -69,12 +70,12 @@ test("isKanjiFirst", () => {
 });
 
 test("availableModes for grammar", () => {
-  expect(availableModes("grammar")).toEqual(["choice", "grammar", "order"]);
+  expect(availableModes("grammar")).toEqual(["choice", "grammar", "order", "star"]);
 });
 
-test("pickMode for grammar draws grammar ×2, order, choice", () => {
-  const seq = [0, 0.3, 0.6, 0.9];
-  expect(seq.map(r => pickMode("grammar", () => r))).toEqual(["grammar", "grammar", "order", "choice"]);
+test("pickMode for grammar draws grammar ×2, order, choice, star", () => {
+  const seq = [0, 0.2, 0.4, 0.6, 0.8];
+  expect(seq.map(r => pickMode("grammar", () => r))).toEqual(["grammar", "grammar", "order", "choice", "star"]);
 });
 
 const gItem = (id: string, answer: string, confusables: string[] = [], level: 3 | 4 | 5 = 4): Item => {
@@ -157,4 +158,43 @@ test("grammar choice shows bare patterns: no bracketed note, no two options with
       for (const g of owners) expect(barePattern(g.prompt), `${bare} vs ${g.prompt}`).not.toBe(bare);
     }
   }
+});
+
+describe("JLPT practice modes", () => {
+  const jlptFor = (deck: Deck, level: LevelFilter) => poolFor(JLPT_ITEMS, deck, level);
+
+  test("表記 and ★ pick JLPT items with their 4 options", () => {
+    const h = buildQuestion("hyouki", { ...ctx("vocab", "4", seeded(1)), jlpt: jlptFor("vocab", "4") });
+    expect(h.items[0].jlpt?.kind).toBe("hyouki");
+    expect(h.options).toEqual(h.items[0].jlpt!.q.options);
+    expect(h.options).toContain(h.answer);
+    const s = buildQuestion("star", { ...ctx("grammar", "5", seeded(2)), jlpt: jlptFor("grammar", "5") });
+    expect(s.items[0].jlpt?.kind).toBe("star");
+    expect(s.answer).toBe(s.items[0].word);
+  });
+
+  test("ordinary modes never ask a JLPT item", () => {
+    for (let s = 0; s < 300; s++) for (const mode of ["choice", "fill", "match", "type", "spell"] as const) {
+      const q = buildQuestion(mode, { ...ctx("vocab", "4", seeded(s)), jlpt: jlptFor("vocab", "4") });
+      expect(q.items.some(i => i.jlpt)).toBe(false);
+    }
+  });
+
+  test("playableMode: a JLPT mode with nothing to ask, or (in Hỗn hợp) nothing out of its wait, becomes Trắc nghiệm", () => {
+    const c = { ...ctx("vocab", "4", seeded(1)), jlpt: jlptFor("vocab", "4") };
+    expect(playableMode("hyouki", c, false)).toBe("hyouki");
+    expect(playableMode("hyouki", { ...c, jlpt: [] }, false)).toBe("choice");
+    const waiting = { ...c, recent: c.jlpt.map(i => [i.id]) };
+    expect(playableMode("hyouki", waiting, true)).toBe("choice");
+    expect(playableMode("hyouki", waiting, false)).toBe("hyouki");     // 表記 only: repeat the oldest
+    expect(playableMode("choice", waiting, true)).toBe("choice");
+  });
+
+  test("Hỗn hợp can draw the new modes in their decks", () => {
+    const vocab = new Set(Array.from({ length: 400 }, (_, s) => pickMode("vocab", seeded(s))));
+    const grammar = new Set(Array.from({ length: 400 }, (_, s) => pickMode("grammar", seeded(s))));
+    expect(vocab.has("hyouki")).toBe(true);
+    expect(grammar.has("star")).toBe(true);
+    expect(availableModes("kanji")).not.toContain("hyouki");
+  });
 });

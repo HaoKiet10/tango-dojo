@@ -51,8 +51,8 @@ export const GAP_MAX_SHARE = 1 / 3;
 /** Hỗn hợp: how many tickets each question type gets, per deck. */
 export const MIXED_BAG: Record<Deck, Partial<Record<ConcreteMode, number>>> = {
   kanji: { choice: 3, type: 2, spell: 2, match: 1 },
-  vocab: { choice: 3, type: 2, spell: 2, match: 1, fill: 3 },
-  grammar: { grammar: 2, order: 1, choice: 1 },
+  vocab: { choice: 3, type: 2, spell: 2, match: 1, fill: 3, hyouki: 1 },
+  grammar: { grammar: 2, order: 1, choice: 1, star: 1 },
 };
 
 /** Trắc nghiệm: what a question asks for (meaning, Hán Việt, "which word", reading), per deck. */

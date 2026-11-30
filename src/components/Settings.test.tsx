@@ -41,11 +41,11 @@ test("practice types a deck doesn't have are not shown", async () => {
   render(<Harness />);
   await userEvent.click(summary());
   const modes = () => within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
-  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Điền chỗ trống", "Thẻ ghi nhớ"]);
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Điền chỗ trống", "Thẻ ghi nhớ", "Chính tả kanji"]);
   await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
   expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Thẻ ghi nhớ"]);
   await userEvent.click(dialog().getByRole("button", { name: "Ngữ pháp 文法" }));
-  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Chọn ngữ pháp", "Sắp xếp câu"]);
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Chọn ngữ pháp", "Sắp xếp câu", "Câu ★"]);
   expect(dialog().getAllByRole("button").filter(b => (b as HTMLButtonElement).disabled)).toEqual([]);
   expect(dialog().queryByText(/chỉ dùng|không dùng/i)).not.toBeInTheDocument();
 });
@@ -130,4 +130,16 @@ test("daily goal chips 10 / 20 / 40, saved", async () => {
   expect(within(group).getByRole("button", { name: "20 câu" })).toHaveAttribute("aria-pressed", "true");
   await userEvent.click(within(group).getByRole("button", { name: "40 câu" }));
   expect(stored().goal).toBe(40);
+});
+
+test("表記 is a vocab type, ★ a grammar type, neither for kanji", async () => {
+  render(<Harness />);
+  await userEvent.click(summary());
+  const modes = () => within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
+  expect(modes()).toContain("Chính tả kanji");
+  await userEvent.click(dialog().getByRole("button", { name: "Ngữ pháp 文法" }));
+  expect(modes()).toContain("Câu ★");
+  await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
+  expect(modes()).not.toContain("Chính tả kanji");
+  expect(modes()).not.toContain("Câu ★");
 });

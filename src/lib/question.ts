@@ -1,5 +1,5 @@
 import type { Deck, GrammarExample, Item } from "../data/types";
-import { distractors, pickWeighted, shuffle, type Rand } from "./picker";
+import { distractors, gapFor, pickWeighted, shuffle, type Rand } from "./picker";
 import { bag, CHOICE_KINDS, MATCH_PAIRS, MIXED_BAG } from "./tuning";
 import type { Mode, Progress } from "./progress";
 import { kanaUnits } from "./romaji";
@@ -38,12 +38,14 @@ function linkedIds(it: Item, all: Item[]): Set<string> {
 /** A grammar example with its blank filled in. */
 export const fullSentence = (ex: GrammarExample): string => ex.ja.replace("＿＿", ex.answer);
 
-export interface QuestionContext { pool: Item[]; all: Item[]; progress: Progress; recent: string[][]; rand?: Rand }
+export interface QuestionContext { pool: Item[]; all: Item[]; progress: Progress; recent: string[][]; rand?: Rand;
+  /** JLPT practice items (表記, ★) for the current deck and level; only the JLPT modes use them. */
+  jlpt?: Item[] }
 
 const DECK_MODES: Record<Deck, ConcreteMode[]> = {
   kanji: ["choice", "match", "type", "spell", "cards"],
-  vocab: ["choice", "match", "type", "spell", "fill", "cards"],
-  grammar: ["choice", "grammar", "order"],
+  vocab: ["choice", "match", "type", "spell", "fill", "cards", "hyouki"],
+  grammar: ["choice", "grammar", "order", "star"],
 };
 export const availableModes = (deck: Deck): ConcreteMode[] => DECK_MODES[deck];
 
@@ -56,6 +58,22 @@ export const choiceField = (kind: ChoiceKind) => (i: Item): string =>
   kind === "meaning" ? i.meaning : kind === "hanViet" ? i.hanViet ?? "" : kind === "prompt" ? i.prompt : i.reading;
 
 const sameDeck = (all: Item[], it: Item) => all.filter(x => x.deck === it.deck);
+
+/**
+ * The mode to actually ask. A JLPT mode (表記, ★) with no questions at this level becomes Trắc nghiệm.
+ * In Hỗn hợp it also does when every such question is still inside its gap, rather than repeating one.
+ */
+export function playableMode(mode: ConcreteMode, ctx: QuestionContext, mixed: boolean): ConcreteMode {
+  if (mode !== "hyouki" && mode !== "star") return mode;
+  const mine = (ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode);
+  if (!mine.length) return "choice";
+  if (mixed) {
+    const gap = gapFor(ctx.pool.length);
+    const waiting = new Set(ctx.recent.slice(Math.max(0, ctx.recent.length - gap)).flat());
+    if (mine.every(i => waiting.has(i.id))) return "choice";
+  }
+  return mode;
+}
 
 export function buildQuestion(mode: ConcreteMode, ctx: QuestionContext): Question {
   const { pool, all, progress, recent } = ctx;
@@ -123,6 +141,13 @@ export function buildQuestion(mode: ConcreteMode, ctx: QuestionContext): Questio
         if (wrong.length === 3) break;
       }
       return { mode, items: [it], example, options: shuffle([answer, ...wrong], rand), answer };
+    }
+    case "hyouki":
+    case "star": {
+      // The gap comes from the whole deck's pool: a 表記/★ question waits 12 questions like any word.
+      const it = pickWeighted((ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode), 1, progress, recent, rand, gapFor(pool.length))[0];
+      const q = it.jlpt!.q;
+      return { mode, items: [it], options: [...q.options], answer: q.options[q.answer] };
     }
     case "order": {
       const it = one(pool);

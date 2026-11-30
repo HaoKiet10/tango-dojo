@@ -12,14 +12,16 @@ import { GoalReached } from "../components/GoalReached";
 import { StatsLine } from "../components/StatsLine";
 import { goalDays, kanjiOf, loadDays, noonOf, rankFor, recordAnswers, saveDays, streak, type Rank } from "../lib/days";
 import { ITEMS } from "../data/items";
+import { JLPT_ITEMS } from "../data/jlpt";
 import { poolFor, remember, type Rand } from "../lib/picker";
 import { dayOf, loadProgress, loadRecent, loadToday, recordAnswer, saveProgress, saveRecent, saveToday, type Settings } from "../lib/progress";
-import { availableModes, buildQuestion, fullSentence, isKanjiFirst, pickMode, type ConcreteMode, type Question } from "../lib/question";
+import { availableModes, buildQuestion, playableMode, fullSentence, isKanjiFirst, pickMode, type ConcreteMode, type Question } from "../lib/question";
 import { speak } from "../lib/speech";
 import { CardsMode } from "../modes/CardsMode";
 import { ChoiceMode } from "../modes/ChoiceMode";
 import { FillMode } from "../modes/FillMode";
 import { GrammarMode } from "../modes/GrammarMode";
+import { JlptMode } from "../modes/JlptMode";
 import { MatchMode } from "../modes/MatchMode";
 import { OrderMode } from "../modes/OrderMode";
 import { SpellMode } from "../modes/SpellMode";
@@ -36,6 +38,8 @@ const MODES: Partial<Record<ConcreteMode, ComponentType<ModeProps>>> = {
   match: MatchMode,
   grammar: GrammarMode,
   order: OrderMode,
+  hyouki: JlptMode,
+  star: JlptMode,
 };
 
 interface Props { settings: Settings; onSettings: (p: Partial<Settings>) => void; rand?: Rand }
@@ -53,15 +57,17 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
   const [qid, setQid] = useState(0);
 
   const pool = useMemo(() => poolFor(ITEMS, settings.deck, settings.level), [settings.deck, settings.level]);
+  const jlpt = useMemo(() => poolFor(JLPT_ITEMS, settings.deck, settings.level), [settings.deck, settings.level]);
 
   const makeQuestion = useCallback((): Question => {
     let mode: ConcreteMode = settings.mode === "mixed" ? pickMode(settings.deck, rand) : settings.mode;
     if (!availableModes(settings.deck).includes(mode) || !MODES[mode]) mode = "choice";
-    const q = buildQuestion(mode, { pool, all: ITEMS, progress: progressRef.current, recent: recent.current, rand });
+    const ctx = { pool, all: ITEMS, jlpt, progress: progressRef.current, recent: recent.current, rand };
+    const q = buildQuestion(playableMode(mode, ctx, settings.mode === "mixed"), ctx);
     recent.current = remember(recent.current, q.items.map(i => i.id));
     saveRecent(settings.deck, settings.level, recent.current);
     return q;
-  }, [settings.mode, settings.deck, settings.level, pool, rand]);
+  }, [settings.mode, settings.deck, settings.level, pool, jlpt, rand]);
 
   // Lazy initializer: runs once on mount, reading the progress/recent refs is intended here.
   // eslint-disable-next-line react-hooks/refs

@@ -1,8 +1,9 @@
 import { ITEMS } from "../data/items";
+import { JLPT_ITEMS } from "../data/jlpt";
 import type { Deck, Item } from "../data/types";
 import { poolFor, remember } from "./picker";
 import { emptyProgress, recordAnswer, type LevelFilter } from "./progress";
-import { buildQuestion, pickMode } from "./question";
+import { buildQuestion, pickMode, playableMode } from "./question";
 import { seeded } from "../test/seeded";
 
 export interface SimOptions { deck: Deck; level: LevelFilter; mixed: boolean; questions: number; seed?: number }
@@ -35,7 +36,8 @@ export function simulate({ deck, level, mixed, questions, seed = 1 }: SimOptions
   let minGap = Infinity;
   for (let n = 0; n < questions; n++) {
     const mode = mixed ? pickMode(deck, rand) : deck === "grammar" ? "grammar" : "choice";
-    const q = buildQuestion(mode, { pool, all: ITEMS, progress: p, recent, rand });
+    const ctx = { pool, all: ITEMS, jlpt: poolFor(JLPT_ITEMS, deck, level), progress: p, recent, rand };
+    const q = buildQuestion(playableMode(mode, ctx, mixed), ctx);
     recent = remember(recent, q.items.map(i => i.id));
     for (const it of q.items) {
       const last = lastSeen.get(it.id);

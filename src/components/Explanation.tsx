@@ -1,8 +1,19 @@
 import type { Item } from "../data/types";
 import { KanjiBreakdown } from "./KanjiBreakdown";
+import { MarkedText } from "./mock/MarkedText";
 
 /** The explanation after an answer. Kanji-first when the question was about the single kanji. */
 export function Explanation({ item, kanjiFirst, example }: { item: Item; kanjiFirst: boolean; example?: number }) {
+  if (item.jlpt) {
+    const { q } = item.jlpt;
+    return (
+      <div data-testid="jlpt-explain">
+        <p className="m-0 font-jp text-sm text-muted"><MarkedText text={q.prompt} /></p>
+        <p data-testid="explain-head" className="m-0 mt-2 font-jp text-3xl leading-tight">{q.options[q.answer]}</p>
+        <p className="m-0 mt-2 text-sm">{q.vi}</p>
+      </div>
+    );
+  }
   if (item.grammar) {
     const g = item.grammar;
     const ex = g.examples[example ?? 0];

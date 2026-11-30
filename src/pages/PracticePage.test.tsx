@@ -205,3 +205,11 @@ describe("daily goal edge cases", () => {
     expect(within(screen.getByTestId("goal-bar")).getByTestId("stamp")).toHaveTextContent("会");
   });
 });
+
+test("表記 practice: the question, then Không biết shows the explanation", async () => {
+  renderPractice({ deck: "vocab", level: "4", mode: "hyouki" });
+  expect(screen.getByText("＿＿の ことばを 漢字で 書くと、どれが 正しいですか。")).toBeInTheDocument();
+  await userEvent.click(screen.getByTestId("idk-button"));
+  expect(screen.getByTestId("verdict")).toHaveTextContent("Chưa đúng");
+  expect(screen.getByTestId("jlpt-explain")).toBeInTheDocument();
+});
