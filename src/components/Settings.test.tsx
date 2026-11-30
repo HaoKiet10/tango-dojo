@@ -41,7 +41,7 @@ test("practice types a deck doesn't have are not shown", async () => {
   render(<Harness />);
   await userEvent.click(summary());
   const modes = () => within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
-  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Điền chỗ trống", "Thẻ ghi nhớ", "Chính tả kanji"]);
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Điền chỗ trống", "Thẻ ghi nhớ", "Chính tả kanji", "Từ đồng nghĩa", "Cách dùng từ"]);
   await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
   expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Thẻ ghi nhớ"]);
   await userEvent.click(dialog().getByRole("button", { name: "Ngữ pháp 文法" }));
@@ -142,4 +142,11 @@ test("表記 is a vocab type, ★ a grammar type, neither for kanji", async () =
   await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
   expect(modes()).not.toContain("Chính tả kanji");
   expect(modes()).not.toContain("Câu ★");
+});
+
+test("言い換え and 用法 are vocab types", async () => {
+  render(<Harness />);
+  await userEvent.click(summary());
+  const modes = within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
+  expect(modes).toEqual(expect.arrayContaining(["Từ đồng nghĩa", "Cách dùng từ"]));
 });

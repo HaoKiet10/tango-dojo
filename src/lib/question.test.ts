@@ -198,3 +198,11 @@ describe("JLPT practice modes", () => {
     expect(availableModes("kanji")).not.toContain("hyouki");
   });
 });
+
+test("言い換え and 用法 pick JLPT items of their kind; an empty kind falls back", () => {
+  for (const kind of ["iikae", "youhou"] as const) {
+    const c = { ...ctx("vocab", "4", seeded(3)), jlpt: poolFor(JLPT_ITEMS, "vocab", "4") };
+    expect(buildQuestion(kind, c).items[0].jlpt?.kind).toBe(kind);
+    expect(playableMode(kind, { ...c, jlpt: [] }, false)).toBe("choice");
+  }
+});

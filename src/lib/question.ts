@@ -1,4 +1,5 @@
 import type { Deck, GrammarExample, Item } from "../data/types";
+import type { JlptKind } from "../data/jlpt/types";
 import { distractors, gapFor, pickWeighted, shuffle, type Rand } from "./picker";
 import { bag, CHOICE_KINDS, MATCH_PAIRS, MIXED_BAG } from "./tuning";
 import type { Mode, Progress } from "./progress";
@@ -44,7 +45,7 @@ export interface QuestionContext { pool: Item[]; all: Item[]; progress: Progress
 
 const DECK_MODES: Record<Deck, ConcreteMode[]> = {
   kanji: ["choice", "match", "type", "spell", "cards"],
-  vocab: ["choice", "match", "type", "spell", "fill", "cards", "hyouki"],
+  vocab: ["choice", "match", "type", "spell", "fill", "cards", "hyouki", "iikae", "youhou"],
   grammar: ["choice", "grammar", "order", "star"],
 };
 export const availableModes = (deck: Deck): ConcreteMode[] => DECK_MODES[deck];
@@ -63,8 +64,11 @@ const sameDeck = (all: Item[], it: Item) => all.filter(x => x.deck === it.deck);
  * The mode to actually ask. A JLPT mode (表記, ★) with no questions at this level becomes Trắc nghiệm.
  * In Hỗn hợp it also does when every such question is still inside its gap, rather than repeating one.
  */
+/** Modes that ask JLPT practice items (JLPT_ITEMS) rather than words. */
+export const isJlptMode = (m: ConcreteMode): m is JlptKind => m === "hyouki" || m === "star" || m === "iikae" || m === "youhou";
+
 export function playableMode(mode: ConcreteMode, ctx: QuestionContext, mixed: boolean): ConcreteMode {
-  if (mode !== "hyouki" && mode !== "star") return mode;
+  if (!isJlptMode(mode)) return mode;
   const mine = (ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode);
   if (!mine.length) return "choice";
   if (mixed) {
@@ -143,7 +147,9 @@ export function buildQuestion(mode: ConcreteMode, ctx: QuestionContext): Questio
       return { mode, items: [it], example, options: shuffle([answer, ...wrong], rand), answer };
     }
     case "hyouki":
-    case "star": {
+    case "star":
+    case "iikae":
+    case "youhou": {
       // The gap comes from the whole deck's pool: a 表記/★ question waits 12 questions like any word.
       const it = pickWeighted((ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode), 1, progress, recent, rand, gapFor(pool.length))[0];
       const q = it.jlpt!.q;

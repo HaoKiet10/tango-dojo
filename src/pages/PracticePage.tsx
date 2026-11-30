@@ -40,6 +40,8 @@ const MODES: Partial<Record<ConcreteMode, ComponentType<ModeProps>>> = {
   order: OrderMode,
   hyouki: JlptMode,
   star: JlptMode,
+  iikae: JlptMode,
+  youhou: JlptMode,
 };
 
 interface Props { settings: Settings; onSettings: (p: Partial<Settings>) => void; rand?: Rand }

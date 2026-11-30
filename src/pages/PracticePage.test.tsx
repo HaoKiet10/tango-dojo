@@ -213,3 +213,9 @@ test("表記 practice: the question, then Không biết shows the explanation", 
   expect(screen.getByTestId("verdict")).toHaveTextContent("Chưa đúng");
   expect(screen.getByTestId("jlpt-explain")).toBeInTheDocument();
 });
+
+test("用法 practice shows its instruction and four sentences", () => {
+  renderPractice({ deck: "vocab", level: "4", mode: "youhou" });
+  expect(screen.getByText("つぎの ことばの 使い方として いちばん 正しい 文を えらんで ください。")).toBeInTheDocument();
+  expect(screen.getAllByTestId("choice-option")).toHaveLength(4);
+});

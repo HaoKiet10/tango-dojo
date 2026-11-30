@@ -13,6 +13,8 @@ export const MODE_LABELS: Record<Mode, { vi: string; ja: string }> = {
   order: { vi: "Sắp xếp câu", ja: "並べ替え" },
   hyouki: { vi: "Chính tả kanji", ja: "表記" },
   star: { vi: "Câu ★", ja: "文の組み立て" },
+  iikae: { vi: "Từ đồng nghĩa", ja: "言い換え" },
+  youhou: { vi: "Cách dùng từ", ja: "用法" },
 };
 export const DECK_LABELS: Record<Deck, { full: string; short: string }> = {
   kanji: { full: "Kanji 漢字", short: "Kanji" },

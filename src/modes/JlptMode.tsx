@@ -7,6 +7,8 @@ import type { ModeProps } from "./types";
 const INSTRUCTIONS = {
   hyouki: "＿＿の ことばを 漢字で 書くと、どれが 正しいですか。",
   star: "★に 入る ものを えらんで ください。",
+  iikae: "＿＿の ことばに 意味が いちばん 近い ものを えらんで ください。",
+  youhou: "つぎの ことばの 使い方として いちばん 正しい 文を えらんで ください。",
 } as const;
 
 /** JLPT-format practice (表記, ★): the exam's instruction, the prompt, four options. */

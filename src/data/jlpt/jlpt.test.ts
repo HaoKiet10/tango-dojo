@@ -1,9 +1,9 @@
 import type { MockPaper } from "../mock/types";
 import { validatePaper } from "../../lib/mockLayout";
 import { ITEMS } from "../items";
-import { HYOUKI, JLPT_ITEMS, STAR } from ".";
+import { HYOUKI, IIKAE, JLPT_ITEMS, STAR, YOUHOU } from ".";
 
-const asPaper = (kind: "hyouki" | "star", qs: typeof HYOUKI): MockPaper => ({
+const asPaper = (kind: "hyouki" | "star" | "iikae" | "youhou", qs: typeof HYOUKI): MockPaper => ({
   id: "practice", level: 4, title: "practice",
   sections: [{ id: "moji", minutes: 1, parts: [{ kind, instructions: "-", questions: qs }] }],
 });
@@ -20,8 +20,7 @@ test("JLPT items have their own ids, the right deck, and stay out of ITEMS", () 
   expect(ids.filter(id => itemIds.has(id))).toEqual([]);
   for (const it of JLPT_ITEMS) {
     expect(it.jlpt).toBeDefined();
-    expect(it.deck).toBe(it.jlpt!.kind === "hyouki" ? "vocab" : "grammar");
-    expect(it.id.startsWith(it.jlpt!.kind === "hyouki" ? "hy:" : "st:")).toBe(true);
+    expect(it.deck).toBe(it.jlpt!.kind === "star" ? "grammar" : "vocab");
     expect(it.word).toBe(it.jlpt!.q.options[it.jlpt!.q.answer]);
   }
   expect(ITEMS.some(i => i.jlpt)).toBe(false);
@@ -36,4 +35,14 @@ test("question counts per kind and level", () => {
   const count = (qs: typeof HYOUKI, level: number) => qs.filter(q => q.level === level).length;
   expect([count(HYOUKI, 4), count(HYOUKI, 3)]).toEqual([24, 24]);
   expect([count(STAR, 5), count(STAR, 4), count(STAR, 3)]).toEqual([8, 16, 16]);
+});
+
+test("言い換え and 用法 are vocab items at N4/N3 with their own prefixes", () => {
+  for (const [kind, prefix, qs] of [["iikae", "ik:", IIKAE], ["youhou", "yh:", YOUHOU]] as const) {
+    expect(validatePaper(asPaper(kind as never, qs), { layout: false })).toEqual([]);
+    const items = JLPT_ITEMS.filter(i => i.jlpt?.kind === kind);
+    expect(items.length).toBe(qs.length);
+    for (const it of items) { expect(it.deck).toBe("vocab"); expect(it.id.startsWith(prefix)).toBe(true); }
+    expect(qs.every(q => q.level === 4 || q.level === 3)).toBe(true);
+  }
 });
