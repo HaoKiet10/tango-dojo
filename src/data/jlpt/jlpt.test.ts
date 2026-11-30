@@ -46,3 +46,9 @@ test("言い換え and 用法 are vocab items at N4/N3 with their own prefixes",
     expect(qs.every(q => q.level === 4 || q.level === 3)).toBe(true);
   }
 });
+
+test("言い換え and 用法 counts per level", () => {
+  const count = (qs: typeof IIKAE, level: number) => qs.filter(q => q.level === level).length;
+  expect([count(IIKAE, 4), count(IIKAE, 3)]).toEqual([24, 24]);
+  expect([count(YOUHOU, 4), count(YOUHOU, 3)]).toEqual([16, 16]);
+});
