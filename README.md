@@ -28,6 +28,8 @@ Luyện Kanji, Từ vựng & Ngữ pháp tiếng Nhật trình độ **N5–N3**
 | Thẻ ghi nhớ · カード | Lật thẻ, tự đánh giá "Đã nhớ / Chưa nhớ" |
 | Chọn ngữ pháp · 文法形式 | Chọn mẫu ngữ pháp đúng cho chỗ trống (chỉ ngữ pháp) |
 | Sắp xếp câu · 並べ替え | Bấm các mảnh câu theo đúng thứ tự (chỉ ngữ pháp) |
+| Chính tả kanji · 表記 | Chọn cách viết kanji đúng cho từ viết bằng hiragana, như đề JLPT (chỉ từ vựng) |
+| Câu ★ · 文の組み立て | Chọn mảnh câu nằm ở vị trí ★, như đề JLPT (chỉ ngữ pháp) |
 
 - Sau mỗi câu, trang luôn chờ bạn bấm **Tiếp 次へ** (hoặc Enter).
 - Chữ hay sai xuất hiện nhiều hơn một chút, nhưng một chữ không quay lại trong 12 câu kế tiếp. Cách chọn câu hỏi và mọi con số có thể chỉnh nằm ở [docs/how-picking-works.md](docs/how-picking-works.md) và `src/lib/tuning.ts`.

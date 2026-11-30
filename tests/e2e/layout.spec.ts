@@ -3,8 +3,8 @@ import { answerAny, expectNoHorizontalOverflow, expectReachable, expectTapTarget
 
 const MODES = {
   kanji: ["mixed", "choice", "match", "type", "spell", "cards"],
-  vocab: ["mixed", "choice", "match", "type", "spell", "fill", "cards"],
-  grammar: ["mixed", "choice", "grammar", "order"],
+  vocab: ["mixed", "choice", "match", "type", "spell", "fill", "cards", "hyouki"],
+  grammar: ["mixed", "choice", "grammar", "order", "star"],
 } as const;
 const TARGETS = '[data-testid="choice-option"],[data-testid="tile"],[data-testid="match-left"],[data-testid="match-right"],[data-testid="check-button"],[data-testid="next-button"],[data-testid="rate-good"],[data-testid="rate-again"],[data-testid="idk-button"]';
 
