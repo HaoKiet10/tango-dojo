@@ -177,7 +177,25 @@ test("every tab label fits inside its tab", async ({ page }, info) => {
 test("an old #/kana link opens the Kana part of Học", async ({ page }) => {
   await page.goto("./#/kana");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học 学習");
-  await expect(page.getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
+  const phone = page.viewportSize()!.width < 640;
+  if (phone) await expect(page.getByTestId("learn-summary")).toHaveText(/Kana かな/);
+  else await expect(page.getByRole("group", { name: "Phần" }).getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Học picks its part like Luyện tập: a sheet on a phone, chips inline from 640px", async ({ page }) => {
+  await page.goto("./#/learn/grammar");
+  if (page.viewportSize()!.width < 640) {
+    await expect(page.getByRole("group", { name: "Phần" })).toBeHidden();
+    await page.getByTestId("learn-summary").click();
+    await page.getByRole("dialog", { name: "Phần" }).getByRole("button", { name: "Kana かな" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByTestId("learn-summary")).toHaveText(/Kana かな/);
+  } else {
+    await expect(page.getByTestId("learn-summary")).toBeHidden();
+    await page.getByRole("group", { name: "Phần" }).getByRole("button", { name: "Kana かな" }).click();
+  }
+  await expect(page).toHaveURL(/#\/learn\/kana$/);
+  await expectNoHorizontalOverflow(page);
 });
 
 test("a long reading passage scrolls inside its card and leaves the options reachable", async ({ page }) => {

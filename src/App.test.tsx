@@ -57,10 +57,10 @@ describe("tabs: Học and Cài đặt", () => {
     render(<App />);
     go("#/kana");
     expect(h1()).toHaveTextContent("Học 学習");
-    expect(screen.getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(screen.getByRole("group", { name: "Phần" })).getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
     expect(tabs().getByRole("link", { name: "Học" })).toHaveAttribute("aria-current", "page");
     go("#/grammar");
-    expect(screen.getByRole("button", { name: "Ngữ pháp 文法" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(screen.getByRole("group", { name: "Phần" })).getByRole("button", { name: "Ngữ pháp 文法" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByTestId("grammar-row").length).toBeGreaterThan(0);
   });
 
