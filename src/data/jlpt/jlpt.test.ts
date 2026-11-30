@@ -1,7 +1,8 @@
 import type { MockPaper } from "../mock/types";
 import { validatePaper } from "../../lib/mockLayout";
 import { ITEMS } from "../items";
-import { HYOUKI, IIKAE, JLPT_ITEMS, JLPT_KINDS, STAR, YOUHOU } from ".";
+import { BUNSHOU, DOKKAI, HYOUKI, IIKAE, JLPT_ITEMS, JLPT_KINDS, STAR, YOUHOU } from ".";
+import type { JlptPassage } from "./types";
 
 const asPaper = (kind: "hyouki" | "star" | "iikae" | "youhou", qs: typeof HYOUKI): MockPaper => ({
   id: "practice", level: 4, title: "practice",
@@ -52,4 +53,22 @@ test("言い換え and 用法 counts per level", () => {
   const count = (qs: typeof IIKAE, level: number) => qs.filter(q => q.level === level).length;
   expect([count(IIKAE, 4), count(IIKAE, 3)]).toEqual([24, 24]);
   expect([count(YOUHOU, 4), count(YOUHOU, 3)]).toEqual([16, 16]);
+});
+
+test("passages: 文章の文法 6 per level, Đọc hiểu with the planned mix", () => {
+  const n = (ps: JlptPassage[], level: number, kind?: string) => ps.filter(p => p.level === level && (!kind || p.kind === kind)).length;
+  expect([n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([6, 6]);
+  for (const p of BUNSHOU) expect(p.questions.length).toBeGreaterThanOrEqual(4);
+  expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([4, 3, 3]);
+  expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([3, 3, 2, 2]);
+  const per = { short: 1, medium: 3, long: 4, info: 2 } as const;
+  for (const p of DOKKAI) expect(p.questions.length).toBe(per[p.kind as keyof typeof per]);
+});
+
+test("every passage question is well formed", () => {
+  const paper: MockPaper = { id: "p", level: 4, title: "p", sections: [{ id: "moji", minutes: 1, parts: [
+    { kind: "bunshou", instructions: "-", passages: BUNSHOU.map(p => ({ id: p.id, text: p.text, questions: p.questions })) },
+    { kind: "short", instructions: "-", passages: DOKKAI.map(p => ({ id: p.id, text: p.text, questions: p.questions })) },
+  ] }] };
+  expect(validatePaper(paper, { layout: false })).toEqual([]);
 });

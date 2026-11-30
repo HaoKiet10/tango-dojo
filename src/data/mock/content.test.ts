@@ -11,6 +11,7 @@ const practiceText = [
   ...VOCAB.flatMap(v => (v.sentence ? [v.sentence.ja] : [])),
   ...GRAMMAR.flatMap(g => g.examples.map(fullSentence)),
   ...JLPT_ITEMS.flatMap(i => [i.jlpt!.q.prompt, ...i.jlpt!.q.options]),
+  ...JLPT_ITEMS.flatMap(i => (i.jlpt!.passage ? [i.jlpt!.passage.text, ...i.jlpt!.passage.questions.flatMap(q => [q.prompt, ...q.options])] : [])),
 ].map(norm).filter(t => t.length >= 6);
 
 test("the published papers", () => {
@@ -29,8 +30,10 @@ test("question ids are unique across papers", () => {
 test("papers reuse no practice sentence, and practice reuses no paper text", () => {
   const paperText = MOCK_PAPERS.flatMap(p => questionsOf(p).flatMap(({ q, passage }) => [q.prompt, ...q.options, passage?.text ?? ""]))
     .map(norm).filter(t => t.length >= 6);
-  // A whole practice sentence inside paper text, or a long stretch of paper text inside practice. Short grammar
-  // endings (ようになりました) naturally occur in both and aren't reuse.
-  const clashes = paperText.flatMap(t => practiceText.filter(s => t.includes(s) || (t.length >= 12 && s.includes(t))).map(s => `${t} ⇄ ${s}`));
+  // The same text, or a stretch of 12+ characters of one inside the other. Short grammar endings
+  // (ようになりました) are options in both and occur inside sentences everywhere; they aren't reuse.
+  const clashes = paperText.flatMap(t => practiceText
+    .filter(s => (t.length >= 10 && t === s) || (s.length >= 12 && t.includes(s)) || (t.length >= 12 && s.includes(t)))
+    .map(s => `${t} ⇄ ${s}`));
   expect(clashes).toEqual([]);
 });
