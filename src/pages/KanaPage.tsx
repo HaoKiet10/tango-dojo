@@ -16,6 +16,68 @@ interface KanaStore { miss: Record<string, number>; seen: Record<string, number>
 interface Card { kana: string; readings: string[] }
 
 const KEY = "tango-dojo:kana";
+const SETTINGS_KEY = "tango-dojo:kana-settings";
+
+/** What the Kana part shows: the quiz (with its script, letter groups and answer type) or the chart. */
+export interface KanaSettings { view: "quiz" | "chart"; script: Script; sets: SetName[]; answer: Answer; chart: "h" | "k" }
+export const DEFAULT_KANA: KanaSettings = { view: "quiz", script: "h", sets: ["basic"], answer: "type", chart: "h" };
+
+export function loadKanaSettings(): KanaSettings {
+  try {
+    const d = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null");
+    if (!d || typeof d !== "object") return DEFAULT_KANA;
+    const sets = Array.isArray(d.sets) ? (d.sets as unknown[]).filter((x): x is SetName => x === "basic" || x === "dakuten" || x === "yoon") : [];
+    return {
+      view: d.view === "chart" ? "chart" : "quiz",
+      script: d.script === "k" || d.script === "hk" ? d.script : "h",
+      sets: sets.length ? [...new Set(sets)] : ["basic"],
+      answer: d.answer === "choice" ? "choice" : "type",
+      chart: d.chart === "k" ? "k" : "h",
+    };
+  } catch { return DEFAULT_KANA; }
+}
+export function saveKanaSettings(s: KanaSettings) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch { /* keep working unsaved */ } }
+
+const SCRIPT_LABELS: Record<Script, string> = { h: "Hiragana", k: "Katakana", hk: "Cả hai" };
+const ANSWER_LABELS: Record<Answer, string> = { type: "Gõ romaji", choice: "Trắc nghiệm" };
+
+/** One line naming the Kana choices, for the phone's summary button. */
+export function kanaSummary(s: KanaSettings): string {
+  if (s.view === "chart") return `Bảng chữ · ${s.chart === "k" ? "Katakana" : "Hiragana"}`;
+  const sets = (Object.keys(SET_LABELS) as SetName[]).filter(n => s.sets.includes(n)).map(n => SET_LABELS[n]).join("+");
+  return `${SCRIPT_LABELS[s.script]} · ${sets} · ${ANSWER_LABELS[s.answer]}`;
+}
+
+/** The Kana choices: stacked on a phone (inside the Học sheet), in a row from 640px. */
+export function KanaControls({ settings: s, onChange }: { settings: KanaSettings; onChange: (p: Partial<KanaSettings>) => void }) {
+  const toggleSet = (name: SetName) =>
+    onChange({ sets: s.sets.includes(name) ? (s.sets.length > 1 ? s.sets.filter(x => x !== name) : s.sets) : [...s.sets, name] });
+  return (
+    <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+      <Segmented label="Chế độ" value={s.view} onChange={view => onChange({ view })}
+        options={[{ value: "quiz", text: "Kiểm tra テスト" }, { value: "chart", text: "Bảng chữ 五十音表" }]} />
+      {s.view === "quiz" ? (
+        <>
+          <Segmented label="Bảng chữ" value={s.script} onChange={script => onChange({ script })}
+            options={(["h", "k", "hk"] as const).map(v => ({ value: v, text: SCRIPT_LABELS[v] }))} />
+          <div role="group" aria-label="Nhóm chữ" className="flex gap-1 rounded-card border border-line bg-surface p-1">
+            {(Object.keys(SETS) as SetName[]).map(n => (
+              <button key={n} type="button" aria-pressed={s.sets.includes(n)} onClick={() => toggleSet(n)}
+                className={`min-h-9 rounded-control px-3 text-sm ${s.sets.includes(n) ? "bg-active font-semibold text-ink" : "text-muted"}`}>
+                {SET_LABELS[n]}
+              </button>
+            ))}
+          </div>
+          <Segmented label="Cách trả lời" value={s.answer} onChange={answer => onChange({ answer })}
+            options={(["type", "choice"] as const).map(v => ({ value: v, text: ANSWER_LABELS[v] }))} />
+        </>
+      ) : (
+        <Segmented label="Bảng" value={s.chart} onChange={chart => onChange({ chart })}
+          options={[{ value: "h", text: "Hiragana" }, { value: "k", text: "Katakana" }]} />
+      )}
+    </div>
+  );
+}
 const SETS: Record<SetName, KanaCell[]> = { basic: KANA_BASIC, dakuten: KANA_DAKUTEN, yoon: KANA_YOON };
 const SET_LABELS: Record<SetName, string> = { basic: "Cơ bản", dakuten: "が・ぱ", yoon: "きゃ" };
 
@@ -39,22 +101,28 @@ function buildPool(script: Script, sets: SetName[]): Card[] {
   return out;
 }
 
-export function KanaPage({ rand = Math.random, embedded = false }: { rand?: Rand; embedded?: boolean }) {
-  const [view, setView] = useState<"quiz" | "chart">("quiz");
+/**
+ * The kana drills. Standalone it draws its own choices; inside Học, the page passes `settings` and
+ * shows the choices in its own picker (the phone's summary sheet), so the quiz starts near the top.
+ */
+export function KanaPage({ rand = Math.random, embedded = false, settings, onSettings }: {
+  rand?: Rand; embedded?: boolean; settings?: KanaSettings; onSettings?: (p: Partial<KanaSettings>) => void;
+}) {
+  const [own, setOwn] = useState<KanaSettings>(DEFAULT_KANA);
+  const s = settings ?? own;
+  const change = onSettings ?? ((p: Partial<KanaSettings>) => setOwn(o => ({ ...o, ...p })));
   return (
     <>
       {!embedded && <PageTitle>Luyện Kana かな</PageTitle>}
-      <Segmented label="Chế độ" value={view} onChange={setView}
-        options={[{ value: "quiz", text: "Kiểm tra テスト" }, { value: "chart", text: "Bảng chữ 五十音表" }]} />
-      <div className="mt-3">{view === "quiz" ? <KanaQuiz rand={rand} /> : <KanaChart />}</div>
+      {!settings && <KanaControls settings={s} onChange={change} />}
+      <div className={settings ? "" : "mt-3"}>
+        {s.view === "quiz" ? <KanaQuiz rand={rand} script={s.script} sets={s.sets} answerType={s.answer} /> : <KanaChart kata={s.chart} />}
+      </div>
     </>
   );
 }
 
-function KanaQuiz({ rand }: { rand: Rand }) {
-  const [script, setScript] = useState<Script>("h");
-  const [sets, setSets] = useState<SetName[]>(["basic"]);
-  const [answerType, setAnswerType] = useState<Answer>("type");
+function KanaQuiz({ rand, script, sets, answerType }: { rand: Rand; script: Script; sets: SetName[]; answerType: Answer }) {
   const [store, setStore] = useState(loadStore);
   const storeRef = useRef(store);
   const last = useRef<string | null>(null);
@@ -109,29 +177,11 @@ function KanaQuiz({ rand }: { rand: Rand }) {
     speak(card.kana, loadSettings().sound);
   };
 
-  const toggleSet = (name: SetName) =>
-    setSets(prev => (prev.includes(name) ? (prev.length > 1 ? prev.filter(x => x !== name) : prev) : [...prev, name]));
-
   const weak = Object.entries(store.miss).sort((a, b) => b[1] - a[1]).slice(0, 12);
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        <Segmented label="Bảng chữ" value={script} onChange={setScript}
-          options={[{ value: "h", text: "Hiragana" }, { value: "k", text: "Katakana" }, { value: "hk", text: "Cả hai" }]} />
-        <div role="group" aria-label="Nhóm chữ" className="flex gap-1 rounded-card border border-line bg-surface p-1">
-          {(Object.keys(SETS) as SetName[]).map(n => (
-            <button key={n} type="button" aria-pressed={sets.includes(n)} onClick={() => toggleSet(n)}
-              className={`min-h-9 rounded-control px-3 text-sm ${sets.includes(n) ? "bg-active font-semibold text-ink" : "text-muted"}`}>
-              {SET_LABELS[n]}
-            </button>
-          ))}
-        </div>
-        <Segmented label="Cách trả lời" value={answerType} onChange={setAnswerType}
-          options={[{ value: "type", text: "Gõ romaji" }, { value: "choice", text: "Trắc nghiệm" }]} />
-      </div>
-
-      <section data-testid="question" className="mt-3 rounded-card border border-line bg-surface p-4 sm:p-6">
+      <section data-testid="question" className="rounded-card border border-line bg-surface p-4 sm:p-6">
         <button type="button" data-testid="kana-prompt" onClick={() => speak(card.kana, loadSettings().sound)}
           className="mx-auto block font-jp text-[clamp(72px,28vw,120px)] leading-[1.1]" aria-label={undefined}>
           {card.kana}
@@ -175,8 +225,7 @@ function KanaQuiz({ rand }: { rand: Rand }) {
   );
 }
 
-function KanaChart() {
-  const [kata, setKata] = useState<"h" | "k">("h");
+function KanaChart({ kata }: { kata: "h" | "k" }) {
   const block = (title: string, cells: KanaCell[], cols: string) => (
     <>
       <h2 className="mb-2 mt-4 text-base font-semibold">{title}</h2>
@@ -197,9 +246,7 @@ function KanaChart() {
   );
   return (
     <>
-      <Segmented label="Bảng" value={kata} onChange={setKata}
-        options={[{ value: "h", text: "Hiragana" }, { value: "k", text: "Katakana" }]} />
-      <p className="m-0 mt-2 text-sm text-muted">Bấm vào chữ bất kỳ để nghe phát âm.</p>
+      <p className="m-0 text-sm text-muted">Bấm vào chữ bất kỳ để nghe phát âm.</p>
       {block("Cơ bản", KANA_BASIC, "grid-cols-5")}
       {block("Âm đục & bán đục (dakuten)", KANA_DAKUTEN, "grid-cols-5")}
       {block("Âm ghép (yōon)", KANA_YOON, "grid-cols-3")}

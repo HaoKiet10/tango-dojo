@@ -5,7 +5,7 @@ import { SettingsSheet } from "../components/SettingsSheet";
 import { SheetButton } from "../components/SettingsSummary";
 import type { LearnPart } from "../lib/useHashRoute";
 import { GrammarPage } from "./GrammarPage";
-import { KanaPage } from "./KanaPage";
+import { KanaControls, KanaPage, kanaSummary, loadKanaSettings, saveKanaSettings, type KanaSettings } from "./KanaPage";
 
 const KEY = "tango-dojo:learn";
 const PARTS: { value: LearnPart; text: string }[] = [{ value: "grammar", text: "Ngữ pháp 文法" }, { value: "kana", text: "Kana かな" }];
@@ -23,21 +23,28 @@ export function LearnPage({ part }: { part?: LearnPart }) {
     try { localStorage.setItem(KEY, shown); } catch { /* storage blocked: just don't remember */ }
   }, [shown]);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [kana, setKana] = useState<KanaSettings>(loadKanaSettings);
+  const changeKana = (p: Partial<KanaSettings>) => setKana(k => { const n = { ...k, ...p }; saveKanaSettings(n); return n; });
   const pick = (p: LearnPart) => {
     setChosen(p);
-    setSheetOpen(false);
     window.location.hash = "#/learn/" + p;
   };
+  // Every Học choice in one place: the part, then that part's own choices (Ngữ pháp keeps its filters in its list).
+  const controls = (
+    <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+      <Segmented label="Phần" value={shown} onChange={pick} options={PARTS} />
+      {shown === "kana" && <KanaControls settings={kana} onChange={changeKana} />}
+    </div>
+  );
   return (
     <>
       <PageTitle>Học 学習</PageTitle>
       {/* The same picker as Luyện tập: a summary button and bottom sheet on a phone, the chips inline from 640px. */}
-      <SheetButton testId="learn-summary" onOpen={() => setSheetOpen(true)} text={PARTS.find(p => p.value === shown)!.text} />
-      <SettingsSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Phần 部分" label="Phần">
-        <Segmented label="Phần" value={shown} onChange={pick} options={PARTS} />
-      </SettingsSheet>
-      <div className="hidden sm:block"><Segmented label="Phần" value={shown} onChange={pick} options={PARTS} /></div>
-      <div className="mt-2">{shown === "grammar" ? <GrammarPage embedded /> : <KanaPage embedded />}</div>
+      <SheetButton testId="learn-summary" onOpen={() => setSheetOpen(true)}
+        text={shown === "grammar" ? "Ngữ pháp 文法" : `Kana · ${kanaSummary(kana)}`} />
+      <SettingsSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Học 学習" label="Học">{controls}</SettingsSheet>
+      <div className="hidden sm:block">{controls}</div>
+      <div className="mt-3">{shown === "grammar" ? <GrammarPage embedded /> : <KanaPage embedded settings={kana} onSettings={changeKana} />}</div>
     </>
   );
 }

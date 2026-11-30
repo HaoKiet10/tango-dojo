@@ -14,8 +14,8 @@ export function SheetButton({ text, onOpen, testId }: { text: string; onOpen: ()
   return (
     <button type="button" data-testid={testId} onClick={onOpen} aria-haspopup="dialog"
       className="flex min-h-11 w-full items-center justify-between rounded-card border border-line bg-surface px-4 text-left text-sm sm:hidden">
-      <span>{text}</span>
-      <span aria-hidden="true" className="text-muted">▾</span>
+      <span className="min-w-0 truncate">{text}</span>
+      <span aria-hidden="true" className="ml-2 shrink-0 text-muted">▾</span>
     </button>
   );
 }

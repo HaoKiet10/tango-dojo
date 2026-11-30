@@ -97,7 +97,14 @@ for (const route of ["grammar", "progress", "kana", "learn", "settings"]) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expectNoHorizontalOverflow(page);
     if (route === "kana") {
-      await page.getByRole("button", { name: "Bảng chữ 五十音表" }).click();
+      if (page.viewportSize()!.width < 640) {                     // phone: Kana's choices are in the Học sheet
+        await page.getByTestId("learn-summary").click();
+        const sheet = page.getByRole("dialog", { name: "Học" });
+        await sheet.getByRole("button", { name: "Bảng chữ 五十音表" }).click();
+        await sheet.getByRole("button", { name: "Xong" }).click();
+      } else {
+        await page.getByRole("button", { name: "Bảng chữ 五十音表" }).click();
+      }
       await expect(page.getByTestId("kana-cell")).toHaveCount(104);
       await expectNoHorizontalOverflow(page);
     }
@@ -178,7 +185,7 @@ test("an old #/kana link opens the Kana part of Học", async ({ page }) => {
   await page.goto("./#/kana");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học 学習");
   const phone = page.viewportSize()!.width < 640;
-  if (phone) await expect(page.getByTestId("learn-summary")).toHaveText(/Kana かな/);
+  if (phone) await expect(page.getByTestId("learn-summary")).toHaveText(/^Kana · /);
   else await expect(page.getByRole("group", { name: "Phần" }).getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -187,9 +194,16 @@ test("Học picks its part like Luyện tập: a sheet on a phone, chips inline 
   if (page.viewportSize()!.width < 640) {
     await expect(page.getByRole("group", { name: "Phần" })).toBeHidden();
     await page.getByTestId("learn-summary").click();
-    await page.getByRole("dialog", { name: "Phần" }).getByRole("button", { name: "Kana かな" }).click();
+    const sheet = page.getByRole("dialog", { name: "Học" });
+    await sheet.getByRole("button", { name: "Kana かな" }).click();
+    await sheet.getByRole("button", { name: "Katakana" }).click();          // Kana's own choices are in the same sheet
+    await expectNoHorizontalOverflow(page);
+    await sheet.getByRole("button", { name: "Xong" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.getByTestId("learn-summary")).toHaveText(/Kana かな/);
+    await expect(page.getByTestId("learn-summary")).toHaveText(/^Kana · Katakana · /);
+    await expect(page.getByRole("group", { name: "Cách trả lời" })).toBeHidden();   // no rows of choices above the quiz
+    const top = await page.getByTestId("kana-prompt").evaluate(e => e.getBoundingClientRect().top);
+    expect(top, "the kana starts in the top half of the screen").toBeLessThan(page.viewportSize()!.height / 2);
   } else {
     await expect(page.getByTestId("learn-summary")).toBeHidden();
     await page.getByRole("group", { name: "Phần" }).getByRole("button", { name: "Kana かな" }).click();
