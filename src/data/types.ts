@@ -1,3 +1,4 @@
+import type { JlptKind, JlptQuestion } from "./jlpt/types";
 export type Level = 5 | 4 | 3;
 export type Deck = "kanji" | "vocab" | "grammar";
 export type Pos = "n" | "v" | "i" | "na" | "adv";
@@ -37,4 +38,6 @@ export interface Item {
   hanViet?: string; on?: string; kun?: string;
   pos?: Pos; sentence?: { ja: string; vi: string };
   grammar?: Grammar;
+  /** A JLPT-format practice question (表記 or ★); these live in JLPT_ITEMS, never in ITEMS. */
+  jlpt?: { kind: JlptKind; q: JlptQuestion };
 }
