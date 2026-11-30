@@ -65,7 +65,8 @@ These numbers are in `tuning.ts` too. They never change what practice asks.
 | Setting | Value | What it does |
 |---|---|---|
 | `DEFAULT_GOAL` | 20 | Answers a day until changed in settings. Every answered word counts: a Kéo nối round adds 5. |
-| `GOAL_CHOICES` | 10, 20, 40 | The goals offered in settings. |
+| `GOAL_CHOICES` | 10, 20, 40 | The one-tap goal chips on Cài đặt. |
+| `GOAL_MIN`, `GOAL_MAX`, `GOAL_STEP` | 5, 200, 5 | A custom goal's range, and the step of the − / + buttons. |
 | `FALLBACK_STAMP` | 道 | The stamp for a goal day with no kanji answered right. |
 | `STAMP_WEEKS` | 8 | Weeks on the Tiến độ stamp card. |
 | `RANKS` | 10級 at 1 goal day … 1級 at 60, 初段 at 100, 二段 at 200, 三段 at 365 | Rank by *total* goal days; it never goes down. |

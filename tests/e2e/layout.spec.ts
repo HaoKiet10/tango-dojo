@@ -89,7 +89,7 @@ test("settings sheet opens on phones, inline controls on larger screens", async 
   await expectNoHorizontalOverflow(page);
 });
 
-for (const route of ["grammar", "progress", "kana"]) {
+for (const route of ["grammar", "progress", "kana", "learn", "settings"]) {
   test(`${route} page fits the screen`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -155,11 +155,29 @@ test("the stamp card on Tiến độ fits the screen", async ({ page }) => {
   await expectNoHorizontalOverflow(page);
 });
 
-test("the daily goal chips are at least 36px", async ({ page }, info) => {
-  await gotoPractice(page, {});
-  if (info.project.name.startsWith("phone")) await page.getByTestId("settings-summary").click();
-  await expect(page.locator('[role="group"][aria-label="Mục tiêu mỗi ngày"] button:visible')).toHaveCount(3);
-  await expectTapTargets(page, '[role="group"][aria-label="Mục tiêu mỗi ngày"] button:visible', 36);
+test("Cài đặt: goal controls, sound and reset are full-size tap targets", async ({ page }) => {
+  await page.goto("./#/settings");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cài đặt 設定");
+  await expect(page.locator('[role="group"][aria-label="Mục tiêu mỗi ngày"] button')).toHaveCount(3);
+  await expectTapTargets(page, 'main button, main input');
+  await page.getByRole("button", { name: "Tăng" }).click();
+  await expect(page.getByRole("spinbutton", { name: "Số câu mỗi ngày" })).toHaveValue("25");
+  await expectNoHorizontalOverflow(page);
+});
+
+test("every tab label fits inside its tab", async ({ page }, info) => {
+  test.skip(!info.project.name.startsWith("phone"), "the tab bar is phone-only");
+  await page.goto("./#/practice");
+  const clipped = await page.locator('nav[aria-label="Thanh tab"] a').evaluateAll(links =>
+    links.filter(a => a.scrollWidth > a.clientWidth).map(a => a.textContent));
+  expect(clipped).toEqual([]);
+  await expect(page.locator('nav[aria-label="Thanh tab"] a')).toHaveCount(5);
+});
+
+test("an old #/kana link opens the Kana part of Học", async ({ page }) => {
+  await page.goto("./#/kana");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học 学習");
+  await expect(page.getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("a long reading passage scrolls inside its card and leaves the options reachable", async ({ page }) => {

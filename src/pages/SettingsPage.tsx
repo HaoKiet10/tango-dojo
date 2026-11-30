@@ -24,10 +24,12 @@ export function SettingsPage({ settings, onSettings }: { settings: Settings; onS
       </Section>
       <Section title="Âm thanh · 音">
         <label className="flex min-h-11 items-center gap-3 text-sm">
+          {/* A 44px hit area around the 24px track. */}
           <button type="button" role="switch" aria-checked={settings.sound} aria-label="Âm thanh 音"
-            onClick={() => onSettings({ sound: !settings.sound })}
-            className={`relative h-6 w-10 rounded-full transition-colors ${settings.sound ? "bg-primary" : "bg-control"}`}>
-            <span className={`absolute top-1 h-4 w-4 rounded-full bg-on-primary transition-transform ${settings.sound ? "translate-x-5" : "translate-x-1"} left-0`} />
+            onClick={() => onSettings({ sound: !settings.sound })} className="flex min-h-11 min-w-11 items-center">
+            <span aria-hidden="true" className={`relative block h-6 w-10 rounded-full transition-colors ${settings.sound ? "bg-primary" : "bg-control"}`}>
+              <span className={`absolute left-0 top-1 h-4 w-4 rounded-full bg-on-primary transition-transform ${settings.sound ? "translate-x-5" : "translate-x-1"}`} />
+            </span>
           </button>
           <span aria-hidden="true">Đọc tiếng Nhật khi trả lời</span>
         </label>
