@@ -39,11 +39,11 @@ function buildPool(script: Script, sets: SetName[]): Card[] {
   return out;
 }
 
-export function KanaPage({ rand = Math.random }: { rand?: Rand }) {
+export function KanaPage({ rand = Math.random, embedded = false }: { rand?: Rand; embedded?: boolean }) {
   const [view, setView] = useState<"quiz" | "chart">("quiz");
   return (
     <>
-      <PageTitle>Luyện Kana かな</PageTitle>
+      {!embedded && <PageTitle>Luyện Kana かな</PageTitle>}
       <Segmented label="Chế độ" value={view} onChange={setView}
         options={[{ value: "quiz", text: "Kiểm tra テスト" }, { value: "chart", text: "Bảng chữ 五十音表" }]} />
       <div className="mt-3">{view === "quiz" ? <KanaQuiz rand={rand} /> : <KanaChart />}</div>

@@ -21,9 +21,9 @@ test("tab click changes route and h1", async () => {
   await userEvent.click(tabs().getByRole("link", { name: "Tiến độ" }));
   expect(window.location.hash).toBe("#/progress");
   expect(h1()).toHaveTextContent("Tiến độ 進捗");
-  await userEvent.click(tabs().getByRole("link", { name: "Kana" }));
-  expect(h1()).toHaveTextContent("Luyện Kana かな");
-  expect(tabs().getByRole("link", { name: "Kana" })).toHaveAttribute("aria-current", "page");
+  await userEvent.click(tabs().getByRole("link", { name: "Học" }));
+  expect(h1()).toHaveTextContent("Học 学習");
+  expect(tabs().getByRole("link", { name: "Học" })).toHaveAttribute("aria-current", "page");
 });
 
 test("unknown hash falls back to practice", () => {
@@ -38,10 +38,35 @@ test("hash change from outside switches page", () => {
   expect(h1()).toHaveTextContent("Tiến độ 進捗");
 });
 
-test("the Thi thử tab sits after Ngữ pháp and opens the mock tests", async () => {
+test("the Thi thử tab opens the mock tests", async () => {
   render(<App />);
-  expect(tabs().getAllByRole("link").map(a => a.textContent)).toEqual(["Luyện tập", "Ngữ pháp", "Thi thử", "Tiến độ", "Kana"]);
   await userEvent.click(tabs().getByRole("link", { name: "Thi thử" }));
   expect(h1()).toHaveTextContent("Thi thử 模擬試験");
   expect(screen.getByTestId("mock-list")).toBeInTheDocument();
+});
+
+describe("tabs: Học and Cài đặt", () => {
+  const go = (hash: string) => act(() => { window.location.hash = hash; window.dispatchEvent(new HashChangeEvent("hashchange")); });
+
+  test("the five tabs", () => {
+    render(<App />);
+    expect(tabs().getAllByRole("link").map(a => a.textContent)).toEqual(["Luyện tập", "Học", "Thi thử", "Tiến độ", "Cài đặt"]);
+  });
+
+  test("old #/kana and #/grammar links open their part of Học", () => {
+    render(<App />);
+    go("#/kana");
+    expect(h1()).toHaveTextContent("Học 学習");
+    expect(screen.getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
+    expect(tabs().getByRole("link", { name: "Học" })).toHaveAttribute("aria-current", "page");
+    go("#/grammar");
+    expect(screen.getByRole("button", { name: "Ngữ pháp 文法" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByTestId("grammar-row").length).toBeGreaterThan(0);
+  });
+
+  test("#/settings opens Cài đặt", () => {
+    render(<App />);
+    go("#/settings");
+    expect(h1()).toHaveTextContent("Cài đặt 設定");
+  });
 });

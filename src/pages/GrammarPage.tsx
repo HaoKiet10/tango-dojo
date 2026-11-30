@@ -36,7 +36,7 @@ function Row({ g }: { g: Grammar }) {
   );
 }
 
-export function GrammarPage() {
+export function GrammarPage({ embedded = false }: { embedded?: boolean } = {}) {
   const [level, setLevel] = useState<LevelFilter>("both");
   const [query, setQuery] = useState("");
   const q = fold(query.trim());
@@ -45,7 +45,7 @@ export function GrammarPage() {
 
   return (
     <>
-      <PageTitle>Ngữ pháp 文法</PageTitle>
+      {!embedded && <PageTitle>Ngữ pháp 文法</PageTitle>}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Segmented label="Cấp độ" value={level} onChange={setLevel} tall
           options={(["5", "4", "3", "both"] as const).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
