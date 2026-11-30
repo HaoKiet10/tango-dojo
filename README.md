@@ -29,6 +29,8 @@ Luyện Kanji, Từ vựng & Ngữ pháp tiếng Nhật trình độ **N5–N3**
 | Chọn ngữ pháp · 文法形式 | Chọn mẫu ngữ pháp đúng cho chỗ trống (chỉ ngữ pháp) |
 | Sắp xếp câu · 並べ替え | Bấm các mảnh câu theo đúng thứ tự (chỉ ngữ pháp) |
 | Chính tả kanji · 表記 | Chọn cách viết kanji đúng cho từ viết bằng hiragana, như đề JLPT (chỉ từ vựng) |
+| Từ đồng nghĩa · 言い換え | Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân (chỉ từ vựng) |
+| Cách dùng từ · 用法 | Chọn câu dùng từ đúng nhất trong 4 câu (chỉ từ vựng) |
 | Câu ★ · 文の組み立て | Chọn mảnh câu nằm ở vị trí ★, như đề JLPT (chỉ ngữ pháp) |
 
 - Sau mỗi câu, trang luôn chờ bạn bấm **Tiếp 次へ** (hoặc Enter).
