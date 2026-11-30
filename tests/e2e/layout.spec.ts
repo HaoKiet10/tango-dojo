@@ -32,10 +32,10 @@ for (const deck of ["kanji", "vocab", "grammar", "reading"] as const) {
         if (isPhone) {
           const gap = await page.getByTestId("next-button").evaluate(btn => {
             const bar = btn.parentElement!.getBoundingClientRect();
-            const body = document.querySelector("[aria-live] .text-ink")!.getBoundingClientRect();   // Tiếp is in its own row now
+            const body = btn.closest("[aria-live]")!.querySelector(".text-ink")!.getBoundingClientRect();
             return Math.round(bar.top - body.bottom);
           });
-          expect(gap, "explanation ends above the Tiếp row").toBeGreaterThanOrEqual(0);
+          expect(gap, "explanation ends above the pinned Next bar").toBeGreaterThanOrEqual(0);
         }
         await expectTapTargets(page, TARGETS);
         await page.waitForTimeout(1200);
