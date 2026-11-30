@@ -209,3 +209,20 @@ test("a long reading passage scrolls inside its card and leaves the options reac
   await expect(page.getByTestId("choice-option").first()).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+test("on a phone the tab bar steps aside while typing an answer, and returns after", async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 640, "the tab bar is phone-only");
+  await gotoPractice(page, { deck: "vocab", mode: "type", level: "4" });
+  const bar = page.getByRole("navigation", { name: "Thanh tab" });
+  const box = page.getByTestId("type-input");
+  await expect(box).toBeFocused();                  // the answer box focuses itself
+  await expect(bar).toBeHidden();
+  await box.blur();
+  await expect(bar).toBeVisible();
+  await box.focus();
+  await expect(bar).toBeHidden();
+  await box.fill("zzz");
+  await page.getByTestId("check-button").click();   // after answering, focus moves to Next and the bar is back
+  await expect(bar).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});
