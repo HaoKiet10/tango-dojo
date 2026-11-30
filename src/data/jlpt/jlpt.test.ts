@@ -1,7 +1,7 @@
 import type { MockPaper } from "../mock/types";
 import { validatePaper } from "../../lib/mockLayout";
 import { ITEMS } from "../items";
-import { HYOUKI, IIKAE, JLPT_ITEMS, STAR, YOUHOU } from ".";
+import { HYOUKI, IIKAE, JLPT_ITEMS, JLPT_KINDS, STAR, YOUHOU } from ".";
 
 const asPaper = (kind: "hyouki" | "star" | "iikae" | "youhou", qs: typeof HYOUKI): MockPaper => ({
   id: "practice", level: 4, title: "practice",
@@ -20,7 +20,8 @@ test("JLPT items have their own ids, the right deck, and stay out of ITEMS", () 
   expect(ids.filter(id => itemIds.has(id))).toEqual([]);
   for (const it of JLPT_ITEMS) {
     expect(it.jlpt).toBeDefined();
-    expect(it.deck).toBe(it.jlpt!.kind === "star" ? "grammar" : "vocab");
+    expect(it.deck).toBe(JLPT_KINDS[it.jlpt!.kind].deck);
+    expect(it.id.startsWith(JLPT_KINDS[it.jlpt!.kind].prefix)).toBe(true);
     expect(it.word).toBe(it.jlpt!.q.options[it.jlpt!.q.answer]);
   }
   expect(ITEMS.some(i => i.jlpt)).toBe(false);

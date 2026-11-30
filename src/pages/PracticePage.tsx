@@ -42,6 +42,8 @@ const MODES: Partial<Record<ConcreteMode, ComponentType<ModeProps>>> = {
   star: JlptMode,
   iikae: JlptMode,
   youhou: JlptMode,
+  bunshou: JlptMode,
+  dokkai: JlptMode,
 };
 
 interface Props { settings: Settings; onSettings: (p: Partial<Settings>) => void; rand?: Rand }
@@ -58,8 +60,9 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
   const [sheetOpen, setSheetOpen] = useState(false);
   const [qid, setQid] = useState(0);
 
-  const pool = useMemo(() => poolFor(ITEMS, settings.deck, settings.level), [settings.deck, settings.level]);
   const jlpt = useMemo(() => poolFor(JLPT_ITEMS, settings.deck, settings.level), [settings.deck, settings.level]);
+  // Đọc hiểu has no words of its own: its passages are its pool (and size its gap).
+  const pool = useMemo(() => (settings.deck === "reading" ? jlpt : poolFor(ITEMS, settings.deck, settings.level)), [settings.deck, settings.level, jlpt]);
 
   const makeQuestion = useCallback((): Question => {
     let mode: ConcreteMode = settings.mode === "mixed" ? pickMode(settings.deck, rand) : settings.mode;

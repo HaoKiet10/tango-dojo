@@ -9,7 +9,7 @@ import { availableModes } from "./question";
 function fit(s: Settings): Settings {
   const next = { ...s };
   if (next.mode !== "mixed" && !availableModes(next.deck).includes(next.mode)) next.mode = "mixed";
-  if (next.deck === "vocab" && next.level === "5") next.level = "4";
+  if ((next.deck === "vocab" || next.deck === "reading") && next.level === "5") next.level = "4";
   return next;
 }
 

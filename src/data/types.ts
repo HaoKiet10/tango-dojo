@@ -1,6 +1,6 @@
-import type { JlptKind, JlptQuestion } from "./jlpt/types";
+import type { JlptKind, JlptPassage, JlptQuestion } from "./jlpt/types";
 export type Level = 5 | 4 | 3;
-export type Deck = "kanji" | "vocab" | "grammar";
+export type Deck = "kanji" | "vocab" | "grammar" | "reading";
 export type Pos = "n" | "v" | "i" | "na" | "adv";
 
 export interface Kanji {
@@ -39,5 +39,5 @@ export interface Item {
   pos?: Pos; sentence?: { ja: string; vi: string };
   grammar?: Grammar;
   /** A JLPT-format practice question (表記 or ★); these live in JLPT_ITEMS, never in ITEMS. */
-  jlpt?: { kind: JlptKind; q: JlptQuestion };
+  jlpt?: { kind: JlptKind; q: JlptQuestion; passage?: JlptPassage };
 }

@@ -19,7 +19,7 @@ export interface Question {
   answer?: string;
   tiles?: string[];
   /** Which of a grammar pattern's two examples the question uses. */
-  example?: 0 | 1;
+  example?: number;
 }
 
 /** A grammar pattern without its bracketed Vietnamese note: "〜と (cùng với)" → "〜と". */
@@ -46,7 +46,8 @@ export interface QuestionContext { pool: Item[]; all: Item[]; progress: Progress
 const DECK_MODES: Record<Deck, ConcreteMode[]> = {
   kanji: ["choice", "match", "type", "spell", "cards"],
   vocab: ["choice", "match", "type", "spell", "fill", "cards", "hyouki", "iikae", "youhou"],
-  grammar: ["choice", "grammar", "order", "star"],
+  grammar: ["choice", "grammar", "order", "star", "bunshou"],
+  reading: ["dokkai"],
 };
 export const availableModes = (deck: Deck): ConcreteMode[] => DECK_MODES[deck];
 
@@ -65,7 +66,8 @@ const sameDeck = (all: Item[], it: Item) => all.filter(x => x.deck === it.deck);
  * In Hỗn hợp it also does when every such question is still inside its gap, rather than repeating one.
  */
 /** Modes that ask JLPT practice items (JLPT_ITEMS) rather than words. */
-export const isJlptMode = (m: ConcreteMode): m is JlptKind => m === "hyouki" || m === "star" || m === "iikae" || m === "youhou";
+export const isJlptMode = (m: ConcreteMode): m is JlptKind =>
+  m === "hyouki" || m === "star" || m === "iikae" || m === "youhou" || m === "bunshou" || m === "dokkai";
 
 export function playableMode(mode: ConcreteMode, ctx: QuestionContext, mixed: boolean): ConcreteMode {
   if (!isJlptMode(mode)) return mode;
@@ -149,10 +151,18 @@ export function buildQuestion(mode: ConcreteMode, ctx: QuestionContext): Questio
     case "hyouki":
     case "star":
     case "iikae":
-    case "youhou": {
-      // The gap comes from the whole deck's pool: a 表記/★ question waits 12 questions like any word.
+    case "youhou":
+    case "bunshou":
+    case "dokkai": {
+      // The gap comes from the whole deck's pool: a JLPT question waits like any word.
       const it = pickWeighted((ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode), 1, progress, recent, rand, gapFor(pool.length))[0];
-      const q = it.jlpt!.q;
+      const { q, passage } = it.jlpt!;
+      if (passage) {
+        // A passage asks one of its questions, picked at random each time.
+        const example = Math.floor(rand() * passage.questions.length);
+        const pq = passage.questions[example];
+        return { mode, items: [it], example, options: [...pq.options], answer: pq.options[pq.answer] };
+      }
       return { mode, items: [it], options: [...q.options], answer: q.options[q.answer] };
     }
     case "order": {

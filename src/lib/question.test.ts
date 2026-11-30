@@ -70,7 +70,7 @@ test("isKanjiFirst", () => {
 });
 
 test("availableModes for grammar", () => {
-  expect(availableModes("grammar")).toEqual(["choice", "grammar", "order", "star"]);
+  expect(availableModes("grammar")).toEqual(["choice", "grammar", "order", "star", "bunshou"]);
 });
 
 test("pickMode for grammar draws grammar ×2, order, choice, star", () => {
@@ -205,4 +205,28 @@ test("言い換え and 用法 pick JLPT items of their kind; an empty kind falls
     expect(buildQuestion(kind, c).items[0].jlpt?.kind).toBe(kind);
     expect(playableMode(kind, { ...c, jlpt: [] }, false)).toBe("choice");
   }
+});
+
+describe("passage questions", () => {
+  test("文章の文法 and Đọc hiểu ask one of a passage's questions, not always the same one", () => {
+    for (const [mode, deck] of [["bunshou", "grammar"], ["dokkai", "reading"]] as const) {
+      const jlpt = poolFor(JLPT_ITEMS, deck, "4");
+      const seen = new Set<number>();
+      for (let s = 0; s < 60; s++) {
+        const q = buildQuestion(mode, { pool: jlpt, all: ITEMS, progress: emptyProgress(), recent: [], rand: seeded(s), jlpt });
+        const p = q.items[0].jlpt!.passage!;
+        expect(q.example).toBeGreaterThanOrEqual(0);
+        expect(q.example).toBeLessThan(p.questions.length);
+        const asked = p.questions[q.example!];
+        expect(q.options).toEqual(asked.options);
+        expect(q.answer).toBe(asked.options[asked.answer]);
+        if (p.questions.length > 1) seen.add(q.example!);
+      }
+      expect(seen.size).toBeGreaterThan(1);
+    }
+  });
+
+  test("Hỗn hợp in Đọc hiểu only draws reading passages", () => {
+    for (let s = 0; s < 50; s++) expect(pickMode("reading", seeded(s))).toBe("dokkai");
+  });
 });

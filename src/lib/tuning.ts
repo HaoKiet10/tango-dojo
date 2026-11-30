@@ -52,7 +52,8 @@ export const GAP_MAX_SHARE = 1 / 3;
 export const MIXED_BAG: Record<Deck, Partial<Record<ConcreteMode, number>>> = {
   kanji: { choice: 3, type: 2, spell: 2, match: 1 },
   vocab: { choice: 3, type: 2, spell: 2, match: 1, fill: 3, hyouki: 1, iikae: 1, youhou: 1 },
-  grammar: { grammar: 2, order: 1, choice: 1, star: 1 },
+  grammar: { grammar: 2, order: 1, choice: 1, star: 1, bunshou: 1 },
+  reading: { dokkai: 1 },
 };
 
 /** Trắc nghiệm: what a question asks for (meaning, Hán Việt, "which word", reading), per deck. */
@@ -60,6 +61,7 @@ export const CHOICE_KINDS: Record<Deck, Partial<Record<ChoiceKind, number>>> = {
   kanji: { meaning: 2, hanViet: 1, prompt: 1, reading: 1 },
   vocab: { meaning: 1, prompt: 1, reading: 1 },
   grammar: { meaning: 1, prompt: 1 },
+  reading: { meaning: 1 },   // unused: the reading deck has no Trắc nghiệm
 };
 
 /** Words in one Kéo nối round. */

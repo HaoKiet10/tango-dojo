@@ -7,14 +7,14 @@ import { DECK_LABELS, LEVEL_LABELS, MODE_LABELS } from "./labels";
 /** Only what the deck has: its practice types (plus Hỗn hợp), and no N5 for vocab yet. */
 const modesFor = (deck: Settings["deck"]): Mode[] => ["mixed", ...availableModes(deck)];
 const levelsFor = (deck: Settings["deck"]): Settings["level"][] =>
-  deck === "vocab" ? ["4", "3", "both"] : ["5", "4", "3", "both"];
+  deck === "vocab" || deck === "reading" ? ["4", "3", "both"] : ["5", "4", "3", "both"];
 
 export function SettingsControls({ settings, onChange }: { settings: Settings; onChange: (p: Partial<Settings>) => void }) {
   return (
     // Phone (inside the sheet): stacked. From 640px: deck · level · sound on one row, practice types as a 4-column grid below.
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
       <Segmented label="Bộ thẻ" value={settings.deck} onChange={deck => onChange({ deck })}
-        options={(["kanji", "vocab", "grammar"] as const).map(v => ({ value: v, text: DECK_LABELS[v].full }))} />
+        options={(["kanji", "vocab", "grammar", "reading"] as const).map(v => ({ value: v, text: DECK_LABELS[v].full }))} />
       <Segmented label="Cấp độ" value={settings.level} onChange={level => onChange({ level })}
         options={levelsFor(settings.deck).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
       <Segmented label="Mục tiêu mỗi ngày" value={String(settings.goal)} onChange={g => onChange({ goal: Number(g) })}

@@ -9,12 +9,15 @@ const INSTRUCTIONS = {
   star: "★に 入る ものを えらんで ください。",
   iikae: "＿＿の ことばに 意味が いちばん 近い ものを えらんで ください。",
   youhou: "つぎの ことばの 使い方として いちばん 正しい 文を えらんで ください。",
+  bunshou: "文章を 読んで、（　）に 入る ものを えらんで ください。",
+  dokkai: "文章を 読んで、質問に 答えて ください。",
 } as const;
 
 /** JLPT-format practice (表記, ★): the exam's instruction, the prompt, four options. */
 export function JlptMode({ question, locked, onAnswer }: ModeProps) {
   const it = question.items[0];
-  const { kind, q } = it.jlpt!;
+  const { kind, passage } = it.jlpt!;
+  const q = passage ? passage.questions[question.example ?? 0] : it.jlpt!.q;
   const [picked, setPicked] = useState<string | null>(null);
 
   const choose = (o: string) => {
@@ -35,7 +38,12 @@ export function JlptMode({ question, locked, onAnswer }: ModeProps) {
   return (
     <>
       <p className="m-0 mt-4 text-center text-sm text-muted"><span className="font-jp">{INSTRUCTIONS[kind]}</span></p>
-      <p data-testid="jlpt-prompt" className="m-0 mt-3 text-center text-2xl leading-relaxed sm:text-3xl"><MarkedText text={q.prompt} /></p>
+      {passage && (
+        <div data-testid="passage" className="mx-auto mt-3 max-h-[40vh] max-w-xl overflow-y-auto rounded-control border border-line p-3 text-base leading-relaxed">
+          <MarkedText text={passage.text} />
+        </div>
+      )}
+      <p data-testid="jlpt-prompt" className={`m-0 mt-3 text-center leading-relaxed ${passage ? "text-lg" : "text-2xl sm:text-3xl"}`}><MarkedText text={q.prompt} /></p>
       <OptionList options={question.options ?? []} answer={question.answer} picked={picked ?? (locked ? "" : null)} jp onPick={choose} />
     </>
   );

@@ -219,3 +219,13 @@ test("用法 practice shows its instruction and four sentences", () => {
   expect(screen.getByText("つぎの ことばの 使い方として いちばん 正しい 文を えらんで ください。")).toBeInTheDocument();
   expect(screen.getAllByTestId("choice-option")).toHaveLength(4);
 });
+
+test("Đọc hiểu: the passage, then the asked question; the explanation is for that question", async () => {
+  renderPractice({ deck: "reading", level: "4", mode: "mixed" });
+  const passage = screen.getByTestId("passage");
+  expect(passage.textContent!.length).toBeGreaterThan(30);
+  expect(screen.getAllByTestId("choice-option")).toHaveLength(4);
+  const prompt = screen.getByTestId("jlpt-prompt").textContent;
+  await userEvent.click(screen.getByTestId("idk-button"));
+  expect(screen.getByTestId("jlpt-explain")).toHaveTextContent(prompt!.replace(/\s+/g, " ").trim().slice(0, 6));
+});

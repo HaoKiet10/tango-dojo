@@ -38,7 +38,7 @@ export function saveDays(log: DayRecord[], storage: Storage | undefined = store(
 
 /** The kanji a right answer can put on a stamp: a kanji card's kanji, a vocab word's kanji, nothing for grammar. */
 export function kanjiOf(item: Item): string[] {
-  if (item.deck === "grammar") return [];
+  if (item.deck === "grammar" || item.jlpt?.passage) return [];
   return [...new Set((item.deck === "kanji" ? item.prompt : item.word).match(/\p{Script=Han}/gu) ?? [])];
 }
 

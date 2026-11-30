@@ -4,14 +4,14 @@ import { DEFAULT_GOAL, GAP, GOAL_CHOICES, LEARNED_MIN_RIGHT, LEARNED_RIGHT_PER_M
 export interface ItemRecord { right: number; wrong: number; lastSeen: number }
 export interface Progress { version: 1; items: Record<string, ItemRecord>; bestStreak: number }
 export type LevelFilter = "5" | "4" | "3" | "both";
-export type Mode = "mixed" | "choice" | "match" | "type" | "spell" | "fill" | "cards" | "grammar" | "order" | "hyouki" | "star" | "iikae" | "youhou";
+export type Mode = "mixed" | "choice" | "match" | "type" | "spell" | "fill" | "cards" | "grammar" | "order" | "hyouki" | "star" | "iikae" | "youhou" | "bunshou" | "dokkai";
 export interface Settings { deck: Deck; level: LevelFilter; mode: Mode; sound: boolean; /** answers a day */ goal: number }
 
 const PROGRESS_KEY = "tango-dojo:v1";
 const SETTINGS_KEY = "tango-dojo:settings";
-const DECKS: readonly Deck[] = ["kanji", "vocab", "grammar"];
+const DECKS: readonly Deck[] = ["kanji", "vocab", "grammar", "reading"];
 const LEVELS: readonly LevelFilter[] = ["5", "4", "3", "both"];
-const MODES: readonly Mode[] = ["mixed", "choice", "match", "type", "spell", "fill", "cards", "grammar", "order", "hyouki", "star", "iikae", "youhou"];
+const MODES: readonly Mode[] = ["mixed", "choice", "match", "type", "spell", "fill", "cards", "grammar", "order", "hyouki", "star", "iikae", "youhou", "bunshou", "dokkai"];
 
 export const DEFAULT_SETTINGS: Settings = { deck: "vocab", level: "4", mode: "mixed", sound: true, goal: DEFAULT_GOAL };
 

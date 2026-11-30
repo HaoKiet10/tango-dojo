@@ -45,7 +45,7 @@ test("practice types a deck doesn't have are not shown", async () => {
   await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
   expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Kéo nối", "Gõ cách đọc", "Ghép cách đọc", "Thẻ ghi nhớ"]);
   await userEvent.click(dialog().getByRole("button", { name: "Ngữ pháp 文法" }));
-  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Chọn ngữ pháp", "Sắp xếp câu", "Câu ★"]);
+  expect(modes()).toEqual(["Hỗn hợp", "Trắc nghiệm", "Chọn ngữ pháp", "Sắp xếp câu", "Câu ★", "Ngữ pháp đoạn văn"]);
   expect(dialog().getAllByRole("button").filter(b => (b as HTMLButtonElement).disabled)).toEqual([]);
   expect(dialog().queryByText(/chỉ dùng|không dùng/i)).not.toBeInTheDocument();
 });
@@ -149,4 +149,21 @@ test("言い換え and 用法 are vocab types", async () => {
   await userEvent.click(summary());
   const modes = within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
   expect(modes).toEqual(expect.arrayContaining(["Từ đồng nghĩa", "Cách dùng từ"]));
+});
+
+test("Đọc hiểu is a fourth deck with only reading practice and no N5", async () => {
+  render(<Harness />);
+  await userEvent.click(summary());
+  const decks = within(dialog().getByRole("group", { name: "Bộ thẻ" })).getAllByRole("button").map(b => b.textContent);
+  expect(decks).toEqual(["Kanji 漢字", "Từ vựng 語彙", "Ngữ pháp 文法", "Đọc hiểu 読解"]);
+  await userEvent.click(dialog().getByRole("button", { name: "Đọc hiểu 読解" }));
+  const modes = within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
+  expect(modes).toEqual(["Hỗn hợp", "Đọc hiểu"]);
+  expect(dialog().queryByRole("button", { name: "N5" })).not.toBeInTheDocument();
+});
+
+test("a saved Đọc hiểu + N5 setting loads as N4", () => {
+  localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "reading", level: "5", mode: "mixed", sound: true, goal: 20 }));
+  render(<Harness />);
+  expect(summary()).toHaveTextContent("Đọc hiểu · N4 · Hỗn hợp");
 });
