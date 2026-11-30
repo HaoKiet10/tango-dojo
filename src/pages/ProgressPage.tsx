@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PageTitle } from "../components/PageTitle";
 import { ITEMS } from "../data/items";
 import type { Deck, Level } from "../data/types";
-import { emptyProgress, isLearned, loadProgress, saveProgress } from "../lib/progress";
+import { isLearned, loadProgress } from "../lib/progress";
 import { loadDays } from "../lib/days";
 import { StampCard } from "../components/StampCard";
 
@@ -20,7 +20,7 @@ const DECKS: { deck: Deck; level: Level; label: string }[] = [
 const pct = (n: number, of: number) => `${of ? (n / of) * 100 : 0}%`;
 
 export function ProgressPage() {
-  const [progress, setProgress] = useState(loadProgress);
+  const [progress] = useState(loadProgress);
   const [days] = useState(loadDays);
   const [now] = useState(() => Date.now());
   const rec = (id: string) => progress.items[id];
@@ -32,12 +32,6 @@ export function ProgressPage() {
     })
     .slice(0, 18);
 
-  const reset = () => {
-    if (!window.confirm("Xóa toàn bộ tiến độ đã lưu?")) return;
-    const p = emptyProgress();
-    saveProgress(p);
-    setProgress(p);
-  };
 
   return (
     <>
@@ -85,7 +79,6 @@ export function ProgressPage() {
             ))}
           </div>
         )}
-      <button type="button" onClick={reset} className="mt-6 min-h-11 text-sm text-muted underline">Xóa toàn bộ tiến độ</button>
     </>
   );
 }

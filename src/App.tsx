@@ -19,7 +19,7 @@ export default function App() {
         {route === "learn" && <LearnPage key={part ?? "saved"} part={part} />}
         {route === "mock" && <MockPage goal={settings.goal} />}
         {route === "progress" && <ProgressPage />}
-        {route === "settings" && <SettingsPage />}
+        {route === "settings" && <SettingsPage settings={settings} onSettings={setSettings} />}
       </main>
       <TabBar route={route} />
     </div>

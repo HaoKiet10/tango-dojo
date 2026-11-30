@@ -1,6 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { dayOf, emptyProgress, loadProgress, recordAnswer, saveProgress } from "../lib/progress";
+import { dayOf, emptyProgress, recordAnswer, saveProgress } from "../lib/progress";
 import { ProgressPage } from "./ProgressPage";
 import { GRAMMAR } from "../data/grammar";
 
@@ -32,25 +31,6 @@ test("counts learned items and lists a missed kanji with its Hán Việt", () =>
     expect.stringContaining("同ĐỒNG"), expect.stringContaining("夢ゆめ"),
   ]));
   expect(weak.join()).not.toContain("会");
-});
-
-test("reset clears after confirm", async () => {
-  saveProgress(recordAnswer(emptyProgress(), "k:同", false, 0, 1));
-  vi.stubGlobal("confirm", vi.fn(() => true));
-  render(<ProgressPage />);
-  await userEvent.click(screen.getByRole("button", { name: "Xóa toàn bộ tiến độ" }));
-  expect(loadProgress()).toEqual(emptyProgress());
-  expect(screen.getByText("Chưa sai câu nào — luyện tập thôi!")).toBeInTheDocument();
-  vi.unstubAllGlobals();
-});
-
-test("reset does nothing when cancelled", async () => {
-  saveProgress(recordAnswer(emptyProgress(), "k:同", false, 0, 1));
-  vi.stubGlobal("confirm", vi.fn(() => false));
-  render(<ProgressPage />);
-  await userEvent.click(screen.getByRole("button", { name: "Xóa toàn bộ tiến độ" }));
-  expect(loadProgress().items["k:同"]).toBeDefined();
-  vi.unstubAllGlobals();
 });
 
 test("a missed grammar pattern is listed with its meaning, and empty levels draw no NaN bars", () => {
@@ -97,4 +77,9 @@ test("screen readers hear each stamp card day with its date and state", () => {
   const card = screen.getByTestId("stamp-card");
   expect(within(card).getByRole("img", { name: `${d}/${m}: 会 (hôm nay)` })).toBeInTheDocument();
   expect(within(card).getAllByRole("img", { name: /: chưa đạt$/ }).length).toBeGreaterThan(40);
+});
+
+test("the reset moved to Cài đặt", () => {
+  render(<ProgressPage />);
+  expect(screen.queryByRole("button", { name: "Xóa toàn bộ tiến độ" })).toBeNull();
 });

@@ -60,13 +60,6 @@ test("switching to kanji while on fill falls back to mixed", async () => {
   expect(stored().mode).toBe("mixed");
 });
 
-test("sound switch saves", async () => {
-  render(<Harness />);
-  await userEvent.click(summary());
-  await userEvent.click(dialog().getByRole("switch", { name: "Âm thanh 音" }));
-  expect(stored().sound).toBe(false);
-});
-
 test("Escape and Xong close the sheet", async () => {
   render(<Harness />);
   await userEvent.click(summary());
@@ -122,16 +115,6 @@ test("a saved grammar + N5 setting stays N5", () => {
   expect(summary()).toHaveTextContent("Ngữ pháp · N5 · Hỗn hợp");
 });
 
-test("daily goal chips 10 / 20 / 40, saved", async () => {
-  render(<Harness />);
-  await userEvent.click(summary());
-  const group = dialog().getByRole("group", { name: "Mục tiêu mỗi ngày" });
-  expect(within(group).getAllByRole("button").map(b => b.textContent)).toEqual(["10 câu", "20 câu", "40 câu"]);
-  expect(within(group).getByRole("button", { name: "20 câu" })).toHaveAttribute("aria-pressed", "true");
-  await userEvent.click(within(group).getByRole("button", { name: "40 câu" }));
-  expect(stored().goal).toBe(40);
-});
-
 test("表記 is a vocab type, ★ a grammar type, neither for kanji", async () => {
   render(<Harness />);
   await userEvent.click(summary());
@@ -166,4 +149,11 @@ test("a saved Đọc hiểu + N5 setting loads as N4", () => {
   localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "reading", level: "5", mode: "mixed", sound: true, goal: 20 }));
   render(<Harness />);
   expect(summary()).toHaveTextContent("Đọc hiểu · N4 · Hỗn hợp");
+});
+
+test("the practice settings no longer hold the goal or the sound switch (they're on Cài đặt)", async () => {
+  render(<Harness />);
+  await userEvent.click(summary());
+  expect(dialog().queryByRole("group", { name: "Mục tiêu mỗi ngày" })).toBeNull();
+  expect(dialog().queryByRole("switch", { name: "Âm thanh 音" })).toBeNull();
 });
