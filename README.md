@@ -36,7 +36,7 @@ Luyện Kanji, Từ vựng & Ngữ pháp tiếng Nhật trình độ **N5–N3**
 | Câu ★ · 文の組み立て | Chọn mảnh câu nằm ở vị trí ★, như đề JLPT (chỉ ngữ pháp) |
 
 - Sau mỗi câu, trang luôn chờ bạn bấm **Tiếp 次へ** (hoặc Enter).
-- Chữ hay sai xuất hiện nhiều hơn một chút, nhưng một chữ không quay lại trong 12 câu kế tiếp. Cách chọn câu hỏi và mọi con số có thể chỉnh nằm ở [docs/how-picking-works.md](docs/how-picking-works.md) và `src/lib/tuning.ts`.
+- Chữ hay sai xuất hiện nhiều hơn một chút, nhưng một chữ không quay lại trong 12 câu kế tiếp (bộ Đọc hiểu ít bài hơn nên khoảng cách ngắn hơn). Cách chọn câu hỏi và mọi con số có thể chỉnh nằm ở [docs/how-picking-works.md](docs/how-picking-works.md) và `src/lib/tuning.ts`.
 - **Mục tiêu mỗi ngày** (10 / 20 / 40 câu, chọn trong cài đặt): mỗi ngày đạt mục tiêu được một con dấu (判子) mang một chữ kanji bạn trả lời đúng hôm đó. Đủ số ngày thì lên cấp võ đường, từ 10級 tới 三段; lỡ một ngày chỉ mất chuỗi 🔥, không bao giờ mất cấp. Thẻ đóng dấu 8 tuần nằm ở trang Tiến độ.
 - Tiến độ lưu trong trình duyệt.
 - Có phát âm tiếng Nhật (bật/tắt trong cài đặt).

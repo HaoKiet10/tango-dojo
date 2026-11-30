@@ -8,7 +8,7 @@ export const BUNSHOU: JlptPassage[] = [
     text: "わたしの 町\n　わたしの 町は 海の 近くに あります。夏は 海で 泳ぐ 人が 多くて、とても にぎやかです。（１）、冬は 人が 少なくて、静かに なります。\n　わたしは 冬の 海が 好きです。寒いですが、空気が きれいで、遠くの 山まで よく 見える（２）。\n　週末は 友だちと 海の 近くの 店で 魚料理を 食べます。その 店の 魚は とても 新しくて、おいしい（３）。みなさんも ぜひ わたしの 町へ 遊びに 来て（４）。",
     questions: [
       { id: "bs-n4-01-1", prompt: "（１）", options: ["それから", "でも", "だから", "たとえば"], answer: 1, vi: "でも: nhưng. Mùa hè đông vui, nhưng mùa đông vắng: hai ý trái ngược." },
-      { id: "bs-n4-01-2", prompt: "（２）", options: ["からです", "ためです", "ことです", "ところです"], answer: 0, vi: "〜からです: là vì… (giải thích lý do thích biển mùa đông)." },
+      { id: "bs-n4-01-2", prompt: "（２）", options: ["からです", "までです", "ことです", "ばかりです"], answer: 0, vi: "〜からです: là vì… (giải thích lý do thích biển mùa đông)." },
       { id: "bs-n4-01-3", prompt: "（３）", options: ["でした", "でしょうか", "です", "ません"], answer: 2, vi: "Cả đoạn kể thói quen ở hiện tại nên dùng です. おいしいません là sai ngữ pháp." },
       { id: "bs-n4-01-4", prompt: "（４）", options: ["いけません", "しまいます", "みます", "ください"], answer: 3, vi: "〜てください: hãy… Lời mời người đọc đến chơi." },
     ],
@@ -17,9 +17,9 @@ export const BUNSHOU: JlptPassage[] = [
     id: "bs-n4-02", level: 4, kind: "bunshou",
     text: "はじめての アルバイト\n　わたしは 先月から コンビニで アルバイトを して います。はじめは レジの 使い方が わからなくて、こまりました。（１）、店長が ていねいに 教えて くれたので、すぐに できる（２）。\n　アルバイトは 大変ですが、いろいろな 人と 話せるので 楽しいです。お金を ためて、夏休みに 国へ 帰る（３）です。それまで がんばって 働き（４）。",
     questions: [
-      { id: "bs-n4-02-1", prompt: "（１）", options: ["それから", "だから", "でも", "たとえば"], answer: 2, vi: "でも: nhưng. Lúc đầu gặp khó, nhưng nhờ quản lý dạy nên làm được." },
-      { id: "bs-n4-02-2", prompt: "（２）", options: ["ように なりました", "ように しました", "そうです", "はずです"], answer: 0, vi: "Vれる + ようになりました: đã trở nên làm được." },
-      { id: "bs-n4-02-3", prompt: "（３）", options: ["ため", "まま", "ばかり", "つもり"], answer: 3, vi: "〜つもりです: định, dự định. Định dành tiền để hè về nước." },
+      { id: "bs-n4-02-1", prompt: "（１）", options: ["それに", "それとも", "でも", "たとえば"], answer: 2, vi: "でも: nhưng. Lúc đầu gặp khó, nhưng nhờ quản lý dạy nên làm được." },
+      { id: "bs-n4-02-2", prompt: "（２）", options: ["ように なりました", "ように しました", "そうです", "ところです"], answer: 0, vi: "Vれる + ようになりました: đã trở nên làm được." },
+      { id: "bs-n4-02-3", prompt: "（３）", options: ["ほう", "まま", "ばかり", "つもり"], answer: 3, vi: "〜つもりです: định, dự định. Định dành tiền để hè về nước." },
       { id: "bs-n4-02-4", prompt: "（４）", options: ["ました", "たいです", "ません", "ましょうか"], answer: 1, vi: "〜たいです: muốn. Từ giờ đến lúc đó muốn cố gắng làm việc. ました (quá khứ) không hợp với それまで." },
     ],
   },
@@ -39,7 +39,7 @@ export const BUNSHOU: JlptPassage[] = [
     questions: [
       { id: "bs-n4-04-1", prompt: "（１）", options: ["あげます", "もらいます", "くれます", "やります"], answer: 2, vi: "〜てくれます: (người khác) làm cho mình. Mẹ nấu cơm cho (gia đình) tôi." },
       { id: "bs-n4-04-2", prompt: "（２）", options: ["より", "ほど", "まで", "だけ"], answer: 0, vi: "AはBより…: A hơn B. Em gái hát hay hơn tôi nhiều." },
-      { id: "bs-n4-04-3", prompt: "（３）", options: ["しかし", "それで", "ところで", "それとも"], answer: 1, vi: "それで: vì thế. Ít gặp được gia đình nên mỗi Chủ nhật gọi điện." },
+      { id: "bs-n4-04-3", prompt: "（３）", options: ["たとえば", "それで", "ところで", "それとも"], answer: 1, vi: "それで: vì thế. Ít gặp được gia đình nên mỗi Chủ nhật gọi điện." },
       { id: "bs-n4-04-4", prompt: "（４）", options: ["ことが できません", "ところです", "ばかりです", "ことに して います"], answer: 3, vi: "〜ことにしています: tự đặt thói quen. Mỗi Chủ nhật đều gọi điện nói chuyện." },
     ],
   },
@@ -47,7 +47,7 @@ export const BUNSHOU: JlptPassage[] = [
     id: "bs-n4-05", level: 4, kind: "bunshou",
     text: "日本の 電車\n　日本の 電車は 時間に 正確です。わたしの 国では、電車が 十分（１） 遅れる ことが よく あります。\n　日本に 来た ばかりの とき、朝の 電車が とても こんで いて、びっくりしました。人が 多すぎて、乗れない（２）でした。\n　でも、今は もう 慣れました。電車の 中で 本を 読んだり、音楽を 聞いたり（３）、時間を 使って います。日本の 電車は 便利（４）、朝は もう 少し すいて いると うれしいです。",
     questions: [
-      { id: "bs-n4-05-1", prompt: "（１）", options: ["だけ", "ぐらい", "しか", "ばかり"], answer: 1, vi: "十分ぐらい: khoảng mười phút. Tàu ở nước tôi hay trễ chừng mười phút." },
+      { id: "bs-n4-05-1", prompt: "（１）", options: ["だけ", "ぐらい", "しか", "より"], answer: 1, vi: "十分ぐらい: khoảng mười phút. Tàu ở nước tôi hay trễ chừng mười phút." },
       { id: "bs-n4-05-2", prompt: "（２）", options: ["より", "まで", "ほど", "ので"], answer: 2, vi: "〜ないほどでした: đến mức không… Đông tới mức không lên được." },
       { id: "bs-n4-05-3", prompt: "（３）", options: ["して", "する", "した", "しない"], answer: 0, vi: "〜たり〜たりして: làm những việc như… rồi (dùng thời gian)." },
       { id: "bs-n4-05-4", prompt: "（４）", options: ["ですから", "ですので", "だったら", "ですが"], answer: 3, vi: "〜ですが: nhưng. Tàu tiện lợi, nhưng buổi sáng vắng hơn chút thì vui hơn." },
@@ -68,7 +68,7 @@ export const BUNSHOU: JlptPassage[] = [
     id: "bs-n3-01", level: 3, kind: "bunshou",
     text: "家で 働く\n　最近、会社に 行かないで 家で 仕事を する 人が 増えて いる。通勤の 時間が いらない（１）、朝 ゆっくり 準備が できるし、疲れも 少ない。\n　（２）、問題も ある。家に いると、仕事と 生活の 区別が つきにくい。夜 遅くまで パソコンに 向かって しまう 人も 少なく（３）。\n　家で 働く 場合は、仕事を 始める 時間と 終わる 時間を 決めて おく ことが 大切だ（４）。",
     questions: [
-      { id: "bs-n3-01-1", prompt: "（１）", options: ["のに", "ので", "ために", "ように"], answer: 1, vi: "〜ので: vì. Không mất thời gian đi làm nên sáng được thong thả." },
+      { id: "bs-n3-01-1", prompt: "（１）", options: ["のに", "ので", "までに", "ように"], answer: 1, vi: "〜ので: vì. Không mất thời gian đi làm nên sáng được thong thả." },
       { id: "bs-n3-01-2", prompt: "（２）", options: ["そのうえ", "つまり", "しかし", "たとえば"], answer: 2, vi: "しかし: tuy nhiên. Đoạn trước nói mặt tốt, đoạn này nói vấn đề." },
       { id: "bs-n3-01-3", prompt: "（３）", options: ["ない", "ある", "なる", "する"], answer: 0, vi: "少なくない: không ít. Người ngồi máy tới khuya không ít." },
       { id: "bs-n3-01-4", prompt: "（４）", options: ["と 言えない", "では ない", "に すぎない", "と 言える"], answer: 3, vi: "〜と言える: có thể nói rằng. Kết luận của đoạn." },
@@ -80,7 +80,7 @@ export const BUNSHOU: JlptPassage[] = [
     questions: [
       { id: "bs-n3-02-1", prompt: "（１）", options: ["について", "によって", "に対して", "にとって"], answer: 1, vi: "〜によって: tuỳ theo. Ngày đổ rác khác nhau tuỳ khu phố." },
       { id: "bs-n3-02-2", prompt: "（２）", options: ["ところが", "それとも", "そのため", "なお"], answer: 2, vi: "そのため: vì thế. Không biết luật nên đổ nhầm rác." },
-      { id: "bs-n3-02-3", prompt: "（３）", options: ["ことに した", "ことに なった", "ように なった", "ところだった"], answer: 0, vi: "〜ことにした: đã quyết định (tự mình). Từ đó quyết định dán tờ giấy lên tủ lạnh." },
+      { id: "bs-n3-02-3", prompt: "（３）", options: ["ことに した", "ことに なった", "ばかりだ", "ところだった"], answer: 0, vi: "〜ことにした: đã quyết định (tự mình). Từ đó quyết định dán tờ giấy lên tủ lạnh." },
       { id: "bs-n3-02-4", prompt: "（４）", options: ["ばかりに", "うちに", "かわりに", "ために"], answer: 3, vi: "〜ために: để. Giữ luật là việc quan trọng để thị trấn sạch đẹp." },
     ],
   },
@@ -109,7 +109,7 @@ export const BUNSHOU: JlptPassage[] = [
     text: "日本語の 勉強\n　日本語を 勉強し 始めて 三年に なる。最初は ひらがなを 覚える（１） 大変だったが、今では 新聞も 少し 読める ように なった。\n　わたしが 特に 気を つけて いるのは、毎日 日本語に 触れる ことだ。忙しくて 勉強する 時間が ない 日（２）、日本語の ラジオを 聞く ように して いる。\n　来年の 七月には N3を 受ける つもりだ。合格できる（３） わからないが、（４） 頑張りたい。",
     questions: [
       { id: "bs-n3-05-1", prompt: "（１）", options: ["までで", "だけで", "ほどで", "ばかりで"], answer: 1, vi: "〜だけで大変: chỉ riêng… thôi đã vất vả. Chỉ việc nhớ hiragana đã vất vả." },
-      { id: "bs-n3-05-2", prompt: "（２）", options: ["こそ", "しか", "さえ", "でも"], answer: 3, vi: "N + でも: ngay cả. Ngay cả hôm bận không có thời gian học cũng nghe radio." },
+      { id: "bs-n3-05-2", prompt: "（２）", options: ["しか", "より", "から", "でも"], answer: 3, vi: "N + でも: ngay cả. Ngay cả hôm bận không có thời gian học cũng nghe radio." },
       { id: "bs-n3-05-3", prompt: "（３）", options: ["か どうか", "ように", "ために", "はずが"], answer: 0, vi: "〜かどうかわからない: không biết có… hay không." },
       { id: "bs-n3-05-4", prompt: "（４）", options: ["なかなか", "ちっとも", "できるだけ", "めったに"], answer: 2, vi: "できるだけ: hết sức có thể. なかなか/ちっとも/めったに đi với thể phủ định." },
     ],
@@ -121,7 +121,7 @@ export const BUNSHOU: JlptPassage[] = [
       { id: "bs-n3-06-1", prompt: "（１）", options: ["はずが ない", "そうだ", "ところだ", "ことに する"], answer: 1, vi: "〜そうだ: nghe nói. Lễ hội được kể là đã có từ hơn 300 năm trước." },
       { id: "bs-n3-06-2", prompt: "（２）", options: ["そこで", "それに", "つまり", "ところが"], answer: 3, vi: "ところが: thế nhưng (trái với điều vừa nói). Đông khách nhưng người địa phương lại giảm." },
       { id: "bs-n3-06-3", prompt: "（３）", options: ["という", "として", "について", "に対して"], answer: 0, vi: "Câu kết thúc bằng という: nghe nói là, người ta bảo là." },
-      { id: "bs-n3-06-4", prompt: "（４）", options: ["ことに なる", "ように なる", "ことに した", "ところだ"], answer: 2, vi: "〜ことにした: đã quyết định (tự mình). Tôi quyết định từ năm sau sẽ giúp chuẩn bị." },
+      { id: "bs-n3-06-4", prompt: "（４）", options: ["わけが ない", "ように なる", "ことに した", "ところだ"], answer: 2, vi: "〜ことにした: đã quyết định (tự mình). Tôi quyết định từ năm sau sẽ giúp chuẩn bị." },
     ],
   },
 ];
