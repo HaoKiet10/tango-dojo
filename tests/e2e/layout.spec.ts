@@ -126,10 +126,23 @@ for (const route of ["grammar", "progress", "kana", "learn", "settings"]) {
       await expectNoHorizontalOverflow(page);
     }
     if (route === "grammar") {
-      await expectTapTargets(page, '[role="group"][aria-label="Cấp độ"] button');
       await page.getByRole("searchbox", { name: "Tìm mẫu ngữ pháp" }).fill("vua");
       await page.getByTestId("grammar-row").first().getByRole("button").click();
       await expect(page.getByTestId("grammar-row").first().getByRole("button")).toHaveAttribute("aria-expanded", "true");
+      await page.getByRole("searchbox", { name: "Tìm mẫu ngữ pháp" }).fill("");
+      if (page.viewportSize()!.width < 640) {                     // phone: the level is in the Học sheet
+        await expect(page.getByRole("group", { name: "Cấp độ" })).toBeHidden();
+        await page.getByTestId("learn-summary").click();
+        const sheet = page.getByRole("dialog", { name: "Học" });
+        await expectTapTargets(page, '[role="dialog"] [role="group"][aria-label="Cấp độ"] button');
+        await sheet.getByRole("button", { name: "N3" }).click();
+        await sheet.getByRole("button", { name: "Xong" }).click();
+        await expect(page.getByTestId("learn-summary")).toHaveText(/^Ngữ pháp 文法 · N3/);
+      } else {
+        await expectTapTargets(page, '[role="group"][aria-label="Cấp độ"] button');
+        await page.getByRole("group", { name: "Cấp độ" }).getByRole("button", { name: "N3" }).click();
+      }
+      await expect(page.getByTestId("grammar-row").first()).toContainText("N3");
       await expectNoHorizontalOverflow(page);
     }
     expect(errors).toEqual([]);

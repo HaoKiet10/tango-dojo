@@ -4,7 +4,9 @@ import { Segmented } from "../components/Segmented";
 import { SettingsSheet } from "../components/SettingsSheet";
 import { SheetButton } from "../components/SettingsSummary";
 import type { LearnPart } from "../lib/useHashRoute";
-import { GrammarPage } from "./GrammarPage";
+import { LEVEL_LABELS } from "../components/labels";
+import type { LevelFilter } from "../lib/progress";
+import { GrammarLevelControls, GrammarPage, loadGrammarLevel, saveGrammarLevel } from "./GrammarPage";
 import { KanaControls, KanaPage, kanaSummary, loadKanaSettings, saveKanaSettings, type KanaSettings } from "./KanaPage";
 
 const KEY = "tango-dojo:learn";
@@ -25,14 +27,17 @@ export function LearnPage({ part }: { part?: LearnPart }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [kana, setKana] = useState<KanaSettings>(loadKanaSettings);
   const changeKana = (p: Partial<KanaSettings>) => setKana(k => { const n = { ...k, ...p }; saveKanaSettings(n); return n; });
+  const [grammarLevel, setGrammarLevel] = useState<LevelFilter>(loadGrammarLevel);
+  const changeGrammarLevel = (l: LevelFilter) => { setGrammarLevel(l); saveGrammarLevel(l); };
   const pick = (p: LearnPart) => {
     setChosen(p);
     window.location.hash = "#/learn/" + p;
   };
-  // Every Học choice in one place: the part, then that part's own choices (Ngữ pháp keeps its filters in its list).
+  // Every Học choice in one place: the part, then that part's own choices (Ngữ pháp's level too; only its search stays with the list).
   const controls = (
     <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
       <Segmented label="Phần" value={shown} onChange={pick} options={PARTS} />
+      {shown === "grammar" && <GrammarLevelControls level={grammarLevel} onChange={changeGrammarLevel} />}
       {shown === "kana" && <KanaControls settings={kana} onChange={changeKana} />}
     </div>
   );
@@ -41,10 +46,10 @@ export function LearnPage({ part }: { part?: LearnPart }) {
       <PageTitle>Học 学習</PageTitle>
       {/* The same picker as Luyện tập: a summary button and bottom sheet on a phone, the chips inline from 640px. */}
       <SheetButton testId="learn-summary" onOpen={() => setSheetOpen(true)}
-        text={shown === "grammar" ? "Ngữ pháp 文法" : `Kana · ${kanaSummary(kana)}`} />
+        text={shown === "grammar" ? `Ngữ pháp 文法 · ${LEVEL_LABELS[grammarLevel]}` : `Kana · ${kanaSummary(kana)}`} />
       <SettingsSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Học 学習" label="Học">{controls}</SettingsSheet>
       <div className="hidden sm:block">{controls}</div>
-      <div className="mt-3">{shown === "grammar" ? <GrammarPage embedded /> : <KanaPage embedded settings={kana} onSettings={changeKana} />}</div>
+      <div className="mt-3">{shown === "grammar" ? <GrammarPage embedded level={grammarLevel} /> : <KanaPage embedded settings={kana} onSettings={changeKana} />}</div>
     </>
   );
 }

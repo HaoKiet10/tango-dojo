@@ -36,8 +36,24 @@ function Row({ g }: { g: Grammar }) {
   );
 }
 
-export function GrammarPage({ embedded = false }: { embedded?: boolean } = {}) {
-  const [level, setLevel] = useState<LevelFilter>("both");
+export const GRAMMAR_LEVEL_KEY = "tango-dojo:grammar-level";
+const LEVELS = ["5", "4", "3", "both"] as const;
+export function loadGrammarLevel(): LevelFilter {
+  try { const v = localStorage.getItem(GRAMMAR_LEVEL_KEY); return (LEVELS as readonly string[]).includes(v ?? "") ? v as LevelFilter : "both"; }
+  catch { return "both"; }
+}
+export function saveGrammarLevel(l: LevelFilter) { try { localStorage.setItem(GRAMMAR_LEVEL_KEY, l); } catch { /* keep working unsaved */ } }
+
+/** The level chips for the grammar list; inside Học they live in the picker (sheet on a phone). */
+export function GrammarLevelControls({ level, onChange }: { level: LevelFilter; onChange: (l: LevelFilter) => void }) {
+  return <Segmented label="Cấp độ" value={level} onChange={onChange} tall
+    options={LEVELS.map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />;
+}
+
+/** The grammar list with its search. Given a `level`, the level is chosen elsewhere (the Học picker) and no chips show here. */
+export function GrammarPage({ embedded = false, level: chosen }: { embedded?: boolean; level?: LevelFilter } = {}) {
+  const [own, setLevel] = useState<LevelFilter>("both");
+  const level = chosen ?? own;
   const [query, setQuery] = useState("");
   const q = fold(query.trim());
   const list = GRAMMAR.filter(g => (level === "both" || String(g.level) === level)
@@ -47,8 +63,7 @@ export function GrammarPage({ embedded = false }: { embedded?: boolean } = {}) {
     <>
       {!embedded && <PageTitle>Ngữ pháp 文法</PageTitle>}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <Segmented label="Cấp độ" value={level} onChange={setLevel} tall
-          options={(["5", "4", "3", "both"] as const).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
+        {chosen === undefined && <GrammarLevelControls level={level} onChange={setLevel} />}
         <input type="search" value={query} onChange={e => setQuery(e.target.value)}
           aria-label="Tìm mẫu ngữ pháp" placeholder="vd: ながら, vừa"
           className="min-h-11 min-w-0 flex-1 rounded-control border-2 border-line bg-surface px-3 text-base outline-none focus:border-ink" />
