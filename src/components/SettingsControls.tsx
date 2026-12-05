@@ -3,10 +3,9 @@ import { availableModes } from "../lib/question";
 import { Segmented } from "./Segmented";
 import { DECK_LABELS, LEVEL_LABELS, MODE_LABELS } from "./labels";
 
-/** Only what the deck has: its practice types (plus Hỗn hợp), and no N5 for vocab yet. */
-const modesFor = (deck: Settings["deck"]): Mode[] => ["mixed", ...availableModes(deck)];
-const levelsFor = (deck: Settings["deck"]): Settings["level"][] =>
-  deck === "vocab" || deck === "reading" ? ["4", "3", "both"] : ["5", "4", "3", "both"];
+/** Only what the deck has at that level: its practice types (plus Hỗn hợp). */
+const modesFor = (s: Settings): Mode[] => ["mixed", ...availableModes(s.deck, s.level)];
+const LEVELS: Settings["level"][] = ["5", "4", "3", "both"];
 
 export function SettingsControls({ settings, onChange }: { settings: Settings; onChange: (p: Partial<Settings>) => void }) {
   return (
@@ -15,10 +14,10 @@ export function SettingsControls({ settings, onChange }: { settings: Settings; o
       <Segmented label="Bộ thẻ" value={settings.deck} onChange={deck => onChange({ deck })}
         options={(["kanji", "vocab", "grammar", "reading"] as const).map(v => ({ value: v, text: DECK_LABELS[v].full }))} />
       <Segmented label="Cấp độ" value={settings.level} onChange={level => onChange({ level })}
-        options={levelsFor(settings.deck).map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
+        options={LEVELS.map(v => ({ value: v, text: LEVEL_LABELS[v] }))} />
       <div className="min-w-0 sm:order-last sm:basis-full">
         <Segmented label="Dạng bài" value={settings.mode} onChange={mode => onChange({ mode })} grid
-          options={modesFor(settings.deck).map(v => ({ value: v, text: MODE_LABELS[v].vi }))} />
+          options={modesFor(settings).map(v => ({ value: v, text: MODE_LABELS[v].vi }))} />
       </div>
     </div>
   );

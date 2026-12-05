@@ -3,7 +3,7 @@ import { JLPT_ITEMS } from "../data/jlpt";
 import type { Deck, Item } from "../data/types";
 import { poolFor, remember } from "./picker";
 import { emptyProgress, recordAnswer, type LevelFilter } from "./progress";
-import { buildQuestion, pickMode, playableMode } from "./question";
+import { availableModes, buildQuestion, jlptOnly, pickMode, playableMode } from "./question";
 import { seeded } from "../test/seeded";
 
 export interface SimOptions { deck: Deck; level: LevelFilter; mixed: boolean; questions: number; seed?: number }
@@ -25,7 +25,7 @@ export interface SimResult {
 export function simulate({ deck, level, mixed, questions, seed = 1 }: SimOptions): SimResult {
   const rand = seeded(seed);
   const jlpt = poolFor(JLPT_ITEMS, deck, level);
-  const pool = deck === "reading" ? jlpt : poolFor(ITEMS, deck, level);   // Đọc hiểu: its passages are its pool, as on the practice page
+  const pool = jlptOnly(deck, level) ? jlpt : poolFor(ITEMS, deck, level);   // Đọc hiểu: its passages are its pool, as on the practice page
   let p = emptyProgress();
   for (const i of pool) p = recordAnswer(p, i.id, true, 0, 0);
   const missed = pool[0].id;
@@ -36,7 +36,7 @@ export function simulate({ deck, level, mixed, questions, seed = 1 }: SimOptions
   const seen = new Map<string, number>();
   let minGap = Infinity;
   for (let n = 0; n < questions; n++) {
-    const mode = mixed ? pickMode(deck, rand) : deck === "grammar" ? "grammar" : deck === "reading" ? "dokkai" : "choice";
+    const mode = mixed ? pickMode(deck, rand, level) : deck === "grammar" ? "grammar" : deck === "reading" ? "dokkai" : availableModes(deck, level)[0];
     const ctx = { pool, all: ITEMS, jlpt, progress: p, recent, rand };
     const q = buildQuestion(playableMode(mode, ctx, mixed), ctx);
     recent = remember(recent, q.items.map(i => i.id));

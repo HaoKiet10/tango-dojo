@@ -28,41 +28,43 @@ test("JLPT items have their own ids, the right deck, and stay out of ITEMS", () 
   expect(ITEMS.some(i => i.jlpt)).toBe(false);
 });
 
-test("levels: 表記 only N4/N3 (vocab has no N5), ★ N5/N4/N3", () => {
-  expect(HYOUKI.every(q => q.level === 4 || q.level === 3)).toBe(true);
+test("levels: 表記 and ★ at N5/N4/N3", () => {
+  expect(HYOUKI.every(q => [5, 4, 3].includes(q.level))).toBe(true);
   expect(STAR.every(q => [5, 4, 3].includes(q.level))).toBe(true);
 });
 
 test("question counts per kind and level", () => {
   const count = (qs: typeof HYOUKI, level: number) => qs.filter(q => q.level === level).length;
-  expect([count(HYOUKI, 4), count(HYOUKI, 3)]).toEqual([24, 24]);
+  expect([count(HYOUKI, 5), count(HYOUKI, 4), count(HYOUKI, 3)]).toEqual([24, 24, 24]);
   expect([count(STAR, 5), count(STAR, 4), count(STAR, 3)]).toEqual([8, 16, 16]);
 });
 
-test("言い換え and 用法 are vocab items at N4/N3 with their own prefixes", () => {
+test("言い換え (N5/N4/N3) and 用法 (N4/N3, not part of N5) are vocab items with their own prefixes", () => {
   for (const [kind, prefix, qs] of [["iikae", "ik:", IIKAE], ["youhou", "yh:", YOUHOU]] as const) {
     expect(validatePaper(asPaper(kind as never, qs), { layout: false })).toEqual([]);
     const items = JLPT_ITEMS.filter(i => i.jlpt?.kind === kind);
     expect(items.length).toBe(qs.length);
     for (const it of items) { expect(it.deck).toBe("vocab"); expect(it.id.startsWith(prefix)).toBe(true); }
-    expect(qs.every(q => q.level === 4 || q.level === 3)).toBe(true);
+    expect(qs.every(q => (kind === "iikae" ? [5, 4, 3] : [4, 3]).includes(q.level))).toBe(true);
   }
 });
 
 test("言い換え and 用法 counts per level", () => {
   const count = (qs: typeof IIKAE, level: number) => qs.filter(q => q.level === level).length;
-  expect([count(IIKAE, 4), count(IIKAE, 3)]).toEqual([24, 24]);
+  expect([count(IIKAE, 5), count(IIKAE, 4), count(IIKAE, 3)]).toEqual([24, 24, 24]);
   expect([count(YOUHOU, 4), count(YOUHOU, 3)]).toEqual([16, 16]);
 });
 
-test("passages: 文章の文法 6 per level, Đọc hiểu with the planned mix", () => {
+test("passages: 文章の文法 4 at N5 and 6 at N4/N3, Đọc hiểu with the planned mix", () => {
   const n = (ps: JlptPassage[], level: number, kind?: string) => ps.filter(p => p.level === level && (!kind || p.kind === kind)).length;
-  expect([n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([6, 6]);
+  expect([n(BUNSHOU, 5), n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([4, 6, 6]);
   for (const p of BUNSHOU) expect(p.questions.length).toBeGreaterThanOrEqual(4);
   expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([8, 6, 6]);
   expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([6, 6, 4, 4]);
+  expect([n(DOKKAI, 5, "short"), n(DOKKAI, 5, "medium"), n(DOKKAI, 5, "info")]).toEqual([4, 2, 2]);
   const per = { short: 1, medium: 3, long: 4, info: 2 } as const;
-  for (const p of DOKKAI) expect(p.questions.length).toBe(per[p.kind as keyof typeof per]);
+  const perN5 = { short: 1, medium: 2, info: 1 } as const;   // N5 passages are shorter, with fewer questions
+  for (const p of DOKKAI) expect(p.questions.length).toBe((p.level === 5 ? perN5 : per)[p.kind as keyof typeof perN5]);
 });
 
 test("every passage question is well formed", () => {

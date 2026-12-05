@@ -230,3 +230,17 @@ describe("passage questions", () => {
     for (let s = 0; s < 50; s++) expect(pickMode("reading", seeded(s))).toBe("dokkai");
   });
 });
+
+test("vocab at N5 has only the JLPT types, and Hỗn hợp draws only those", () => {
+  expect(availableModes("vocab", "5")).toEqual(["hyouki", "iikae"]);
+  expect(availableModes("vocab", "4")).toContain("choice");
+  const drawn = new Set(Array.from({ length: 300 }, (_, s) => pickMode("vocab", seeded(s), "5")));
+  expect([...drawn].sort()).toEqual(["hyouki", "iikae"]);
+});
+
+test("a deck made only of JLPT items never falls back to Trắc nghiệm while its items wait", () => {
+  const jlpt = poolFor(JLPT_ITEMS, "vocab", "5");
+  const c = { ...ctx("vocab", "5", seeded(2)), pool: jlpt, jlpt };
+  const waiting = { ...c, recent: [jlpt.filter(i => i.jlpt?.kind === "hyouki").map(i => i.id)] };
+  expect(playableMode("hyouki", waiting, true)).toBe("hyouki");
+});

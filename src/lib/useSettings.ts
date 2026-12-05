@@ -3,13 +3,12 @@ import { loadSettings, saveSettings, type Settings } from "./progress";
 import { availableModes } from "./question";
 
 /**
- * Keep settings to combinations that have content: a mode the deck doesn't offer falls back to mixed,
- * and vocab has no N5 (falls back to N4).
+ * Keep settings to combinations that have content: a mode the deck (at that level) doesn't offer falls
+ * back to mixed. Từ vựng at N5 offers only its JLPT types.
  */
 function fit(s: Settings): Settings {
   const next = { ...s };
-  if (next.mode !== "mixed" && !availableModes(next.deck).includes(next.mode)) next.mode = "mixed";
-  if ((next.deck === "vocab" || next.deck === "reading") && next.level === "5") next.level = "4";
+  if (next.mode !== "mixed" && !availableModes(next.deck, next.level).includes(next.mode)) next.mode = "mixed";
   return next;
 }
 

@@ -48,6 +48,23 @@ for (const deck of ["kanji", "vocab", "grammar", "reading"] as const) {
   }
 }
 
+// N5 Từ vựng and Đọc hiểu come from the JLPT items alone.
+for (const [deck, mode] of [["vocab", "mixed"], ["vocab", "hyouki"], ["vocab", "iikae"], ["reading", "dokkai"]] as const) {
+  test(`N5 ${deck} · ${mode}: a JLPT question that fits the screen and waits for Next`, async ({ page }) => {
+    const errors = await gotoPractice(page, { deck, mode, level: "5" });
+    await expectNoHorizontalOverflow(page);
+    await expect(page.getByTestId("choice-option")).toHaveCount(4);
+    await expectTapTargets(page, TARGETS);
+    await answerAny(page);
+    await page.waitForTimeout(700);
+    await expectReachable(page, "next-button");
+    await expectNoHorizontalOverflow(page);
+    await page.waitForTimeout(1200);
+    await expect(page.getByTestId("next-button"), "no auto-advance").toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
+
 test("match drag works with the mouse", async ({ page }, info) => {
   test.skip(info.project.name.startsWith("phone"), "mouse drag is a desktop interaction");
   await gotoPractice(page, { deck: "kanji", mode: "match", level: "4" });

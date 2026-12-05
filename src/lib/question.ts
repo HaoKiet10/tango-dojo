@@ -2,7 +2,7 @@ import type { Deck, GrammarExample, Item } from "../data/types";
 import type { JlptKind } from "../data/jlpt/types";
 import { distractors, gapFor, pickWeighted, shuffle, type Rand } from "./picker";
 import { bag, CHOICE_KINDS, MATCH_PAIRS, MIXED_BAG } from "./tuning";
-import type { Mode, Progress } from "./progress";
+import type { LevelFilter, Mode, Progress } from "./progress";
 import { kanaUnits } from "./romaji";
 
 export type ConcreteMode = Exclude<Mode, "mixed">;
@@ -49,12 +49,20 @@ const DECK_MODES: Record<Deck, ConcreteMode[]> = {
   grammar: ["choice", "grammar", "order", "star", "bunshou"],
   reading: ["dokkai"],
 };
-export const availableModes = (deck: Deck): ConcreteMode[] => DECK_MODES[deck];
+/** Từ vựng at N5 has no words of its own, only its JLPT-format items. */
+const N5_VOCAB_MODES: ConcreteMode[] = ["hyouki", "iikae"];
+
+/** A deck and level whose pool is its JLPT-format items alone (Đọc hiểu, and Từ vựng at N5). */
+export const jlptOnly = (deck: Deck, level?: LevelFilter): boolean => deck === "reading" || (deck === "vocab" && level === "5");
+
+export const availableModes = (deck: Deck, level?: LevelFilter): ConcreteMode[] =>
+  deck === "vocab" && level === "5" ? N5_VOCAB_MODES : DECK_MODES[deck];
 
 const pickOne = <T,>(xs: readonly T[], rand: Rand): T => xs[Math.floor(rand() * xs.length)];
 
 /** Hỗn hợp: draw a question type from the deck's bag in tuning.ts. */
-export const pickMode = (deck: Deck, rand: Rand = Math.random): ConcreteMode => pickOne(bag(MIXED_BAG[deck]), rand);
+export const pickMode = (deck: Deck, rand: Rand = Math.random, level?: LevelFilter): ConcreteMode =>
+  deck === "vocab" && level === "5" ? pickOne(N5_VOCAB_MODES, rand) : pickOne(bag(MIXED_BAG[deck]), rand);
 
 export const choiceField = (kind: ChoiceKind) => (i: Item): string =>
   kind === "meaning" ? i.meaning : kind === "hanViet" ? i.hanViet ?? "" : kind === "prompt" ? i.prompt : i.reading;
@@ -73,6 +81,8 @@ export function playableMode(mode: ConcreteMode, ctx: QuestionContext, mixed: bo
   if (!isJlptMode(mode)) return mode;
   const mine = (ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode);
   if (!mine.length) return "choice";
+  // A pool of JLPT items alone has nothing for Trắc nghiệm: ask this type, its oldest item if all are waiting.
+  if (ctx.pool.length > 0 && ctx.pool.every(i => i.jlpt)) return mode;
   if (mixed) {
     const gap = gapFor(ctx.pool.length);
     const waiting = new Set(ctx.recent.slice(Math.max(0, ctx.recent.length - gap)).flat());

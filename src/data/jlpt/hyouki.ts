@@ -5,6 +5,31 @@ import type { JlptQuestion } from "./types";
  * Wrong spellings read the same (同音) or look alike. Hand-checked.
  */
 export const HYOUKI: JlptQuestion[] = [
+  // ── N5 ──
+  { id: "hy-n5-01", level: 5, prompt: "あさから ［あめ］が ふって います。", options: ["雨", "雪", "電", "両"], answer: 0, vi: "あめ = 雨 (VŨ): mưa. 雪 là tuyết; 電 có bộ 雨 nhưng là điện." },
+  { id: "hy-n5-02", level: 5, prompt: "まいにち ［かわ］の そばを さんぽします。", options: ["州", "川", "山", "水"], answer: 1, vi: "かわ = 川 (XUYÊN): sông. 州 trông giống 川 nhưng là châu, bang." },
+  { id: "hy-n5-03", level: 5, prompt: "［おかあさん］に でんわを します。", options: ["お毎さん", "お海さん", "お母さん", "お女さん"], answer: 2, vi: "おかあさん = お母さん (MẪU): mẹ. 毎 và 海 có phần giống 母 nhưng sai." },
+  { id: "hy-n5-04", level: 5, prompt: "この ［くるま］は あたらしいです。", options: ["東", "軍", "単", "車"], answer: 3, vi: "くるま = 車 (XA): xe ô tô. 東, 軍, 単 trông giống 車 nhưng sai." },
+  { id: "hy-n5-05", level: 5, prompt: "つめたい ［みず］を のみます。", options: ["氷", "木", "水", "永"], answer: 2, vi: "みず = 水 (THUỶ): nước. 氷 (băng) và 永 (vĩnh) trông giống 水." },
+  { id: "hy-n5-06", level: 5, prompt: "つぎの かどを ［ひだり］に まがって ください。", options: ["右", "左", "友", "在"], answer: 1, vi: "ひだり = 左 (TẢ): bên trái. 右 みぎ là bên phải." },
+  { id: "hy-n5-07", level: 5, prompt: "ここに ［なまえ］を かいて ください。", options: ["名前", "名先", "各前", "名箭"], answer: 0, vi: "なまえ = 名前 (DANH TIỀN): tên. 各 trông giống 名 nhưng là mỗi." },
+  { id: "hy-n5-08", level: 5, prompt: "［ごご］ 三時に あいましょう。", options: ["五後", "午後", "午語", "牛後"], answer: 1, vi: "ごご = 午後 (NGỌ HẬU): buổi chiều. 牛 (con bò) trông giống 午; 五 cũng đọc ご nhưng là số 5." },
+  { id: "hy-n5-09", level: 5, prompt: "かいしゃまで ［でんしゃ］で いきます。", options: ["雷車", "電単", "電車", "電東"], answer: 2, vi: "でんしゃ = 電車 (ĐIỆN XA): tàu điện. 雷 là sấm." },
+  { id: "hy-n5-10", level: 5, prompt: "にわに ［ちいさい］ いぬが います。", options: ["少さい", "小さい", "子さい", "水さい"], answer: 1, vi: "ちいさい = 小さい (TIỂU): nhỏ. 少 (すこし) là ít." },
+  { id: "hy-n5-11", level: 5, prompt: "この ビルは とても ［たかい］です。", options: ["京い", "商い", "橋い", "高い"], answer: 3, vi: "たかい = 高い (CAO): cao, đắt. 京 và 商 trông giống 高; 橋 có phần 高 bên phải." },
+  { id: "hy-n5-12", level: 5, prompt: "ちちは まいあさ ［しんぶん］を よみます。", options: ["新文", "親聞", "新聞", "新間"], answer: 2, vi: "しんぶん = 新聞 (TÂN VĂN): báo. 間 (gian) trông giống 聞." },
+  { id: "hy-n5-13", level: 5, prompt: "日よう日に ［ともだち］と あそびます。", options: ["友だち", "反だち", "有だち", "左だち"], answer: 0, vi: "ともだち = 友だち (HỮU): bạn. 反, 有, 左 trông giống 友." },
+  { id: "hy-n5-14", level: 5, prompt: "いっしょに ［こーひー］を のみませんか。", options: ["コーヒ", "コヒー", "ユーヒー", "コーヒー"], answer: 3, vi: "こーひー viết katakana là コーヒー: có trường âm ー sau コ và sau ヒ." },
+  { id: "hy-n5-15", level: 5, prompt: "［らいねん］ にほんへ いきます。", options: ["米年", "来年", "来午", "来牛"], answer: 1, vi: "らいねん = 来年 (LAI NIÊN): năm sau. 米 trông giống 来; 午 trông giống 年." },
+  { id: "hy-n5-16", level: 5, prompt: "たくさん あるいたので、［あし］が いたいです。", options: ["是", "足", "走", "兄"], answer: 1, vi: "あし = 足 (TÚC): chân. 走 (chạy) có phần giống 足." },
+  { id: "hy-n5-17", level: 5, prompt: "せんせいの ［はなし］を よく きいて ください。", options: ["話", "語", "読", "計"], answer: 0, vi: "はなし = 話 (THOẠI): câu chuyện, lời nói. 語, 読, 計 cũng có bộ ngôn 言 nhưng sai." },
+  { id: "hy-n5-18", level: 5, prompt: "あしたは ［にほんご］の じゅぎょうが あります。", options: ["日木語", "目本語", "日本話", "日本語"], answer: 3, vi: "にほんご = 日本語 (NHẬT BẢN NGỮ). Chú ý 本 (không phải 木) và 語 (không phải 話)." },
+  { id: "hy-n5-19", level: 5, prompt: "あさごはんに ［ぱん］を かいました。", options: ["バン", "パン", "ペン", "ポン"], answer: 1, vi: "ぱん viết katakana là パン (có dấu tròn ゜). バン có dấu ゛ là chữ khác." },
+  { id: "hy-n5-20", level: 5, prompt: "えきの ［ひがし］に ぎんこうが あります。", options: ["車", "束", "東", "西"], answer: 2, vi: "ひがし = 東 (ĐÔNG): phía đông. 西 にし là phía tây; 束 và 車 trông giống 東." },
+  { id: "hy-n5-21", level: 5, prompt: "［でぐち］は あちらです。", options: ["山口", "出口", "出日", "入口"], answer: 1, vi: "でぐち = 出口 (XUẤT KHẨU): lối ra. 入口 いりぐち là lối vào." },
+  { id: "hy-n5-22", level: 5, prompt: "わからない ことは ［せんせい］に ききます。", options: ["先性", "先正", "洗生", "先生"], answer: 3, vi: "せんせい = 先生 (TIÊN SINH): thầy cô. 性 và 正 cũng đọc せい nhưng sai." },
+  { id: "hy-n5-23", level: 5, prompt: "［やすみ］の 日に えいがを みます。", options: ["休み", "体み", "林み", "仏み"], answer: 0, vi: "やすみ = 休み (HƯU): nghỉ. 体 (thân thể) trông rất giống 休." },
+  { id: "hy-n5-24", level: 5, prompt: "それは ［おおきい］ かばんですね。", options: ["太きい", "犬きい", "大きい", "天きい"], answer: 2, vi: "おおきい = 大きい (ĐẠI): to. 太, 犬, 天 đều trông giống 大." },
   // ── N4 ──
   { id: "hy-n4-01", level: 4, prompt: "あしたは ［しけん］が あります。", options: ["試験", "試検", "式験", "誌験"], answer: 0, vi: "しけん = 試験 (THÍ NGHIỆM): kỳ thi. 検 (KIỂM) trông giống 験 nhưng là kiểm tra." },
   { id: "hy-n4-02", level: 4, prompt: "夏休みに 家族と ［りょこう］に 行きます。", options: ["族行", "旅考", "旅行", "旅向"], answer: 2, vi: "りょこう = 旅行 (LỮ HÀNH): du lịch. 族 (TỘC) trông giống 旅; 考 đọc こう nhưng là suy nghĩ." },

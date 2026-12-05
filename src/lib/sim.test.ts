@@ -21,3 +21,11 @@ test("the simulator plays the Đọc hiểu deck from its own passages", () => {
   expect(r.pool).toBeGreaterThan(0);
   expect(r.minGap).toBeGreaterThanOrEqual(gapFor(r.pool) - 1);
 });
+
+test("the simulator plays Từ vựng at N5 from the JLPT items alone", () => {
+  for (const mixed of [true, false]) {
+    const r = simulate({ deck: "vocab", level: "5", mixed, questions: 300, seed: 4 });
+    expect(r.pool).toBe(poolFor(JLPT_ITEMS, "vocab", "5").length);
+    expect(r.pool).toBeGreaterThan(0);
+  }
+});

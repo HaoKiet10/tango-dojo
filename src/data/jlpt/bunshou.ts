@@ -2,6 +2,47 @@ import type { JlptPassage } from "./types";
 
 /** 文章の文法 practice: a passage with numbered gaps; each time, one gap is asked. */
 export const BUNSHOU: JlptPassage[] = [
+  // ── N5 ──
+  {
+    id: "bs-n5-01", level: 5, kind: "bunshou",
+    text: "わたしの かぞく\n　　　　　　アン\n　わたしの かぞくは 四人です。父と 母と 妹と わたしです。父は 会社員です。母は （１） 先生です。\n　妹は 十さいです。わたしは 妹と よく いっしょに こうえんへ （２）。\n　日よう日は、かぞく みんなで ばんごはんを （３）。わたしは その 日が いちばん （４）。",
+    questions: [
+      { id: "bs-n5-01-1", prompt: "（１）", options: ["がっこうの", "がっこうへ", "がっこうで", "がっこうに"], answer: 0, vi: "がっこうの先生: giáo viên của trường. Danh từ bổ nghĩa cho danh từ dùng の." },
+      { id: "bs-n5-01-2", prompt: "（２）", options: ["いきません", "いきます", "いきたかったです", "いきませんでした"], answer: 1, vi: "よく … いきます: hay đi (thói quen). Phủ định và quá khứ không hợp với よく ở đây." },
+      { id: "bs-n5-01-3", prompt: "（３）", options: ["たべます", "のみます", "よみます", "ききます"], answer: 0, vi: "ばんごはんを たべます: ăn cơm tối." },
+      { id: "bs-n5-01-4", prompt: "（４）", options: ["すきな", "すきに", "すきでは ありません", "すきです"], answer: 3, vi: "その日が いちばん すきです: thích ngày đó nhất. すきな phải đi trước danh từ." },
+    ],
+  },
+  {
+    id: "bs-n5-02", level: 5, kind: "bunshou",
+    text: "日よう日の こと\n　きのうは 日よう日でした。（１） いい 天気でしたから、友だちと 山へ 行きました。山の 上で おべんとうを 食べました。とても （２）。\n　山を おりる とき、雨が ふりました。わたしは かさを もって いませんでした。（３）、ちかくの みせで かさを かいました。\n　つぎは かさを （４） 行きます。",
+    questions: [
+      { id: "bs-n5-02-1", prompt: "（１）", options: ["とても", "あまり", "ぜんぜん", "もう"], answer: 0, vi: "とても いい天気: thời tiết rất đẹp. あまり, ぜんぜん đi với phủ định." },
+      { id: "bs-n5-02-2", prompt: "（２）", options: ["おいしいです", "おいしかったです", "おいしくないです", "おいしく"], answer: 1, vi: "Chuyện hôm qua nên dùng quá khứ: おいしかったです (đã rất ngon)." },
+      { id: "bs-n5-02-3", prompt: "（３）", options: ["でも", "それに", "だから", "では"], answer: 2, vi: "だから: vì vậy. Không mang ô nên đã mua ô ở cửa hàng gần đó." },
+      { id: "bs-n5-02-4", prompt: "（４）", options: ["もつ", "もった", "もち", "もって"], answer: 3, vi: "Vて + 行きます: mang theo rồi đi. かさを もって 行きます: lần sau sẽ mang ô theo." },
+    ],
+  },
+  {
+    id: "bs-n5-03", level: 5, kind: "bunshou",
+    text: "ヤンさんへ\n　こんにちは。わたしは いま 日本に います。日本の まいにちは （１）です。\n　毎朝 七時に おきて、九時から 十二時まで 学校で 日本語を べんきょうします。ごごは じゅぎょうが （２）から、ひまです。\n　日本の たべものは みんな おいしいです。（３）、すしが いちばん すきです。\n　ヤンさんも ぜひ 日本へ （４） ください。\n　　　　　　リー",
+    questions: [
+      { id: "bs-n5-03-1", prompt: "（１）", options: ["たのしく", "たのしい", "たのしくて", "たのしくなくて"], answer: 1, vi: "たのしいです: vui. Cuộc sống bây giờ vui: たのしいです. たのしく, たのしくて, たのしくなくて không đứng ngay trước です." },
+      { id: "bs-n5-03-2", prompt: "（２）", options: ["ありません", "あります", "ありました", "あって"], answer: 0, vi: "Buổi chiều không có giờ học nên rảnh: じゅぎょうが ありませんから、ひまです." },
+      { id: "bs-n5-03-3", prompt: "（３）", options: ["でも", "だから", "その 中で", "それから"], answer: 2, vi: "その中で: trong số đó. Trong các món Nhật, thích sushi nhất." },
+      { id: "bs-n5-03-4", prompt: "（４）", options: ["くる", "き", "こない", "きて"], answer: 3, vi: "Vて + ください: hãy … きてください: hãy đến." },
+    ],
+  },
+  {
+    id: "bs-n5-04", level: 5, kind: "bunshou",
+    text: "わたしの へや\n　わたしの へやは アパートの 三かいに あります。へやには つくえと ベッドが あります。つくえの 上には パソコンが （１）。\n　まどの ちかくに 小さい テーブルが あります。わたしは そこで よく 本を （２）。\n　へやは あまり （３）が、とても あかるいです。わたしは この へやが （４）。",
+    questions: [
+      { id: "bs-n5-04-1", prompt: "（１）", options: ["あります", "います", "おきます", "です"], answer: 0, vi: "Đồ vật dùng あります; います dùng cho người, con vật." },
+      { id: "bs-n5-04-2", prompt: "（２）", options: ["よんで", "よみます", "よみ", "よまない"], answer: 1, vi: "よく 本を よみます: hay đọc sách ở đó." },
+      { id: "bs-n5-04-3", prompt: "（３）", options: ["ひろいです", "しずかです", "ひろくないです", "あかるいです"], answer: 2, vi: "あまり + phủ định: không … lắm. へやは あまり ひろくないですが: phòng không rộng lắm nhưng rất sáng." },
+      { id: "bs-n5-04-4", prompt: "（４）", options: ["きらいです", "すきでは ありません", "すきでした", "すきです"], answer: 3, vi: "Phòng sáng sủa, nên tôi thích căn phòng này: すきです (hiện tại)." },
+    ],
+  },
   // ── N4 ──
   {
     id: "bs-n4-01", level: 4, kind: "bunshou",

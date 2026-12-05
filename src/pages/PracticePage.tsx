@@ -15,7 +15,7 @@ import { ITEMS } from "../data/items";
 import { JLPT_ITEMS } from "../data/jlpt";
 import { poolFor, remember, type Rand } from "../lib/picker";
 import { dayOf, loadProgress, loadRecent, loadToday, recordAnswer, saveProgress, saveRecent, saveToday, type Settings } from "../lib/progress";
-import { availableModes, buildQuestion, playableMode, fullSentence, isKanjiFirst, pickMode, type ConcreteMode, type Question } from "../lib/question";
+import { availableModes, buildQuestion, jlptOnly, playableMode, fullSentence, isKanjiFirst, pickMode, type ConcreteMode, type Question } from "../lib/question";
 import { speak } from "../lib/speech";
 import { CardsMode } from "../modes/CardsMode";
 import { ChoiceMode } from "../modes/ChoiceMode";
@@ -61,12 +61,12 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
   const [qid, setQid] = useState(0);
 
   const jlpt = useMemo(() => poolFor(JLPT_ITEMS, settings.deck, settings.level), [settings.deck, settings.level]);
-  // Đọc hiểu has no words of its own: its passages are its pool (and size its gap).
-  const pool = useMemo(() => (settings.deck === "reading" ? jlpt : poolFor(ITEMS, settings.deck, settings.level)), [settings.deck, settings.level, jlpt]);
+  // Đọc hiểu, and Từ vựng at N5, have no words of their own: their JLPT items are the pool (and size its gap).
+  const pool = useMemo(() => (jlptOnly(settings.deck, settings.level) ? jlpt : poolFor(ITEMS, settings.deck, settings.level)), [settings.deck, settings.level, jlpt]);
 
   const makeQuestion = useCallback((): Question => {
-    let mode: ConcreteMode = settings.mode === "mixed" ? pickMode(settings.deck, rand) : settings.mode;
-    if (!availableModes(settings.deck).includes(mode) || !MODES[mode]) mode = "choice";
+    let mode: ConcreteMode = settings.mode === "mixed" ? pickMode(settings.deck, rand, settings.level) : settings.mode;
+    if (!availableModes(settings.deck, settings.level).includes(mode) || !MODES[mode]) mode = availableModes(settings.deck, settings.level)[0];
     const ctx = { pool, all: ITEMS, jlpt, progress: progressRef.current, recent: recent.current, rand };
     const q = buildQuestion(playableMode(mode, ctx, settings.mode === "mixed"), ctx);
     recent.current = remember(recent.current, q.items.map(i => i.id));

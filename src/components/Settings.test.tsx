@@ -71,23 +71,23 @@ test("Escape and Xong close the sheet", async () => {
 });
 
 
-test("N5 is not shown for vocab, and switching to vocab from N5 falls back to N4", async () => {
+test("vocab offers N5 with only the JLPT types; another type moves to Hỗn hợp", async () => {
   render(<Harness />);
   await userEvent.click(summary());
-  expect(dialog().queryByRole("button", { name: "N5" })).not.toBeInTheDocument();
-  await userEvent.click(dialog().getByRole("button", { name: "Kanji 漢字" }));
+  await userEvent.click(dialog().getByRole("button", { name: "Trắc nghiệm" }));
   await userEvent.click(dialog().getByRole("button", { name: "N5" }));
-  expect(summary()).toHaveTextContent("Kanji · N5 · Hỗn hợp");
-  await userEvent.click(dialog().getByRole("button", { name: "Từ vựng 語彙" }));
-  expect(summary()).toHaveTextContent("Từ vựng · N4 · Hỗn hợp");
-  expect(stored()).toMatchObject({ deck: "vocab", level: "4" });
-  expect(dialog().queryByRole("button", { name: "N5" })).not.toBeInTheDocument();
+  expect(summary()).toHaveTextContent("Từ vựng · N5 · Hỗn hợp");
+  expect(stored()).toMatchObject({ deck: "vocab", level: "5", mode: "mixed" });
+  const modes = within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
+  expect(modes).toEqual(["Hỗn hợp", "Chính tả kanji", "Từ đồng nghĩa"]);
+  await userEvent.click(dialog().getByRole("button", { name: "N4" }));
+  expect(within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").length).toBeGreaterThan(3);
 });
 
-test("a saved vocab + N5 setting loads as N4", () => {
-  localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "vocab", level: "5", mode: "mixed", sound: true }));
+test("a saved vocab + N5 setting stays N5; with a type N5 doesn't have, it loads as Hỗn hợp", () => {
+  localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "vocab", level: "5", mode: "type", sound: true }));
   render(<Harness />);
-  expect(summary()).toHaveTextContent("Từ vựng · N4 · Hỗn hợp");
+  expect(summary()).toHaveTextContent("Từ vựng · N5 · Hỗn hợp");
 });
 
 test("switching to grammar while on Gõ cách đọc falls back to mixed", async () => {
@@ -134,7 +134,7 @@ test("言い換え and 用法 are vocab types", async () => {
   expect(modes).toEqual(expect.arrayContaining(["Từ đồng nghĩa", "Cách dùng từ"]));
 });
 
-test("Đọc hiểu is a fourth deck with only reading practice and no N5", async () => {
+test("Đọc hiểu is a fourth deck with only reading practice, N5 included", async () => {
   render(<Harness />);
   await userEvent.click(summary());
   const decks = within(dialog().getByRole("group", { name: "Bộ thẻ" })).getAllByRole("button").map(b => b.textContent);
@@ -142,13 +142,13 @@ test("Đọc hiểu is a fourth deck with only reading practice and no N5", asyn
   await userEvent.click(dialog().getByRole("button", { name: "Đọc hiểu 読解" }));
   const modes = within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
   expect(modes).toEqual(["Hỗn hợp", "Đọc hiểu"]);
-  expect(dialog().queryByRole("button", { name: "N5" })).not.toBeInTheDocument();
+  expect(dialog().getByRole("button", { name: "N5" })).toBeEnabled();
 });
 
-test("a saved Đọc hiểu + N5 setting loads as N4", () => {
+test("a saved Đọc hiểu + N5 setting stays N5", () => {
   localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "reading", level: "5", mode: "mixed", sound: true, goal: 20 }));
   render(<Harness />);
-  expect(summary()).toHaveTextContent("Đọc hiểu · N4 · Hỗn hợp");
+  expect(summary()).toHaveTextContent("Đọc hiểu · N5 · Hỗn hợp");
 });
 
 test("the practice settings no longer hold the goal or the sound switch (they're on Cài đặt)", async () => {
