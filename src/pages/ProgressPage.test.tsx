@@ -121,12 +121,21 @@ describe("JLPT practice", () => {
     expect(item).toHaveTextContent("✗1 ✓0");
   });
 
-  test("a missed reading passage shows its question, not the passage text", () => {
-    saveProgress(recordAnswer(emptyProgress(), "dk:dk-n4-02", false, 0, 1));
+  test("a missed passage shows the start of its passage, not a bare （１）", () => {
+    saveProgress(recordAnswer(emptyProgress(), "bs:bs-n4-01", false, 0, 1));
     render(<ProgressPage />);
     const item = screen.getByTestId("weak-item");
-    expect(item).toHaveTextContent("Đọc hiểu · 読解");
-    expect(item).toHaveTextContent("ミンさんは あした 何時に");
-    expect(item).not.toHaveTextContent("チケットは わたしが");
+    expect(item).toHaveTextContent("Ngữ pháp đoạn văn · 文章の文法");
+    expect(item).toHaveTextContent("わたしの 町");
+    expect(item.querySelector("[data-testid=weak-jlpt-text]")!.textContent).not.toMatch(/^（１）$/);
+  });
+
+  test("a missed 表記 item shows its underline, not raw ［ ］ marks", () => {
+    saveProgress(recordAnswer(emptyProgress(), "hy:hy-n4-01", false, 0, 1));
+    render(<ProgressPage />);
+    const item = screen.getByTestId("weak-item");
+    expect(item).toHaveTextContent("あしたは しけんが あります。");
+    expect(item).not.toHaveTextContent("［");
+    expect(item.querySelector("u")).toHaveTextContent("しけん");
   });
 });

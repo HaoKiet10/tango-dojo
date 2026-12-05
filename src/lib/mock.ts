@@ -50,7 +50,7 @@ export function clearAttempt(storage: Storage | undefined = store()): void {
 
 export function loadResults(storage: Storage | undefined = store()): MockResult[] {
   const d = readJson(storage, RESULTS_KEY);
-  return Array.isArray(d) ? d.filter((r): r is MockResult => isObject(r) && typeof r.paperId === "string" && typeof r.finishedAt === "number" && isObject(r.scores)) : [];
+  return Array.isArray(d) ? d.filter((r): r is MockResult => isObject(r) && typeof r.paperId === "string" && typeof r.finishedAt === "number" && isObject(r.answers) && isObject(r.scores) && Array.isArray(r.scores.parts)) : [];
 }
 export const addResult = (r: MockResult, storage: Storage | undefined = store()) => writeJson(storage, RESULTS_KEY, [...loadResults(storage), r]);
 

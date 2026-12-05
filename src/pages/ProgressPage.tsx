@@ -5,6 +5,7 @@ import { JLPT_ITEMS } from "../data/jlpt";
 import type { JlptKind } from "../data/jlpt/types";
 import type { Deck, Item, Level } from "../data/types";
 import { MODE_LABELS } from "../components/labels";
+import { MarkedText } from "../components/mock/MarkedText";
 import { isLearned, loadProgress } from "../lib/progress";
 import { loadDays } from "../lib/days";
 import { StampCard } from "../components/StampCard";
@@ -93,7 +94,9 @@ export function ProgressPage() {
                 {i.jlpt ? (
                   <>
                     <div className="text-xs text-muted">{MODE_LABELS[i.jlpt.kind].vi} · <span className="font-jp">{MODE_LABELS[i.jlpt.kind].ja}</span></div>
-                    <div className="mt-1 line-clamp-2 font-jp text-base">{i.prompt}</div>
+                    <div data-testid="weak-jlpt-text" className="mt-1 line-clamp-2 text-base">
+                      <MarkedText text={i.jlpt.passage ? i.jlpt.passage.text : i.prompt} />
+                    </div>
                   </>
                 ) : <>
                 <span className="mr-2 font-jp text-xl">{i.prompt}</span>
