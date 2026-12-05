@@ -110,6 +110,16 @@ test("the N5 paper is listed first and starts with its own layout", async ({ pag
   expect(errors).toEqual([]);
 });
 
+test("the papers are listed in order: N5 Đề 1, N5 Đề 2, then N4 and N3", async ({ page }) => {
+  const errors = await openMock(page);
+  const titles = await page.getByTestId("mock-list").locator("b").allTextContents();
+  expect(titles.slice(0, 3)).toEqual(["N5 · Đề 1 · 模擬試験", "N5 · Đề 2 · 模擬試験", "N4 · Đề 1 · 模擬試験"]);
+  const card = page.getByTestId("mock-list").locator("div", { hasText: "N5 · Đề 2" }).last();
+  await expect(card).toContainText("43 câu · 60 phút");
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});
+
 test("Kết quả with two attempts shows per-type progress and fits the screen", async ({ page }) => {
   await page.addInitScript(() => {
     const kinds = ["kanji-reading", "hyouki", "bunmyaku", "iikae", "youhou", "grammar-form", "star", "bunshou", "short", "medium", "info"];
