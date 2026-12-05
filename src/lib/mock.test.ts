@@ -73,11 +73,12 @@ describe("storage", () => {
     expect(loadAttempt()).toBeUndefined();
   });
 
-  test("saved results without score parts or answers are dropped, so the list can't crash", () => {
+  test("saved results without score parts, per-type scores or answers are dropped, so the list can't crash", () => {
     localStorage.setItem("tango-dojo:mock-results", JSON.stringify([
       { paperId: "a", finishedAt: 1, answers: {}, scores: {} },
       { paperId: "b", finishedAt: 2, scores: { parts: [], byKind: [], neededListening: null } },
       { paperId: "c", finishedAt: 3, answers: {}, scores: { parts: [], byKind: [], neededListening: null } },
+      { paperId: "d", finishedAt: 4, answers: {}, scores: { parts: [], neededListening: null } },
     ]));
     expect(loadResults().map(r => r.paperId)).toEqual(["c"]);
   });
