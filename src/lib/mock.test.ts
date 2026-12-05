@@ -53,6 +53,8 @@ describe("attempt", () => {
   test("Nộp bài pressed after time ran out counts as out of time, ended at the deadline", () => {
     const late = endSection(started(), paper, t0 + 75_000, "submit");
     expect(late.sections[0]).toMatchObject({ endedBy: "time", endedAt: t0 + 60_000 });
+    const atDeadline = endSection(started(), paper, t0 + 60_000, "submit");
+    expect(atDeadline.sections[0]).toMatchObject({ endedBy: "time", endedAt: t0 + 60_000 });
     const onTime = endSection(started(), paper, t0 + 30_000, "submit");
     expect(onTime.sections[0]).toMatchObject({ endedBy: "submit", endedAt: t0 + 30_000 });
   });

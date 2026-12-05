@@ -101,7 +101,7 @@ export const moveTo = (a: Attempt, position: number): Attempt => withSection(a, 
 export function endSection(a: Attempt, paper: MockPaper, now: number, by: "submit" | "time"): Attempt {
   // Nộp bài pressed after the deadline (the page hadn't noticed yet) is out of time, ended at the deadline.
   const end = deadline(a, paper);
-  const late = by === "submit" && end !== undefined && now > end;
+  const late = by === "submit" && end !== undefined && now >= end;
   const ended = withSection(a, s => (s.endedAt === undefined ? { ...s, endedAt: late ? end : now, endedBy: late ? "time" : by } : s));
   return { ...ended, current: Math.min(a.current + 1, paper.sections.length - 1) };
 }

@@ -159,3 +159,46 @@ test("a paper never taken has no Kết quả button", () => {
   show();
   expect(within(screen.getByTestId("mock-list")).queryByRole("button", { name: "Kết quả" })).toBeNull();
 });
+
+test("from a result opened in Kết quả, going back returns to that paper's history", async () => {
+  addResult(resultWith({ t1: 0 }, new Date(2026, 10, 20).getTime()));
+  show();
+  await userEvent.click(within(screen.getByTestId("mock-list")).getByRole("button", { name: "Kết quả" }));
+  await userEvent.click(screen.getAllByTestId("history-item")[0]);
+  await userEvent.click(screen.getByRole("button", { name: "Về danh sách" }));
+  expect(screen.getByTestId("mock-history")).toBeInTheDocument();
+  await userEvent.click(screen.getAllByTestId("history-item")[0]);
+  await userEvent.click(screen.getByRole("button", { name: "Xem lại bài" }));
+  await userEvent.click(screen.getByRole("button", { name: "Về danh sách" }));
+  expect(screen.getByTestId("mock-history")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Về danh sách" }));
+  expect(screen.getByTestId("mock-list")).toBeInTheDocument();
+});
+
+test("two attempts saved in the same millisecond both list without a key clash", async () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  addResult(resultWith({ t1: 0 }, 5));
+  addResult(resultWith({ t1: 0, t2: 1 }, 5));
+  show();
+  await userEvent.click(within(screen.getByTestId("mock-list")).getByRole("button", { name: "Kết quả" }));
+  expect(screen.getAllByTestId("history-item")).toHaveLength(2);
+  expect(error).not.toHaveBeenCalled();
+  error.mockRestore();
+});
+
+test("each card's buttons are described by the paper's title", () => {
+  addResult(resultWith({ t1: 0 }, 5));
+  show();
+  const list = screen.getByTestId("mock-list");
+  expect(within(list).getByRole("button", { name: "Bắt đầu" })).toHaveAccessibleDescription("Đề thử nghiệm");
+  expect(within(list).getByRole("button", { name: "Kết quả" })).toHaveAccessibleDescription("Đề thử nghiệm");
+});
+
+test("a result whose paper is gone falls back to the list instead of a blank page", async () => {
+  addResult(resultWith({ t1: 0 }, 5));
+  const r = show();
+  await userEvent.click(within(screen.getByTestId("mock-list")).getByRole("button", { name: "Kết quả" }));
+  await userEvent.click(screen.getAllByTestId("history-item")[0]);
+  r.rerender(<MockPage papers={[]} goal={10} now={now} />);
+  expect(screen.getByTestId("mock-list")).toBeInTheDocument();
+});

@@ -64,3 +64,13 @@ test("the mouse wheel over the focused goal box scrolls the page instead of chan
   expect(seen).toEqual([]);
   expect(box()).toHaveValue(20);
 });
+
+test("a half-typed goal is dropped, not saved, when the wheel leaves the box", async () => {
+  const seen: number[] = [];
+  render(<Harness start={20} seen={seen} />);
+  await userEvent.clear(box());
+  await userEvent.type(box(), "1");
+  fireEvent.wheel(box(), { deltaY: 100 });
+  expect(seen).toEqual([]);
+  expect(box()).toHaveValue(20);
+});

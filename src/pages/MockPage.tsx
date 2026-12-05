@@ -17,7 +17,7 @@ import {
 import { questionsOf } from "../lib/mockLayout";
 import { isAnswerKey } from "../modes/keys";
 
-type View = { name: "list" } | { name: "history"; paperId: string } | { name: "run" } | { name: "timeup" } | { name: "results"; result: MockResult } | { name: "review"; result: MockResult };
+type View = { name: "list" } | { name: "history"; paperId: string } | { name: "run" } | { name: "timeup" } | { name: "results"; result: MockResult; from?: string } | { name: "review"; result: MockResult; from?: string };
 
 /** A result's estimated score summed over its parts (out of 120 for N4 and N3). */
 const totalScore = (r: MockResult) => r.scores.parts.reduce((t, p) => ({ got: t.got + p.got, max: t.max + p.max }), { got: 0, max: 0 });
@@ -154,34 +154,38 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
 
   // ── Screens ──
 
-  if (view.name === "results" || view.name === "review") {
-    const p = paperOf(view.result.paperId);
-    if (!p) return null;
+  // A result or history whose paper is gone (it can't be shown) falls through to the list.
+  const resultPaper = view.name === "results" || view.name === "review" ? paperOf(view.result.paperId) : undefined;
+  if ((view.name === "results" || view.name === "review") && resultPaper) {
+    const p = resultPaper;
+    // Opened from a paper's Kết quả: back goes to that history, otherwise to the list.
+    const back = () => setView(view.from ? { name: "history", paperId: view.from } : { name: "list" });
     return (
       <>
         <PageTitle>Thi thử 模擬試験</PageTitle>
         {goalMsg && <GoalReached stamp={goalMsg.stamp} rankUp={goalMsg.rankUp} />}
         {view.name === "results"
-          ? <MockResults title={p.title} scores={view.result.scores} onReview={() => setView({ name: "review", result: view.result })} onBack={() => setView({ name: "list" })} />
-          : <MockReview paper={p} answers={view.result.answers} onBack={() => setView({ name: "list" })} />}
+          ? <MockResults title={p.title} scores={view.result.scores} onReview={() => setView({ name: "review", result: view.result, from: view.from })} onBack={back} />
+          : <MockReview paper={p} answers={view.result.answers} onBack={back} />}
       </>
     );
   }
 
-  if (view.name === "history") {
-    const p = paperOf(view.paperId);
+  const historyPaper = view.name === "history" ? paperOf(view.paperId) : undefined;
+  if (view.name === "history" && historyPaper) {
+    const p = historyPaper;
     const mine = results.filter(r => r.paperId === view.paperId).reverse();
     return (
       <>
         <PageTitle>Thi thử 模擬試験</PageTitle>
         <div data-testid="mock-history">
-          <h2 className="mb-2 mt-2 text-base font-semibold">{p?.title} · Các lần làm</h2>
+          <h2 className="mb-2 mt-2 text-base font-semibold">{p.title} · Các lần làm</h2>
           <ul className="m-0 grid list-none gap-2 p-0">
-            {mine.map(r => {
+            {mine.map((r, i) => {
               const t = totalScore(r);
               return (
-                <li key={r.finishedAt}>
-                  <button type="button" data-testid="history-item" onClick={() => setView({ name: "results", result: r })}
+                <li key={`${r.finishedAt}-${i}`}>
+                  <button type="button" data-testid="history-item" onClick={() => setView({ name: "results", result: r, from: p.id })}
                     className="flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-card border border-line bg-surface px-4 py-2 text-left hover:border-ink">
                     <span className="num text-sm text-muted">{dateOf(r.finishedAt)}</span>
                     <span className="num font-semibold">{t.got}/{t.max}</span>
@@ -309,15 +313,15 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
           const inProgress = !!attempt && fitsPaper(attempt, p);
           return (
             <div key={p.id} className="rounded-card border border-line bg-surface p-4">
-              <b className="font-semibold">{p.title}</b>
+              <b id={`mock-title-${p.id}`} className="font-semibold">{p.title}</b>
               <p className="num m-0 mt-1 text-sm text-muted">{size.questions} câu · {size.minutes} phút</p>
               {inProgress && attempt && <p className="num m-0 mt-1 text-sm font-semibold">{progressText(attempt, p, clock)}</p>}
               <p className="num m-0 mt-1 text-sm">{best ? `Đã làm ${done.length} lần · cao nhất ${best.got}/${best.max}` : "Chưa làm"}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" onClick={() => open(p)}
+                <button type="button" onClick={() => open(p)} aria-describedby={`mock-title-${p.id}`}
                   className="min-h-11 rounded-control bg-primary px-4 font-semibold text-on-primary">{inProgress ? "Làm tiếp" : "Bắt đầu"}</button>
                 {done.length > 0 && (
-                  <button type="button" onClick={() => setView({ name: "history", paperId: p.id })}
+                  <button type="button" onClick={() => setView({ name: "history", paperId: p.id })} aria-describedby={`mock-title-${p.id}`}
                     className="min-h-11 rounded-control border border-line px-4">Kết quả</button>
                 )}
               </div>
