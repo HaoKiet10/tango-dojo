@@ -59,8 +59,8 @@ test("passages: 文章の文法 6 per level, Đọc hiểu with the planned mix"
   const n = (ps: JlptPassage[], level: number, kind?: string) => ps.filter(p => p.level === level && (!kind || p.kind === kind)).length;
   expect([n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([6, 6]);
   for (const p of BUNSHOU) expect(p.questions.length).toBeGreaterThanOrEqual(4);
-  expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([4, 3, 3]);
-  expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([3, 3, 2, 2]);
+  expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([8, 6, 6]);
+  expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([6, 6, 4, 4]);
   const per = { short: 1, medium: 3, long: 4, info: 2 } as const;
   for (const p of DOKKAI) expect(p.questions.length).toBe(per[p.kind as keyof typeof per]);
 });
