@@ -103,4 +103,13 @@ describe("score", () => {
     const ok = score(n3, { t1: 0, t2: 1, t3: 0, t4: 1 });
     expect(ok.neededListening).toBe(19);
   });
+
+  test("N5: one part out of 120 with minimum 38, and a pass mark of 80", () => {
+    const n5: MockPaper = { ...fixturePaper(), id: "test-n5", level: 5 };
+    const half = score(n5, { t1: 0, t2: 1 });                             // 60 → needs 20 of 60
+    expect(half.parts).toEqual([{ label: "言語知識・読解", got: 60, max: 120, min: 38, pass: true }]);
+    expect(half.neededListening).toBe(20);
+    expect(score(n5, { t1: 0, t2: 1, t3: 0, t4: 1 }).neededListening).toBe(19);
+    expect(score(n5, { t1: 0 }).neededListening).toBeNull();               // 30, under 38
+  });
 });

@@ -15,7 +15,7 @@ const practiceText = [
 ].map(norm).filter(t => t.length >= 6);
 
 test("the published papers", () => {
-  expect(MOCK_PAPERS.map(p => p.id)).toEqual(["n4-1", "n4-2", "n3-1", "n3-2"]);
+  expect(MOCK_PAPERS.map(p => p.id)).toEqual(["n5-1", "n4-1", "n4-2", "n3-1", "n3-2"]);
 });
 
 test.each(MOCK_PAPERS.map(p => [p.id, p] as const))("%s matches the JLPT layout and is well formed", (_, p) => {

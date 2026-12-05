@@ -4,9 +4,14 @@ type SectionLayout = { minutes: number; counts: Partial<Record<MockKind, number>
 
 /**
  * The JLPT layout per level (post-2020 test, without listening): minutes per section and questions per 大問.
- * To be re-checked against jlpt.jp's 問題構成 page (it was down on 2026-11-29).
+ * To be re-checked against jlpt.jp's 問題構成 page (it was down on 2026-11-29 and 2026-12-05).
+ * N5 has no 用法 part; its counts are the post-2020 ones as best known, unconfirmed.
  */
-export const LAYOUT: Record<4 | 3, Record<MockSection["id"], SectionLayout>> = {
+export const LAYOUT: Record<MockPaper["level"], Record<MockSection["id"], SectionLayout>> = {
+  5: {
+    moji: { minutes: 20, counts: { "kanji-reading": 7, hyouki: 5, bunmyaku: 6, iikae: 3 } },
+    "bunpou-dokkai": { minutes: 40, counts: { "grammar-form": 9, star: 4, bunshou: 4, short: 2, medium: 2, info: 1 } },
+  },
   4: {
     moji: { minutes: 25, counts: { "kanji-reading": 7, hyouki: 5, bunmyaku: 8, iikae: 4, youhou: 4 } },
     "bunpou-dokkai": { minutes: 55, counts: { "grammar-form": 13, star: 4, bunshou: 4, short: 3, medium: 3, info: 2 } },

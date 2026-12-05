@@ -121,6 +121,7 @@ export const allAnswers = (a: Attempt): Record<string, Choice> => Object.assign(
 
 const READING: MockKind[] = ["short", "medium", "long", "info"];
 const SCORING = {
+  5: { pass: 80, parts: [{ label: "言語知識・読解", max: 120, min: 38, kinds: () => true }] },
   4: { pass: 90, parts: [{ label: "言語知識・読解", max: 120, min: 38, kinds: () => true }] },
   3: { pass: 95, parts: [
     { label: "言語知識", max: 60, min: 19, kinds: (k: MockKind) => !READING.includes(k) },

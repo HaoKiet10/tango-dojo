@@ -28,6 +28,11 @@ test("validatePaper reports each kind of problem", () => {
   expect(problems(fixturePaper(), true)).toMatch(/kanji-reading.*7/);
 });
 
+test("LAYOUT holds the N5 counts and times", () => {
+  expect(LAYOUT[5].moji).toEqual({ minutes: 20, counts: { "kanji-reading": 7, hyouki: 5, bunmyaku: 6, iikae: 3 } });
+  expect(LAYOUT[5]["bunpou-dokkai"]).toEqual({ minutes: 40, counts: { "grammar-form": 9, star: 4, bunshou: 4, short: 2, medium: 2, info: 1 } });
+});
+
 test("LAYOUT holds the JLPT counts and times", () => {
   expect(LAYOUT[4].moji.minutes).toBe(25);
   expect(LAYOUT[4]["bunpou-dokkai"].minutes).toBe(55);

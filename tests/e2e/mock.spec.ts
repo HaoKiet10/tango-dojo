@@ -94,3 +94,18 @@ test("the N3 paper starts with its own layout and fits the screen", async ({ pag
   await expectNoHorizontalOverflow(page);
   expect(errors).toEqual([]);
 });
+
+test("the N5 paper is listed first and starts with its own layout", async ({ page }) => {
+  const errors = await openMock(page);
+  const first = page.getByTestId("mock-list").locator("b").first();
+  await expect(first).toHaveText("N5 · Đề 1 · 模擬試験");
+  const card = page.getByTestId("mock-list").locator("div", { hasText: "N5 · Đề 1" }).last();
+  await expect(card).toContainText("43 câu · 60 phút");
+  await card.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.getByTestId("mock-intro")).toContainText("21 câu · 20 phút");
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.getByTestId("mock-timer")).toContainText(/Còn (20:00|19:[0-5][0-9])/);
+  await expectNoHorizontalOverflow(page);
+  await expectTapTargets(page, BUTTONS);
+  expect(errors).toEqual([]);
+});

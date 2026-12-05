@@ -20,4 +20,4 @@ export interface MockPart { kind: MockKind; instructions: string; questions?: Mo
 export interface MockSection { id: "moji" | "bunpou-dokkai"; minutes: number; parts: MockPart[] }
 
 /** A published paper is frozen: fixes that change a question's meaning or answer get a new paper id. */
-export interface MockPaper { id: string; level: 4 | 3; title: string; sections: MockSection[] }
+export interface MockPaper { id: string; level: 5 | 4 | 3; title: string; sections: MockSection[] }
