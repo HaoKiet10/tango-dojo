@@ -155,5 +155,5 @@ test("the practice settings no longer hold the goal or the sound switch (they're
   render(<Harness />);
   await userEvent.click(summary());
   expect(dialog().queryByRole("group", { name: "Mục tiêu mỗi ngày" })).toBeNull();
-  expect(dialog().queryByRole("switch", { name: "Âm thanh 音" })).toBeNull();
+  expect(dialog().queryByRole("switch")).toBeNull();
 });

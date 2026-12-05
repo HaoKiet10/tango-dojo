@@ -54,3 +54,13 @@ test("+ at 200 stays 200", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Tăng" }));
   expect(box()).toHaveValue(200);
 });
+
+test("the mouse wheel over the focused goal box scrolls the page instead of changing the goal", async () => {
+  const seen: number[] = [];
+  render(<Harness start={20} seen={seen} />);
+  box().focus();
+  fireEvent.wheel(box(), { deltaY: -100 });
+  expect(box()).not.toHaveFocus();
+  expect(seen).toEqual([]);
+  expect(box()).toHaveValue(20);
+});

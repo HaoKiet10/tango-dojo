@@ -15,7 +15,7 @@ test("the goal and the sound switch are set here and saved", async () => {
   expect(stored().goal).toBe(40);
   await userEvent.click(screen.getByRole("button", { name: "Tăng" }));
   expect(stored().goal).toBe(45);
-  await userEvent.click(screen.getByRole("switch", { name: "Âm thanh 音" }));
+  await userEvent.click(screen.getByRole("switch", { name: "Đọc tiếng Nhật khi trả lời" }));
   expect(stored().sound).toBe(false);
   expect(screen.getByText("Đổi mục tiêu không ảnh hưởng tới con dấu của những ngày trước.")).toBeInTheDocument();
 });
