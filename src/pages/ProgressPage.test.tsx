@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { dayOf, emptyProgress, recordAnswer, saveProgress } from "../lib/progress";
 import { ProgressPage } from "./ProgressPage";
 import { GRAMMAR } from "../data/grammar";
+import { JLPT_ITEMS } from "../data/jlpt";
 
 test("shows the eight decks with their totals", () => {
   render(<ProgressPage />);
@@ -82,4 +83,50 @@ test("screen readers hear each stamp card day with its date and state", () => {
 test("the reset moved to Cài đặt", () => {
   render(<ProgressPage />);
   expect(screen.queryByRole("button", { name: "Xóa toàn bộ tiến độ" })).toBeNull();
+});
+
+describe("JLPT practice", () => {
+  const total = (kind: string) => JLPT_ITEMS.filter(i => i.jlpt?.kind === kind).length;
+
+  test("one bar per kind, all at 0 before any JLPT answer", () => {
+    render(<ProgressPage />);
+    expect(screen.getByRole("heading", { name: "Luyện đề JLPT · JLPT形式" })).toBeInTheDocument();
+    const bars = screen.getAllByTestId("jlpt-bar").map(b => b.textContent);
+    expect(bars).toEqual(["表記", "文の組み立て", "言い換え", "用法", "文章の文法", "読解"].map((ja, n) =>
+      expect.stringContaining(`${ja}đã thuộc 0 / ${total(["hyouki", "star", "iikae", "youhou", "bunshou", "dokkai"][n])}`)));
+    for (const bar of document.querySelectorAll('[data-testid="jlpt-bar"] i')) expect((bar as HTMLElement).style.width).toBe("0%");
+  });
+
+  test("the bars count learned and seen items after recorded answers", () => {
+    let p = emptyProgress();
+    for (let i = 0; i < 3; i++) p = recordAnswer(p, "st:st-n4-01", true, 1, i);
+    p = recordAnswer(p, "st:st-n4-02", true, 1, 5);
+    p = recordAnswer(p, "dk:dk-n4-02", true, 1, 6);
+    saveProgress(p);
+    render(<ProgressPage />);
+    const [, star, , , , dokkai] = screen.getAllByTestId("jlpt-bar");
+    expect(star).toHaveTextContent(`đã thuộc 1 / ${total("star")}`);
+    const [learned, seen] = star.querySelectorAll("i");
+    expect((learned as HTMLElement).style.width).toBe(`${(1 / total("star")) * 100}%`);
+    expect((seen as HTMLElement).style.width).toBe(`${(1 / total("star")) * 100}%`);
+    expect(dokkai).toHaveTextContent(`đã thuộc 0 / ${total("dokkai")}`);
+  });
+
+  test("a missed ★ item is in the weak list with its kind and the start of the question", () => {
+    saveProgress(recordAnswer(emptyProgress(), "st:st-n4-01", false, 0, 1));
+    render(<ProgressPage />);
+    const item = screen.getByTestId("weak-item");
+    expect(item).toHaveTextContent("Câu ★ · 文の組み立て");
+    expect(item).toHaveTextContent("この ＿＿ ＿＿ ＿★＿ ＿＿ ください。");
+    expect(item).toHaveTextContent("✗1 ✓0");
+  });
+
+  test("a missed reading passage shows its question, not the passage text", () => {
+    saveProgress(recordAnswer(emptyProgress(), "dk:dk-n4-02", false, 0, 1));
+    render(<ProgressPage />);
+    const item = screen.getByTestId("weak-item");
+    expect(item).toHaveTextContent("Đọc hiểu · 読解");
+    expect(item).toHaveTextContent("ミンさんは あした 何時に");
+    expect(item).not.toHaveTextContent("チケットは わたしが");
+  });
 });

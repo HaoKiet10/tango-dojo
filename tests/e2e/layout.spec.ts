@@ -162,6 +162,20 @@ test("the stamp card on Tiến độ fits the screen", async ({ page }) => {
   await expectNoHorizontalOverflow(page);
 });
 
+test("the JLPT bars and a missed JLPT item fit the screen on Tiến độ", async ({ page }) => {
+  await page.addInitScript(() => {
+    const rec = (right: number, wrong: number) => ({ right, wrong, lastSeen: 1 });
+    localStorage.setItem("tango-dojo:v1", JSON.stringify({ version: 1, items: {
+      "st:st-n4-01": rec(0, 2), "dk:dk-n4-02": rec(1, 1), "bs:bs-n4-01": rec(3, 0), "hy:hy-n3-01": rec(0, 1),
+    }, bestStreak: 0 }));
+  });
+  await page.goto("./#/progress");
+  await expect(page.getByTestId("jlpt-bar")).toHaveCount(6);
+  await expect(page.getByTestId("weak-item").filter({ hasText: "文の組み立て" })).toBeVisible();
+  await expect(page.getByTestId("weak-item").filter({ hasText: "読解" })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});
+
 test("Cài đặt: goal controls, sound and reset are full-size tap targets", async ({ page }) => {
   await page.goto("./#/settings");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cài đặt 設定");
