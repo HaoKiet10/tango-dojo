@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { fixturePaper } from "../test/mockFixture";
 import { MockPage } from "./MockPage";
@@ -201,4 +201,20 @@ test("a result whose paper is gone falls back to the list instead of a blank pag
   await userEvent.click(screen.getAllByTestId("history-item")[0]);
   r.rerender(<MockPage papers={[]} goal={10} now={now} />);
   expect(screen.getByTestId("mock-list")).toBeInTheDocument();
+});
+
+test("a timer tick and a tap on an expired last section save the paper once and count the goal once", async () => {
+  vi.spyOn(window, "confirm").mockReturnValue(true);
+  await startFirstSection();
+  await userEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
+  await userEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
+  await userEvent.click(option(0));                                         // one answer in the last section
+  act(() => {
+    clock += 61_000;                                                        // past the 1-minute deadline
+    vi.advanceTimersByTime(1000);                                           // the tick sees the old attempt…
+    fireEvent.click(option(1));                                             // …and so does the tap, before a re-render
+  });
+  expect(JSON.parse(localStorage.getItem("tango-dojo:mock-results")!)).toHaveLength(1);
+  expect(JSON.parse(localStorage.getItem("tango-dojo:days")!)[0].answers).toBe(1);
+  vi.mocked(window.confirm).mockRestore();
 });

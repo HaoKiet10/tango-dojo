@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GoalReached } from "../components/GoalReached";
 import { PageTitle } from "../components/PageTitle";
 import { KIND_LABELS, SECTION_LABELS } from "../components/mock/kindLabels";
@@ -49,8 +49,14 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
 
   const save = useCallback((a: Attempt | undefined) => { setAttempt(a); if (a) saveAttempt(a); else clearAttempt(); }, []);
 
+  // The attempt last ended, and what that gave. A timer tick and a tap in the same moment both see the same
+  // attempt; the second end is ignored so the paper is saved, and its answers counted, once.
+  const lastEnd = useRef<{ before: Attempt; result: MockResult | undefined } | null>(null);
+
   /** A section just ended: count its answers toward the daily goal; finish the paper after the last one. */
   const afterSectionEnd = useCallback((before: Attempt, after: Attempt, p: MockPaper, t: number) => {
+    if (lastEnd.current?.before === before) return lastEnd.current.result;
+    lastEnd.current = { before, result: undefined };
     const answered = Object.keys(before.sections[before.current].answers).length;
     if (answered) {
       const g = recordAnswers(loadDays(), { now: t, answered, rightKanji: [], goal, rand: Math.random });
@@ -63,6 +69,7 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
       addResult(result);
       setResults(loadResults());
       save(undefined);
+      lastEnd.current = { before, result };
       return result;
     }
     save(after);
