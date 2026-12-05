@@ -47,6 +47,8 @@ test("taking the N4 paper: timer stays in view, answers survive a reload, passag
 
   await page.getByTestId("mock-option").nth(1).click();
   await page.reload();
+  await expect(card("N4 · Đề 1")).toContainText(/Đang làm · Phần 1\/2 · còn 2[45] phút/);
+  await expectNoHorizontalOverflow(page);
   await page.getByTestId("mock-list").getByRole("button", { name: "Làm tiếp" }).click();
   await expect(page.getByTestId("mock-option").nth(1)).toHaveAttribute("aria-pressed", "true");
 
@@ -66,6 +68,18 @@ test("taking the N4 paper: timer stays in view, answers survive a reload, passag
   await page.getByRole("button", { name: "Xem lại bài" }).click();
   await expect(page.getByTestId("review-item")).toHaveCount(57);
   await expectNoHorizontalOverflow(page);
+  await page.getByRole("button", { name: "Câu sai" }).click();
+  await expect(page.getByTestId("review-item")).not.toHaveCount(57);        // only the wrong and unanswered ones
+  await page.getByRole("button", { name: "Về danh sách" }).click();
+
+  await expect(card("N4 · Đề 1")).toContainText(/Đã làm 1 lần · cao nhất \d+\/120/);
+  await card("N4 · Đề 1").getByRole("button", { name: "Kết quả" }).click();
+  await expect(page.getByTestId("history-item")).toHaveCount(1);
+  await expect(page.getByTestId("history-item")).toContainText("chưa đạt");
+  await expectNoHorizontalOverflow(page);
+  await expectTapTargets(page, '[data-testid="mock-history"] button');
+  await page.getByTestId("history-item").click();
+  await expect(page.getByTestId("mock-results")).toContainText("ước tính");
   expect(errors).toEqual([]);
 });
 

@@ -17,7 +17,22 @@ import {
 import { questionsOf } from "../lib/mockLayout";
 import { isAnswerKey } from "../modes/keys";
 
-type View = { name: "list" } | { name: "run" } | { name: "timeup" } | { name: "results"; result: MockResult } | { name: "review"; result: MockResult };
+type View = { name: "list" } | { name: "history"; paperId: string } | { name: "run" } | { name: "timeup" } | { name: "results"; result: MockResult } | { name: "review"; result: MockResult };
+
+/** A result's estimated score summed over its parts (out of 120 for N4 and N3). */
+const totalScore = (r: MockResult) => r.scores.parts.reduce((t, p) => ({ got: t.got + p.got, max: t.max + p.max }), { got: 0, max: 0 });
+/** Đạt: every part met its minimum and the pass mark is still reachable with the listening score. */
+const passed = (r: MockResult) => r.scores.neededListening !== null;
+const dateOf = (t: number) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+/** The card line for a paper in progress: its section, and the minutes left (or that time ran out). */
+function progressText(a: Attempt, p: MockPaper, now: number) {
+  const s = a.sections[a.current];
+  const head = `Đang làm · Phần ${a.current + 1}/${p.sections.length}`;
+  if (s.startedAt === undefined) return `${head} · chưa bắt đầu`;
+  const left = timeLeft(a, p, now);
+  return left > 0 ? `${head} · còn ${Math.ceil(left / 60_000)} phút` : `${head} · hết giờ`;
+}
 
 const totalOf = (p: MockPaper) => ({ questions: questionsOf(p).length, minutes: p.sections.reduce((n, s) => n + s.minutes, 0) });
 
@@ -71,6 +86,13 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
     const after = expireIfDue(attempt, paper, t);
     if (after !== attempt) timedOut(attempt, after, paper, t);
   }, [attempt, paper, view.name, now, timedOut]);
+
+  // The list's time-left line follows the clock while it is open.
+  useEffect(() => {
+    if (view.name !== "list" || !attempt) return;
+    const id = setInterval(() => setClock(now()), 1000);
+    return () => clearInterval(id);
+  }, [view.name, attempt, now]);
 
   useEffect(() => {
     if (view.name !== "run") return;
@@ -142,6 +164,36 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
         {view.name === "results"
           ? <MockResults title={p.title} scores={view.result.scores} onReview={() => setView({ name: "review", result: view.result })} onBack={() => setView({ name: "list" })} />
           : <MockReview paper={p} answers={view.result.answers} onBack={() => setView({ name: "list" })} />}
+      </>
+    );
+  }
+
+  if (view.name === "history") {
+    const p = paperOf(view.paperId);
+    const mine = results.filter(r => r.paperId === view.paperId).reverse();
+    return (
+      <>
+        <PageTitle>Thi thử 模擬試験</PageTitle>
+        <div data-testid="mock-history">
+          <h2 className="mb-2 mt-2 text-base font-semibold">{p?.title} · Các lần làm</h2>
+          <ul className="m-0 grid list-none gap-2 p-0">
+            {mine.map(r => {
+              const t = totalScore(r);
+              return (
+                <li key={r.finishedAt}>
+                  <button type="button" data-testid="history-item" onClick={() => setView({ name: "results", result: r })}
+                    className="flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-card border border-line bg-surface px-4 py-2 text-left hover:border-ink">
+                    <span className="num text-sm text-muted">{dateOf(r.finishedAt)}</span>
+                    <span className="num font-semibold">{t.got}/{t.max}</span>
+                    <span className={`text-sm ${passed(r) ? "text-positive" : "text-negative"}`}>{passed(r) ? "✓ đạt" : "✗ chưa đạt"}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="m-0 mt-2 text-xs text-muted">Đạt: mọi phần đạt mức tối thiểu và vẫn có thể đậu nhờ phần nghe.</p>
+          <button type="button" onClick={() => setView({ name: "list" })} className="mt-3 min-h-11 rounded-control border border-line px-4">Về danh sách</button>
+        </div>
       </>
     );
   }
@@ -252,19 +304,23 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
         )}
         {papers.map(p => {
           const size = totalOf(p);
-          const last = [...results].reverse().find(r => r.paperId === p.id);
+          const done = results.filter(r => r.paperId === p.id);
+          const best = done.map(totalScore).reduce<{ got: number; max: number } | undefined>((b, t) => (!b || t.got > b.got ? t : b), undefined);
           const inProgress = !!attempt && fitsPaper(attempt, p);
           return (
             <div key={p.id} className="rounded-card border border-line bg-surface p-4">
               <b className="font-semibold">{p.title}</b>
               <p className="num m-0 mt-1 text-sm text-muted">{size.questions} câu · {size.minutes} phút</p>
-              <p className="m-0 mt-1 text-sm">
-                {last
-                  ? `Lần gần nhất (${new Date(last.finishedAt).toLocaleDateString("vi-VN")}): ${last.scores.parts.map(x => `${x.label} ${x.got}/${x.max}`).join(" · ")}`
-                  : "Chưa làm"}
-              </p>
-              <button type="button" onClick={() => open(p)}
-                className="mt-3 min-h-11 rounded-control bg-primary px-4 font-semibold text-on-primary">{inProgress ? "Làm tiếp" : "Bắt đầu"}</button>
+              {inProgress && attempt && <p className="num m-0 mt-1 text-sm font-semibold">{progressText(attempt, p, clock)}</p>}
+              <p className="num m-0 mt-1 text-sm">{best ? `Đã làm ${done.length} lần · cao nhất ${best.got}/${best.max}` : "Chưa làm"}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" onClick={() => open(p)}
+                  className="min-h-11 rounded-control bg-primary px-4 font-semibold text-on-primary">{inProgress ? "Làm tiếp" : "Bắt đầu"}</button>
+                {done.length > 0 && (
+                  <button type="button" onClick={() => setView({ name: "history", paperId: p.id })}
+                    className="min-h-11 rounded-control border border-line px-4">Kết quả</button>
+                )}
+              </div>
             </div>
           );
         })}

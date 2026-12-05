@@ -2,6 +2,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { fixturePaper } from "../test/mockFixture";
 import { MockPage } from "./MockPage";
+import { addResult, newAttempt, saveAttempt, score, startSection, type Choice, type MockResult } from "../lib/mock";
 
 let clock = new Date(2026, 10, 29, 9).getTime();
 const now = () => clock;
@@ -85,7 +86,7 @@ test("submitting both sections gives estimated scores, a review, a saved result 
   const review = screen.getByTestId("mock-review");
   expect(within(review).getAllByTestId("review-item")).toHaveLength(4);
   expect(review).toHaveTextContent("学校 đọc là がっこう");
-  await userEvent.click(screen.getByRole("button", { name: "Chỉ câu sai" }));
+  await userEvent.click(screen.getByRole("button", { name: "Câu sai" }));
   expect(within(review).getAllByTestId("review-item")).toHaveLength(3);
   expect(JSON.parse(localStorage.getItem("tango-dojo:mock-results")!)).toHaveLength(1);
   expect(localStorage.getItem("tango-dojo:mock-attempt")).toBeNull();
@@ -109,4 +110,52 @@ test("an attempt that doesn't fit its paper (corrupt or changed) is offered for 
   await userEvent.click(screen.getByRole("button", { name: "Xóa" }));
   await userEvent.click(within(screen.getByTestId("mock-list")).getByRole("button", { name: "Bắt đầu" }));
   expect(screen.getByTestId("mock-intro")).toBeInTheDocument();
+});
+
+const resultWith = (answers: Record<string, Choice>, finishedAt: number): MockResult =>
+  ({ paperId: "test-1", finishedAt, answers, scores: score(papers[0], answers) });
+
+test("a paper in progress shows its section and the minutes left, ticking while the list is open, then ended", () => {
+  saveAttempt(startSection(newAttempt(papers[0]), clock - 20_000));
+  show();
+  const list = screen.getByTestId("mock-list");
+  expect(list).toHaveTextContent("Đang làm · Phần 1/2 · còn 1 phút");
+  expect(within(list).getByRole("button", { name: "Làm tiếp" })).toBeInTheDocument();
+  tick(45_000);
+  expect(list).toHaveTextContent("Đang làm · Phần 1/2 · hết giờ");
+  expect(list).not.toHaveTextContent("-");
+});
+
+test("a paper opened but not started says so", () => {
+  saveAttempt(newAttempt(papers[0]));
+  show();
+  expect(screen.getByTestId("mock-list")).toHaveTextContent("Đang làm · Phần 1/2 · chưa bắt đầu");
+});
+
+test("each card counts attempts and shows the best score; Kết quả lists every attempt and opens one", async () => {
+  addResult(resultWith({ t1: 0 }, new Date(2026, 10, 20).getTime()));                       // 30/120
+  addResult(resultWith({ t1: 0, t2: 1, t3: 0, t4: 1 }, new Date(2026, 10, 25).getTime()));  // 120/120
+  addResult(resultWith({ t1: 0, t2: 1 }, new Date(2026, 10, 27).getTime()));                // 60/120
+  show();
+  const list = screen.getByTestId("mock-list");
+  expect(list).toHaveTextContent("Đã làm 3 lần · cao nhất 120/120");
+  await userEvent.click(within(list).getByRole("button", { name: "Kết quả" }));
+  const history = screen.getByTestId("mock-history");
+  const rows = within(history).getAllByTestId("history-item");
+  expect(rows).toHaveLength(3);
+  expect(rows[0]).toHaveTextContent("27/11/2026");             // newest first
+  expect(rows[0]).toHaveTextContent("60/120");
+  expect(rows[0]).toHaveTextContent("✓ đạt");               // 60 ≥ 38, and listening can still reach 90
+  expect(rows[1]).toHaveTextContent("120/120");
+  expect(rows[2]).toHaveTextContent("30/120");
+  expect(rows[2]).toHaveTextContent("✗ chưa đạt");
+  await userEvent.click(rows[1]);
+  expect(screen.getByTestId("mock-results")).toHaveTextContent("120 / 120 (ước tính)");
+  await userEvent.click(screen.getByRole("button", { name: "Xem lại bài" }));
+  expect(within(screen.getByTestId("mock-review")).getAllByTestId("review-item")).toHaveLength(4);
+});
+
+test("a paper never taken has no Kết quả button", () => {
+  show();
+  expect(within(screen.getByTestId("mock-list")).queryByRole("button", { name: "Kết quả" })).toBeNull();
 });
