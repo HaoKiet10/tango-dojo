@@ -2,7 +2,7 @@ import { ITEMS } from "../data/items";
 import { JLPT_ITEMS } from "../data/jlpt";
 import { emptyProgress } from "./progress";
 import { poolFor } from "./picker";
-import { availableModes, barePattern, playableMode, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode } from "./question";
+import { availableModes, barePattern, playableMode, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode, defaultMode } from "./question";
 import { kanaUnits } from "./romaji";
 import { seeded } from "../test/seeded";
 import type { Deck, Grammar, Item } from "../data/types";
@@ -243,4 +243,17 @@ test("a deck made only of JLPT items never falls back to Trắc nghiệm while i
   const c = { ...ctx("vocab", "5", seeded(2)), pool: jlpt, jlpt };
   const waiting = { ...c, recent: [jlpt.filter(i => i.jlpt?.kind === "hyouki").map(i => i.id)] };
   expect(playableMode("hyouki", waiting, true)).toBe("hyouki");
+});
+
+test("a deck made only of JLPT items asks another of its types when one has no items, never Trắc nghiệm", () => {
+  const onlyHyouki = poolFor(JLPT_ITEMS, "vocab", "5").filter(i => i.jlpt?.kind === "hyouki");
+  const c = { ...ctx("vocab", "5", seeded(2)), pool: onlyHyouki, jlpt: onlyHyouki };
+  expect(playableMode("iikae", c, false)).toBe("hyouki");
+  expect(playableMode("iikae", c, true)).toBe("hyouki");
+});
+
+test("the default type is the first one a deck has at that level", () => {
+  expect(defaultMode("kanji", "4")).toBe("choice");
+  expect(defaultMode("vocab", "5")).toBe("hyouki");
+  expect(defaultMode("reading", "5")).toBe("dokkai");
 });

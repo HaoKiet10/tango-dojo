@@ -50,14 +50,18 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
 
   const save = useCallback((a: Attempt | undefined) => { setAttempt(a); if (a) saveAttempt(a); else clearAttempt(); }, []);
 
-  // The attempt last ended, and what that gave. A timer tick and a tap in the same moment both see the same
-  // attempt; the second end is ignored so the paper is saved, and its answers counted, once.
-  const lastEnd = useRef<{ before: Attempt; result: MockResult | undefined } | null>(null);
+  // The attempt last ended. A timer tick and a tap in the same moment both see the same attempt; the second
+  // end is a repeat: nothing is saved or counted again, and the screen the first end showed stays.
+  // (The writes can't throw: storage errors are swallowed, so marking the end first never blocks a retry.)
+  const lastEnd = useRef<Attempt | null>(null);
 
-  /** A section just ended: count its answers toward the daily goal; finish the paper after the last one. */
-  const afterSectionEnd = useCallback((before: Attempt, after: Attempt, p: MockPaper, t: number) => {
-    if (lastEnd.current?.before === before) return lastEnd.current.result;
-    lastEnd.current = { before, result: undefined };
+  /**
+   * A section just ended: count its answers toward the daily goal; finish the paper after the last one.
+   * Returns the finished paper's result, or "repeat" when this end was already handled.
+   */
+  const afterSectionEnd = useCallback((before: Attempt, after: Attempt, p: MockPaper, t: number): MockResult | undefined | "repeat" => {
+    if (lastEnd.current === before) return "repeat";
+    lastEnd.current = before;
     const answered = Object.keys(before.sections[before.current].answers).length;
     if (answered) {
       const g = recordAnswers(loadDays(), { now: t, answered, rightKanji: [], goal, rand: Math.random });
@@ -70,7 +74,6 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
       addResult(result);
       setResults(loadResults());
       save(undefined);
-      lastEnd.current = { before, result };
       return result;
     }
     save(after);
@@ -82,6 +85,7 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
   const timedOut = useCallback((before: Attempt, after: Attempt, p: MockPaper, t: number) => {
     const s = p.sections[before.current];
     const result = afterSectionEnd(before, after, p, t);
+    if (result === "repeat") return;
     setTimeUp({ answered: Object.keys(before.sections[before.current].answers).length, total: questionsOf(s).length, result: result ?? null });
     setView({ name: "timeup" });
   }, [afterSectionEnd]);
@@ -155,7 +159,7 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
     const after = endSection(attempt, paper, t, "submit");
     setGridOpen(false);
     const result = afterSectionEnd(attempt, after, paper, t);
-    if (result) setView({ name: "results", result });
+    if (result && result !== "repeat") setView({ name: "results", result });
   };
 
   const paperOf = (id: string) => papers.find(p => p.id === id);

@@ -58,6 +58,9 @@ export const jlptOnly = (deck: Deck, level?: LevelFilter): boolean => deck === "
 export const availableModes = (deck: Deck, level?: LevelFilter): ConcreteMode[] =>
   deck === "vocab" && level === "5" ? N5_VOCAB_MODES : DECK_MODES[deck];
 
+/** The type a pinned setting falls back to when the deck doesn't offer it at this level. */
+export const defaultMode = (deck: Deck, level?: LevelFilter): ConcreteMode => availableModes(deck, level)[0] ?? "choice";
+
 const pickOne = <T,>(xs: readonly T[], rand: Rand): T => xs[Math.floor(rand() * xs.length)];
 
 /** Hỗn hợp: draw a question type from the deck's bag in tuning.ts. */
@@ -69,20 +72,22 @@ export const choiceField = (kind: ChoiceKind) => (i: Item): string =>
 
 const sameDeck = (all: Item[], it: Item) => all.filter(x => x.deck === it.deck);
 
-/**
- * The mode to actually ask. A JLPT mode (表記, ★) with no questions at this level becomes Trắc nghiệm.
- * In Hỗn hợp it also does when every such question is still inside its gap, rather than repeating one.
- */
 /** Modes that ask JLPT practice items (JLPT_ITEMS) rather than words. */
 export const isJlptMode = (m: ConcreteMode): m is JlptKind =>
   m === "hyouki" || m === "star" || m === "iikae" || m === "youhou" || m === "bunshou" || m === "dokkai";
 
+/**
+ * The mode to actually ask. A deck of words: a JLPT mode with no questions at this level becomes Trắc
+ * nghiệm, and in Hỗn hợp so does one whose questions are all still inside their gap, rather than repeating one.
+ * A deck of JLPT items alone (Đọc hiểu, Từ vựng N5) has nothing for Trắc nghiệm: it asks the mode (its
+ * oldest item if all are waiting), or another of its types when this one has no questions.
+ */
 export function playableMode(mode: ConcreteMode, ctx: QuestionContext, mixed: boolean): ConcreteMode {
   if (!isJlptMode(mode)) return mode;
+  const jlptPool = ctx.pool.length > 0 && ctx.pool.every(i => i.jlpt);
   const mine = (ctx.jlpt ?? []).filter(i => i.jlpt?.kind === mode);
-  if (!mine.length) return "choice";
-  // A pool of JLPT items alone has nothing for Trắc nghiệm: ask this type, its oldest item if all are waiting.
-  if (ctx.pool.length > 0 && ctx.pool.every(i => i.jlpt)) return mode;
+  if (!mine.length) return jlptPool ? ctx.pool[0].jlpt!.kind : "choice";
+  if (jlptPool) return mode;
   if (mixed) {
     const gap = gapFor(ctx.pool.length);
     const waiting = new Set(ctx.recent.slice(Math.max(0, ctx.recent.length - gap)).flat());

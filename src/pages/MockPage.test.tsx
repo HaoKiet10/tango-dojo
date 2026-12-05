@@ -219,6 +219,23 @@ test("a timer tick and a tap on an expired last section save the paper once and 
   vi.mocked(window.confirm).mockRestore();
 });
 
+test("Nộp bài on the last section and a late timer tick in the same moment leave the results on screen", async () => {
+  vi.spyOn(window, "confirm").mockReturnValue(true);
+  await startFirstSection();
+  await userEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
+  await userEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
+  await userEvent.click(option(0));
+  act(() => {
+    clock += 61_000;
+    fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));      // the tap ends the paper…
+    vi.advanceTimersByTime(1000);                                           // …and the tick still holds the old attempt
+  });
+  expect(screen.getByTestId("mock-results")).toBeInTheDocument();
+  expect(screen.queryByTestId("mock-timeup")).toBeNull();
+  expect(JSON.parse(localStorage.getItem("tango-dojo:mock-results")!)).toHaveLength(1);
+  vi.mocked(window.confirm).mockRestore();
+});
+
 test("the history shows per-type progress from the first attempt to the latest", async () => {
   addResult(resultWith({ t1: 0 }, new Date(2026, 10, 20).getTime()));
   addResult(resultWith({ t1: 0, t2: 1, t3: 0, t4: 1 }, new Date(2026, 10, 25).getTime()));
