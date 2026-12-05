@@ -3,6 +3,7 @@ import { GoalReached } from "../components/GoalReached";
 import { PageTitle } from "../components/PageTitle";
 import { KIND_LABELS, SECTION_LABELS } from "../components/mock/kindLabels";
 import { MarkedText } from "../components/mock/MarkedText";
+import { KindProgress } from "../components/mock/KindProgress";
 import { MockResults } from "../components/mock/MockResults";
 import { MockReview } from "../components/mock/MockReview";
 import { QuestionGrid } from "../components/mock/QuestionGrid";
@@ -203,6 +204,7 @@ export function MockPage({ papers = MOCK_PAPERS, goal, now = Date.now }: { paper
             })}
           </ul>
           <p className="m-0 mt-2 text-xs text-muted">Đạt: mọi phần đạt mức tối thiểu và vẫn có thể đậu nhờ phần nghe.</p>
+          <KindProgress results={results.filter(r => r.paperId === p.id)} />
           <button type="button" onClick={() => setView({ name: "list" })} className="mt-3 min-h-11 rounded-control border border-line px-4">Về danh sách</button>
         </div>
       </>

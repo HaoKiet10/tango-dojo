@@ -109,3 +109,20 @@ test("the N5 paper is listed first and starts with its own layout", async ({ pag
   await expectTapTargets(page, BUTTONS);
   expect(errors).toEqual([]);
 });
+
+test("Kết quả with two attempts shows per-type progress and fits the screen", async ({ page }) => {
+  await page.addInitScript(() => {
+    const kinds = ["kanji-reading", "hyouki", "bunmyaku", "iikae", "youhou", "grammar-form", "star", "bunshou", "short", "medium", "info"];
+    const r = (finishedAt: number, right: number) => ({ paperId: "n4-1", finishedAt, answers: {},
+      scores: { parts: [{ label: "言語知識・読解", got: 60, max: 120, min: 38, pass: true }], neededListening: 30,
+        byKind: kinds.map(kind => ({ kind, right, total: 4 })) } });
+    localStorage.setItem("tango-dojo:mock-results", JSON.stringify([r(1764000000000, 1), r(1764500000000, 3)]));
+  });
+  const errors = await openMock(page);
+  const card = page.getByTestId("mock-list").locator("div", { hasText: "N4 · Đề 1" }).last();
+  await card.getByRole("button", { name: "Kết quả" }).click();
+  await expect(page.getByTestId("kind-row")).toHaveCount(11);
+  await expect(page.getByTestId("kind-row").first()).toContainText("1/4 → 3/4");
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});

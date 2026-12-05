@@ -218,3 +218,13 @@ test("a timer tick and a tap on an expired last section save the paper once and 
   expect(JSON.parse(localStorage.getItem("tango-dojo:days")!)[0].answers).toBe(1);
   vi.mocked(window.confirm).mockRestore();
 });
+
+test("the history shows per-type progress from the first attempt to the latest", async () => {
+  addResult(resultWith({ t1: 0 }, new Date(2026, 10, 20).getTime()));
+  addResult(resultWith({ t1: 0, t2: 1, t3: 0, t4: 1 }, new Date(2026, 10, 25).getTime()));
+  show();
+  await userEvent.click(within(screen.getByTestId("mock-list")).getByRole("button", { name: "Kết quả" }));
+  const rows = within(screen.getByTestId("mock-history")).getAllByTestId("kind-row");
+  expect(rows[0]).toHaveTextContent("Cách đọc kanji · 漢字読み");
+  expect(rows[0]).toHaveTextContent("1/2 → 2/2");
+});
