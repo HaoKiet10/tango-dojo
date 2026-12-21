@@ -9,7 +9,7 @@ test("shows the eight decks with their totals", () => {
   const bars = screen.getAllByTestId("deck-bar").map(b => b.textContent);
   expect(bars).toEqual([
     expect.stringContaining("Kanji 漢字 · N5đã thuộc 0 / 99"),
-    expect.stringContaining("Kanji 漢字 · N4đã thuộc 0 / 73"),
+    expect.stringContaining("Kanji 漢字 · N4đã thuộc 0 / 150"),
     expect.stringContaining("Kanji 漢字 · N3đã thuộc 0 / 200"),
     expect.stringContaining("Từ vựng 語彙 · N4đã thuộc 0 / 172"),
     expect.stringContaining("Từ vựng 語彙 · N3đã thuộc 0 / 164"),
@@ -26,7 +26,7 @@ test("counts learned items and lists a missed kanji with its Hán Việt", () =>
   p = recordAnswer(p, "v:夢", false, 0, 3);
   saveProgress(p);
   render(<ProgressPage />);
-  expect(screen.getAllByTestId("deck-bar")[1]).toHaveTextContent("đã thuộc 1 / 73");
+  expect(screen.getAllByTestId("deck-bar")[1]).toHaveTextContent("đã thuộc 1 / 150");
   const weak = screen.getAllByTestId("weak-item").map(w => w.textContent);
   expect(weak).toEqual(expect.arrayContaining([
     expect.stringContaining("同ĐỒNG"), expect.stringContaining("夢ゆめ"),

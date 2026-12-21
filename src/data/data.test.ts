@@ -10,18 +10,18 @@ const CJK = /[\u4e00-\u9faf]/;
 const allWords = [...KANJI.map(k => k.example.word), ...VOCAB.map(v => v.word)];
 
 test("counts match the audited data", () => {
-  expect(KANJI).toHaveLength(372);
+  expect(KANJI).toHaveLength(449);
   expect(KANJI.filter(k => k.level === 3)).toHaveLength(200);
   expect(KANJI.filter(k => k.level === 5)).toHaveLength(99);
   expect(VOCAB).toHaveLength(336);
-  expect(Object.keys(KANJI_INFO)).toHaveLength(369);
+  expect(Object.keys(KANJI_INFO)).toHaveLength(306);
   expect(GRAMMAR).toHaveLength(156);
   expect(GRAMMAR.filter(g => g.level === 3)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 5)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 4)).toHaveLength(58);
-  expect(KANJI.filter(k => k.level === 4)).toHaveLength(73);
+  expect(KANJI.filter(k => k.level === 4)).toHaveLength(150);
   expect(VOCAB.filter(v => v.level === 4)).toHaveLength(172);
-  expect(ITEMS).toHaveLength(708 + GRAMMAR.length);
+  expect(ITEMS).toHaveLength(785 + GRAMMAR.length);
 });
 
 test("readings are hiragana only", () => {
@@ -54,7 +54,7 @@ test("a deck kanji is not also kept in KANJI_INFO (one source for its readings)"
 test("lookupKanji marks core kanji", () => {
   expect(lookupKanji("会")).toMatchObject({ hanViet: "HỘI", core: true });
   expect(lookupKanji("社")).toMatchObject({ hanViet: "XÃ", core: true });
-  expect(lookupKanji("仕")).toMatchObject({ hanViet: "SĨ", on: "シ、ジ", core: false });
+  expect(lookupKanji("郵")).toMatchObject({ hanViet: "BƯU", on: "ユウ", core: false });
   expect(lookupKanji("x")).toBeUndefined();
 });
 

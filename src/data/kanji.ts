@@ -4837,5 +4837,1006 @@ export const KANJI: Kanji[] = [
       "reading": "しっぱい",
       "meaning": "sự thất bại"
     }
+  },
+  {
+    "char": "力",
+    "hanViet": "LỰC",
+    "on": "リョク、リキ",
+    "kun": "ちから",
+    "meaning": "sức lực",
+    "level": 4,
+    "example": {
+      "word": "努力",
+      "reading": "どりょく",
+      "meaning": "nỗ lực"
+    }
+  },
+  {
+    "char": "京",
+    "hanViet": "KINH",
+    "on": "キョウ、ケイ",
+    "kun": "",
+    "meaning": "kinh đô",
+    "level": 4,
+    "example": {
+      "word": "東京",
+      "reading": "とうきょう",
+      "meaning": "Tokyo"
+    }
+  },
+  {
+    "char": "主",
+    "hanViet": "CHỦ",
+    "on": "シュ、ス",
+    "kun": "おも(な)、ぬし",
+    "meaning": "chủ; chính yếu",
+    "level": 4,
+    "example": {
+      "word": "主人",
+      "reading": "しゅじん",
+      "meaning": "chồng (tôi); chủ nhà"
+    }
+  },
+  {
+    "char": "以",
+    "hanViet": "DĨ",
+    "on": "イ",
+    "kun": "",
+    "meaning": "dĩ (mốc: trở lên, trở đi)",
+    "level": 4,
+    "example": {
+      "word": "以上",
+      "reading": "いじょう",
+      "meaning": "trở lên; trên"
+    }
+  },
+  {
+    "char": "界",
+    "hanViet": "GIỚI",
+    "on": "カイ",
+    "kun": "",
+    "meaning": "ranh giới; giới",
+    "level": 4,
+    "example": {
+      "word": "世界",
+      "reading": "せかい",
+      "meaning": "thế giới"
+    }
+  },
+  {
+    "char": "元",
+    "hanViet": "NGUYÊN",
+    "on": "ゲン、ガン",
+    "kun": "もと",
+    "meaning": "gốc, ban đầu",
+    "level": 4,
+    "example": {
+      "word": "元気",
+      "reading": "げんき",
+      "meaning": "khỏe mạnh"
+    }
+  },
+  {
+    "char": "海",
+    "hanViet": "HẢI",
+    "on": "カイ",
+    "kun": "うみ",
+    "meaning": "biển",
+    "level": 4,
+    "example": {
+      "word": "海外",
+      "reading": "かいがい",
+      "meaning": "nước ngoài"
+    }
+  },
+  {
+    "char": "売",
+    "hanViet": "MẠI",
+    "on": "バイ",
+    "kun": "う(る)、う(れる)",
+    "meaning": "bán",
+    "level": 4,
+    "example": {
+      "word": "売店",
+      "reading": "ばいてん",
+      "meaning": "quầy bán hàng"
+    }
+  },
+  {
+    "char": "知",
+    "hanViet": "TRI",
+    "on": "チ",
+    "kun": "し(る)",
+    "meaning": "hiểu biết; quen",
+    "level": 4,
+    "example": {
+      "word": "知人",
+      "reading": "ちじん",
+      "meaning": "người quen"
+    }
+  },
+  {
+    "char": "物",
+    "hanViet": "VẬT",
+    "on": "ブツ、モツ",
+    "kun": "もの",
+    "meaning": "đồ vật",
+    "level": 4,
+    "example": {
+      "word": "動物",
+      "reading": "どうぶつ",
+      "meaning": "động vật"
+    }
+  },
+  {
+    "char": "使",
+    "hanViet": "SỬ",
+    "on": "シ",
+    "kun": "つか(う)",
+    "meaning": "sai khiến; sứ giả",
+    "level": 4,
+    "example": {
+      "word": "大使館",
+      "reading": "たいしかん",
+      "meaning": "đại sứ quán"
+    }
+  },
+  {
+    "char": "品",
+    "hanViet": "PHẨM",
+    "on": "ヒン",
+    "kun": "しな",
+    "meaning": "hàng hóa; phẩm chất",
+    "level": 4,
+    "example": {
+      "word": "作品",
+      "reading": "さくひん",
+      "meaning": "tác phẩm"
+    }
+  },
+  {
+    "char": "計",
+    "hanViet": "KẾ",
+    "on": "ケイ",
+    "kun": "はか(る)",
+    "meaning": "đo, tính",
+    "level": 4,
+    "example": {
+      "word": "計画",
+      "reading": "けいかく",
+      "meaning": "kế hoạch"
+    }
+  },
+  {
+    "char": "死",
+    "hanViet": "TỬ",
+    "on": "シ",
+    "kun": "し(ぬ)",
+    "meaning": "chết",
+    "level": 4,
+    "example": {
+      "word": "必死",
+      "reading": "ひっし",
+      "meaning": "liều mạng, hết sức"
+    }
+  },
+  {
+    "char": "私",
+    "hanViet": "TƯ",
+    "on": "シ",
+    "kun": "わたし、わたくし",
+    "meaning": "tôi; riêng tư",
+    "level": 4,
+    "example": {
+      "word": "私立",
+      "reading": "しりつ",
+      "meaning": "tư thục, tư lập"
+    }
+  },
+  {
+    "char": "朝",
+    "hanViet": "TRIÊU",
+    "on": "チョウ",
+    "kun": "あさ",
+    "meaning": "buổi sáng",
+    "level": 4,
+    "example": {
+      "word": "朝食",
+      "reading": "ちょうしょく",
+      "meaning": "bữa sáng"
+    }
+  },
+  {
+    "char": "台",
+    "hanViet": "ĐÀI",
+    "on": "ダイ、タイ",
+    "kun": "",
+    "meaning": "bệ, đài; (đếm máy, xe)",
+    "level": 4,
+    "example": {
+      "word": "台所",
+      "reading": "だいどころ",
+      "meaning": "nhà bếp"
+    }
+  },
+  {
+    "char": "広",
+    "hanViet": "QUẢNG",
+    "on": "コウ",
+    "kun": "ひろ(い)",
+    "meaning": "rộng",
+    "level": 4,
+    "example": {
+      "word": "広場",
+      "reading": "ひろば",
+      "meaning": "quảng trường"
+    }
+  },
+  {
+    "char": "無",
+    "hanViet": "VÔ",
+    "on": "ム、ブ",
+    "kun": "な(い)",
+    "meaning": "không có",
+    "level": 4,
+    "example": {
+      "word": "無料",
+      "reading": "むりょう",
+      "meaning": "miễn phí"
+    }
+  },
+  {
+    "char": "真",
+    "hanViet": "CHÂN",
+    "on": "シン",
+    "kun": "ま",
+    "meaning": "thật; chính giữa",
+    "level": 4,
+    "example": {
+      "word": "真ん中",
+      "reading": "まんなか",
+      "meaning": "chính giữa"
+    }
+  },
+  {
+    "char": "町",
+    "hanViet": "ĐINH",
+    "on": "チョウ",
+    "kun": "まち",
+    "meaning": "thị trấn, khu phố",
+    "level": 4,
+    "example": {
+      "word": "下町",
+      "reading": "したまち",
+      "meaning": "khu phố cũ"
+    }
+  },
+  {
+    "char": "料",
+    "hanViet": "LIỆU",
+    "on": "リョウ",
+    "kun": "",
+    "meaning": "phí; nguyên liệu",
+    "level": 4,
+    "example": {
+      "word": "料理",
+      "reading": "りょうり",
+      "meaning": "món ăn; nấu ăn"
+    }
+  },
+  {
+    "char": "空",
+    "hanViet": "KHÔNG",
+    "on": "クウ",
+    "kun": "そら、あ(く)、から",
+    "meaning": "bầu trời; trống",
+    "level": 4,
+    "example": {
+      "word": "空気",
+      "reading": "くうき",
+      "meaning": "không khí"
+    }
+  },
+  {
+    "char": "止",
+    "hanViet": "CHỈ",
+    "on": "シ",
+    "kun": "と(まる)、と(める)",
+    "meaning": "dừng lại",
+    "level": 4,
+    "example": {
+      "word": "中止",
+      "reading": "ちゅうし",
+      "meaning": "hủy (sự kiện), ngừng"
+    }
+  },
+  {
+    "char": "送",
+    "hanViet": "TỐNG",
+    "on": "ソウ",
+    "kun": "おく(る)",
+    "meaning": "gửi; tiễn",
+    "level": 4,
+    "example": {
+      "word": "送料",
+      "reading": "そうりょう",
+      "meaning": "phí gửi hàng"
+    }
+  },
+  {
+    "char": "転",
+    "hanViet": "CHUYỂN",
+    "on": "テン",
+    "kun": "ころ(ぶ)、ころ(がる)",
+    "meaning": "lăn; chuyển",
+    "level": 4,
+    "example": {
+      "word": "運転",
+      "reading": "うんてん",
+      "meaning": "lái xe"
+    }
+  },
+  {
+    "char": "究",
+    "hanViet": "CỨU",
+    "on": "キュウ",
+    "kun": "きわ(める)",
+    "meaning": "tìm tòi; đến cùng",
+    "level": 4,
+    "example": {
+      "word": "研究",
+      "reading": "けんきゅう",
+      "meaning": "nghiên cứu"
+    }
+  },
+  {
+    "char": "楽",
+    "hanViet": "NHẠC, LẠC",
+    "on": "ガク、ラク",
+    "kun": "たの(しい)、たの(しむ)",
+    "meaning": "vui; âm nhạc",
+    "level": 4,
+    "example": {
+      "word": "音楽",
+      "reading": "おんがく",
+      "meaning": "âm nhạc"
+    }
+  },
+  {
+    "char": "起",
+    "hanViet": "KHỞI",
+    "on": "キ",
+    "kun": "お(きる)、お(こす)",
+    "meaning": "dậy; xảy ra",
+    "level": 4,
+    "example": {
+      "word": "早起き",
+      "reading": "はやおき",
+      "meaning": "dậy sớm"
+    }
+  },
+  {
+    "char": "着",
+    "hanViet": "TRƯỚC",
+    "on": "チャク",
+    "kun": "き(る)、つ(く)",
+    "meaning": "mặc; đến nơi",
+    "level": 4,
+    "example": {
+      "word": "着物",
+      "reading": "きもの",
+      "meaning": "kimono"
+    }
+  },
+  {
+    "char": "待",
+    "hanViet": "ĐÃI",
+    "on": "タイ",
+    "kun": "ま(つ)",
+    "meaning": "chờ; đối đãi",
+    "level": 4,
+    "example": {
+      "word": "招待",
+      "reading": "しょうたい",
+      "meaning": "lời mời"
+    }
+  },
+  {
+    "char": "族",
+    "hanViet": "TỘC",
+    "on": "ゾク",
+    "kun": "",
+    "meaning": "gia tộc; dân tộc",
+    "level": 4,
+    "example": {
+      "word": "家族",
+      "reading": "かぞく",
+      "meaning": "gia đình"
+    }
+  },
+  {
+    "char": "銀",
+    "hanViet": "NGÂN",
+    "on": "ギン",
+    "kun": "",
+    "meaning": "bạc",
+    "level": 4,
+    "example": {
+      "word": "銀行",
+      "reading": "ぎんこう",
+      "meaning": "ngân hàng"
+    }
+  },
+  {
+    "char": "早",
+    "hanViet": "TẢO",
+    "on": "ソウ",
+    "kun": "はや(い)",
+    "meaning": "sớm",
+    "level": 4,
+    "example": {
+      "word": "早朝",
+      "reading": "そうちょう",
+      "meaning": "sáng sớm"
+    }
+  },
+  {
+    "char": "映",
+    "hanViet": "ÁNH",
+    "on": "エイ",
+    "kun": "うつ(る)、うつ(す)",
+    "meaning": "chiếu",
+    "level": 4,
+    "example": {
+      "word": "映画",
+      "reading": "えいが",
+      "meaning": "phim"
+    }
+  },
+  {
+    "char": "英",
+    "hanViet": "ANH",
+    "on": "エイ",
+    "kun": "",
+    "meaning": "tài giỏi; nước Anh",
+    "level": 4,
+    "example": {
+      "word": "英語",
+      "reading": "えいご",
+      "meaning": "tiếng Anh"
+    }
+  },
+  {
+    "char": "医",
+    "hanViet": "Y",
+    "on": "イ",
+    "kun": "",
+    "meaning": "y, y học",
+    "level": 4,
+    "example": {
+      "word": "医学",
+      "reading": "いがく",
+      "meaning": "y học"
+    }
+  },
+  {
+    "char": "仕",
+    "hanViet": "SĨ",
+    "on": "シ、ジ",
+    "kun": "つか(える)",
+    "meaning": "hầu hạ",
+    "level": 4,
+    "example": {
+      "word": "仕方",
+      "reading": "しかた",
+      "meaning": "cách làm"
+    }
+  },
+  {
+    "char": "写",
+    "hanViet": "TẢ",
+    "on": "シャ",
+    "kun": "うつ(す)、うつ(る)",
+    "meaning": "sao chép, chụp",
+    "level": 4,
+    "example": {
+      "word": "写真",
+      "reading": "しゃしん",
+      "meaning": "ảnh"
+    }
+  },
+  {
+    "char": "字",
+    "hanViet": "TỰ",
+    "on": "ジ",
+    "kun": "あざ",
+    "meaning": "chữ",
+    "level": 4,
+    "example": {
+      "word": "文字",
+      "reading": "もじ",
+      "meaning": "chữ, ký tự"
+    }
+  },
+  {
+    "char": "夜",
+    "hanViet": "DẠ",
+    "on": "ヤ",
+    "kun": "よる、よ",
+    "meaning": "ban đêm",
+    "level": 4,
+    "example": {
+      "word": "今夜",
+      "reading": "こんや",
+      "meaning": "tối nay"
+    }
+  },
+  {
+    "char": "音",
+    "hanViet": "ÂM",
+    "on": "オン、イン",
+    "kun": "おと、ね",
+    "meaning": "âm thanh",
+    "level": 4,
+    "example": {
+      "word": "発音",
+      "reading": "はつおん",
+      "meaning": "phát âm"
+    }
+  },
+  {
+    "char": "帰",
+    "hanViet": "QUY",
+    "on": "キ",
+    "kun": "かえ(る)、かえ(す)",
+    "meaning": "trở về",
+    "level": 4,
+    "example": {
+      "word": "帰国",
+      "reading": "きこく",
+      "meaning": "về nước"
+    }
+  },
+  {
+    "char": "歌",
+    "hanViet": "CA",
+    "on": "カ",
+    "kun": "うた、うた(う)",
+    "meaning": "bài hát, hát",
+    "level": 4,
+    "example": {
+      "word": "歌手",
+      "reading": "かしゅ",
+      "meaning": "ca sĩ"
+    }
+  },
+  {
+    "char": "悪",
+    "hanViet": "ÁC",
+    "on": "アク、オ",
+    "kun": "わる(い)",
+    "meaning": "xấu, ác",
+    "level": 4,
+    "example": {
+      "word": "最悪",
+      "reading": "さいあく",
+      "meaning": "tệ nhất"
+    }
+  },
+  {
+    "char": "室",
+    "hanViet": "THẤT",
+    "on": "シツ",
+    "kun": "むろ",
+    "meaning": "phòng",
+    "level": 4,
+    "example": {
+      "word": "教室",
+      "reading": "きょうしつ",
+      "meaning": "lớp học"
+    }
+  },
+  {
+    "char": "歩",
+    "hanViet": "BỘ",
+    "on": "ホ、ブ",
+    "kun": "ある(く)",
+    "meaning": "đi bộ",
+    "level": 4,
+    "example": {
+      "word": "散歩",
+      "reading": "さんぽ",
+      "meaning": "đi dạo"
+    }
+  },
+  {
+    "char": "風",
+    "hanViet": "PHONG",
+    "on": "フウ、フ",
+    "kun": "かぜ",
+    "meaning": "gió; phong cách",
+    "level": 4,
+    "example": {
+      "word": "台風",
+      "reading": "たいふう",
+      "meaning": "bão"
+    }
+  },
+  {
+    "char": "紙",
+    "hanViet": "CHỈ",
+    "on": "シ",
+    "kun": "かみ",
+    "meaning": "giấy",
+    "level": 4,
+    "example": {
+      "word": "手紙",
+      "reading": "てがみ",
+      "meaning": "thư"
+    }
+  },
+  {
+    "char": "黒",
+    "hanViet": "HẮC",
+    "on": "コク",
+    "kun": "くろ、くろ(い)",
+    "meaning": "màu đen",
+    "level": 4,
+    "example": {
+      "word": "黒板",
+      "reading": "こくばん",
+      "meaning": "bảng đen"
+    }
+  },
+  {
+    "char": "春",
+    "hanViet": "XUÂN",
+    "on": "シュン",
+    "kun": "はる",
+    "meaning": "mùa xuân",
+    "level": 4,
+    "example": {
+      "word": "青春",
+      "reading": "せいしゅん",
+      "meaning": "tuổi xuân"
+    }
+  },
+  {
+    "char": "赤",
+    "hanViet": "XÍCH",
+    "on": "セキ、シャク",
+    "kun": "あか、あか(い)",
+    "meaning": "màu đỏ",
+    "level": 4,
+    "example": {
+      "word": "赤ちゃん",
+      "reading": "あかちゃん",
+      "meaning": "em bé"
+    }
+  },
+  {
+    "char": "青",
+    "hanViet": "THANH",
+    "on": "セイ",
+    "kun": "あお、あお(い)",
+    "meaning": "màu xanh",
+    "level": 4,
+    "example": {
+      "word": "青年",
+      "reading": "せいねん",
+      "meaning": "thanh niên"
+    }
+  },
+  {
+    "char": "屋",
+    "hanViet": "ỐC",
+    "on": "オク",
+    "kun": "や",
+    "meaning": "mái nhà; tiệm",
+    "level": 4,
+    "example": {
+      "word": "屋上",
+      "reading": "おくじょう",
+      "meaning": "sân thượng"
+    }
+  },
+  {
+    "char": "色",
+    "hanViet": "SẮC",
+    "on": "ショク、シキ",
+    "kun": "いろ",
+    "meaning": "màu sắc",
+    "level": 4,
+    "example": {
+      "word": "茶色",
+      "reading": "ちゃいろ",
+      "meaning": "màu nâu"
+    }
+  },
+  {
+    "char": "走",
+    "hanViet": "TẨU",
+    "on": "ソウ",
+    "kun": "はし(る)",
+    "meaning": "chạy",
+    "level": 4,
+    "example": {
+      "word": "走者",
+      "reading": "そうしゃ",
+      "meaning": "người chạy (thi đấu)"
+    }
+  },
+  {
+    "char": "秋",
+    "hanViet": "THU",
+    "on": "シュウ",
+    "kun": "あき",
+    "meaning": "mùa thu",
+    "level": 4,
+    "example": {
+      "word": "春夏秋冬",
+      "reading": "しゅんかしゅうとう",
+      "meaning": "bốn mùa xuân hạ thu đông"
+    }
+  },
+  {
+    "char": "夏",
+    "hanViet": "HẠ",
+    "on": "カ、ゲ",
+    "kun": "なつ",
+    "meaning": "mùa hè",
+    "level": 4,
+    "example": {
+      "word": "夏休み",
+      "reading": "なつやすみ",
+      "meaning": "nghỉ hè"
+    }
+  },
+  {
+    "char": "洋",
+    "hanViet": "DƯƠNG",
+    "on": "ヨウ",
+    "kun": "",
+    "meaning": "đại dương; phương Tây",
+    "level": 4,
+    "example": {
+      "word": "洋服",
+      "reading": "ようふく",
+      "meaning": "quần áo kiểu Tây"
+    }
+  },
+  {
+    "char": "服",
+    "hanViet": "PHỤC",
+    "on": "フク",
+    "kun": "",
+    "meaning": "quần áo",
+    "level": 4,
+    "example": {
+      "word": "和服",
+      "reading": "わふく",
+      "meaning": "trang phục Nhật"
+    }
+  },
+  {
+    "char": "夕",
+    "hanViet": "TỊCH",
+    "on": "セキ",
+    "kun": "ゆう",
+    "meaning": "chiều tối",
+    "level": 4,
+    "example": {
+      "word": "夕食",
+      "reading": "ゆうしょく",
+      "meaning": "bữa tối"
+    }
+  },
+  {
+    "char": "肉",
+    "hanViet": "NHỤC",
+    "on": "ニク",
+    "kun": "",
+    "meaning": "thịt",
+    "level": 4,
+    "example": {
+      "word": "牛肉",
+      "reading": "ぎゅうにく",
+      "meaning": "thịt bò"
+    }
+  },
+  {
+    "char": "堂",
+    "hanViet": "ĐƯỜNG",
+    "on": "ドウ",
+    "kun": "",
+    "meaning": "hội trường, gian nhà lớn",
+    "level": 4,
+    "example": {
+      "word": "食堂",
+      "reading": "しょくどう",
+      "meaning": "nhà ăn"
+    }
+  },
+  {
+    "char": "鳥",
+    "hanViet": "ĐIỂU",
+    "on": "チョウ",
+    "kun": "とり",
+    "meaning": "con chim",
+    "level": 4,
+    "example": {
+      "word": "小鳥",
+      "reading": "ことり",
+      "meaning": "chim nhỏ"
+    }
+  },
+  {
+    "char": "飯",
+    "hanViet": "PHẠN",
+    "on": "ハン",
+    "kun": "めし",
+    "meaning": "cơm",
+    "level": 4,
+    "example": {
+      "word": "ご飯",
+      "reading": "ごはん",
+      "meaning": "cơm; bữa ăn"
+    }
+  },
+  {
+    "char": "勉",
+    "hanViet": "MIỄN",
+    "on": "ベン",
+    "kun": "",
+    "meaning": "cố gắng",
+    "level": 4,
+    "example": {
+      "word": "勉強",
+      "reading": "べんきょう",
+      "meaning": "việc học"
+    }
+  },
+  {
+    "char": "冬",
+    "hanViet": "ĐÔNG",
+    "on": "トウ",
+    "kun": "ふゆ",
+    "meaning": "mùa đông",
+    "level": 4,
+    "example": {
+      "word": "冬休み",
+      "reading": "ふゆやすみ",
+      "meaning": "nghỉ đông"
+    }
+  },
+  {
+    "char": "昼",
+    "hanViet": "TRÚ",
+    "on": "チュウ",
+    "kun": "ひる",
+    "meaning": "ban ngày, buổi trưa",
+    "level": 4,
+    "example": {
+      "word": "昼食",
+      "reading": "ちゅうしょく",
+      "meaning": "bữa trưa"
+    }
+  },
+  {
+    "char": "茶",
+    "hanViet": "TRÀ",
+    "on": "チャ、サ",
+    "kun": "",
+    "meaning": "trà",
+    "level": 4,
+    "example": {
+      "word": "茶道",
+      "reading": "さどう",
+      "meaning": "trà đạo"
+    }
+  },
+  {
+    "char": "弟",
+    "hanViet": "ĐỆ",
+    "on": "テイ、ダイ、デ",
+    "kun": "おとうと",
+    "meaning": "em trai",
+    "level": 4,
+    "example": {
+      "word": "弟子",
+      "reading": "でし",
+      "meaning": "đệ tử, học trò"
+    }
+  },
+  {
+    "char": "牛",
+    "hanViet": "NGƯU",
+    "on": "ギュウ",
+    "kun": "うし",
+    "meaning": "con bò",
+    "level": 4,
+    "example": {
+      "word": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "meaning": "sữa bò"
+    }
+  },
+  {
+    "char": "魚",
+    "hanViet": "NGƯ",
+    "on": "ギョ",
+    "kun": "さかな、うお",
+    "meaning": "cá",
+    "level": 4,
+    "example": {
+      "word": "金魚",
+      "reading": "きんぎょ",
+      "meaning": "cá vàng"
+    }
+  },
+  {
+    "char": "兄",
+    "hanViet": "HUYNH",
+    "on": "ケイ、キョウ",
+    "kun": "あに",
+    "meaning": "anh trai",
+    "level": 4,
+    "example": {
+      "word": "兄弟",
+      "reading": "きょうだい",
+      "meaning": "anh em"
+    }
+  },
+  {
+    "char": "犬",
+    "hanViet": "KHUYỂN",
+    "on": "ケン",
+    "kun": "いぬ",
+    "meaning": "con chó",
+    "level": 4,
+    "example": {
+      "word": "子犬",
+      "reading": "こいぬ",
+      "meaning": "chó con"
+    }
+  },
+  {
+    "char": "妹",
+    "hanViet": "MUỘI",
+    "on": "マイ",
+    "kun": "いもうと",
+    "meaning": "em gái",
+    "level": 4,
+    "example": {
+      "word": "妹",
+      "reading": "いもうと",
+      "meaning": "em gái (mình)"
+    }
+  },
+  {
+    "char": "姉",
+    "hanViet": "TỶ",
+    "on": "シ",
+    "kun": "あね",
+    "meaning": "chị gái",
+    "level": 4,
+    "example": {
+      "word": "姉妹",
+      "reading": "しまい",
+      "meaning": "chị em gái"
+    }
+  },
+  {
+    "char": "漢",
+    "hanViet": "HÁN",
+    "on": "カン",
+    "kun": "",
+    "meaning": "chữ Hán; nhà Hán",
+    "level": 4,
+    "example": {
+      "word": "漢字",
+      "reading": "かんじ",
+      "meaning": "chữ Hán"
+    }
   }
 ];
