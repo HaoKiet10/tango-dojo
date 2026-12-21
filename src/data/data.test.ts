@@ -10,17 +10,18 @@ const CJK = /[\u4e00-\u9faf]/;
 const allWords = [...KANJI.map(k => k.example.word), ...VOCAB.map(v => v.word)];
 
 test("counts match the audited data", () => {
-  expect(KANJI).toHaveLength(252);
+  expect(KANJI).toHaveLength(372);
+  expect(KANJI.filter(k => k.level === 3)).toHaveLength(200);
   expect(KANJI.filter(k => k.level === 5)).toHaveLength(99);
   expect(VOCAB).toHaveLength(336);
-  expect(Object.keys(KANJI_INFO)).toHaveLength(442);
+  expect(Object.keys(KANJI_INFO)).toHaveLength(369);
   expect(GRAMMAR).toHaveLength(156);
   expect(GRAMMAR.filter(g => g.level === 3)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 5)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 4)).toHaveLength(58);
   expect(KANJI.filter(k => k.level === 4)).toHaveLength(73);
   expect(VOCAB.filter(v => v.level === 4)).toHaveLength(172);
-  expect(ITEMS).toHaveLength(588 + GRAMMAR.length);
+  expect(ITEMS).toHaveLength(708 + GRAMMAR.length);
 });
 
 test("readings are hiragana only", () => {
@@ -44,6 +45,10 @@ test("okurigana in a word matches the end of its reading", () => {
 
 test("every kanji in every word has a lookup entry", () => {
   for (const w of allWords) for (const c of w) if (CJK.test(c)) expect(lookupKanji(c), c).toBeDefined();
+});
+
+test("a deck kanji is not also kept in KANJI_INFO (one source for its readings)", () => {
+  for (const k of KANJI) expect(KANJI_INFO[k.char], k.char).toBeUndefined();
 });
 
 test("lookupKanji marks core kanji", () => {

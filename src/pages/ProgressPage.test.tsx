@@ -10,7 +10,7 @@ test("shows the eight decks with their totals", () => {
   expect(bars).toEqual([
     expect.stringContaining("Kanji 漢字 · N5đã thuộc 0 / 99"),
     expect.stringContaining("Kanji 漢字 · N4đã thuộc 0 / 73"),
-    expect.stringContaining("Kanji 漢字 · N3đã thuộc 0 / 80"),
+    expect.stringContaining("Kanji 漢字 · N3đã thuộc 0 / 200"),
     expect.stringContaining("Từ vựng 語彙 · N4đã thuộc 0 / 172"),
     expect.stringContaining("Từ vựng 語彙 · N3đã thuộc 0 / 164"),
     ...([5, 4, 3] as const).map(l =>
