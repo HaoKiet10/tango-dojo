@@ -71,21 +71,24 @@ test("Escape and Xong close the sheet", async () => {
 });
 
 
-test("vocab offers N5 with only the JLPT types; another type moves to Hỗn hợp", async () => {
+test("vocab at N5 offers every type but 用法; 用法 moves to Hỗn hợp, other types stay", async () => {
   render(<Harness />);
   await userEvent.click(summary());
-  await userEvent.click(dialog().getByRole("button", { name: "Trắc nghiệm" }));
+  await userEvent.click(dialog().getByRole("button", { name: "Cách dùng từ" }));
   await userEvent.click(dialog().getByRole("button", { name: "N5" }));
   expect(summary()).toHaveTextContent("Từ vựng · N5 · Hỗn hợp");
   expect(stored()).toMatchObject({ deck: "vocab", level: "5", mode: "mixed" });
   const modes = within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").map(b => b.textContent);
-  expect(modes).toEqual(["Hỗn hợp", "Chính tả kanji", "Từ đồng nghĩa"]);
+  expect(modes).not.toContain("Cách dùng từ");
+  expect(modes).toContain("Gõ cách đọc");
+  await userEvent.click(dialog().getByRole("button", { name: "Trắc nghiệm" }));
   await userEvent.click(dialog().getByRole("button", { name: "N4" }));
-  expect(within(dialog().getByRole("group", { name: "Dạng bài" })).getAllByRole("button").length).toBeGreaterThan(3);
+  await userEvent.click(dialog().getByRole("button", { name: "N5" }));
+  expect(summary()).toHaveTextContent("Từ vựng · N5 · Trắc nghiệm");
 });
 
 test("a saved vocab + N5 setting stays N5; with a type N5 doesn't have, it loads as Hỗn hợp", () => {
-  localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "vocab", level: "5", mode: "type", sound: true }));
+  localStorage.setItem("tango-dojo:settings", JSON.stringify({ deck: "vocab", level: "5", mode: "youhou", sound: true }));
   render(<Harness />);
   expect(summary()).toHaveTextContent("Từ vựng · N5 · Hỗn hợp");
 });

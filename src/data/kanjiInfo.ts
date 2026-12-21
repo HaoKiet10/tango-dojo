@@ -1249,5 +1249,101 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "cấm",
     "on": "キン",
     "kun": ""
+  },
+  "池": {
+    "hanViet": "TRÌ",
+    "meaning": "cái ao",
+    "on": "チ",
+    "kun": "いけ"
+  },
+  "隣": {
+    "hanViet": "LÂN",
+    "meaning": "bên cạnh, láng giềng",
+    "on": "リン",
+    "kun": "となり"
+  },
+  "傘": {
+    "hanViet": "TẢN",
+    "meaning": "cái ô",
+    "on": "サン",
+    "kun": "かさ"
+  },
+  "帽": {
+    "hanViet": "MẠO",
+    "meaning": "mũ",
+    "on": "ボウ",
+    "kun": ""
+  },
+  "椅": {
+    "hanViet": "Ỷ",
+    "meaning": "ghế",
+    "on": "イ",
+    "kun": ""
+  },
+  "鉄": {
+    "hanViet": "THIẾT",
+    "meaning": "sắt",
+    "on": "テツ",
+    "kun": ""
+  },
+  "卵": {
+    "hanViet": "NOÃN",
+    "meaning": "trứng",
+    "on": "ラン",
+    "kun": "たまご"
+  },
+  "勢": {
+    "hanViet": "THẾ",
+    "meaning": "thế, sức mạnh",
+    "on": "セイ",
+    "kun": "いきお(い)"
+  },
+  "脱": {
+    "hanViet": "THOÁT",
+    "meaning": "cởi; thoát ra",
+    "on": "ダツ",
+    "kun": "ぬ(ぐ)"
+  },
+  "並": {
+    "hanViet": "TỊNH",
+    "meaning": "xếp hàng; bình thường",
+    "on": "ヘイ",
+    "kun": "なら(ぶ)、なみ"
+  },
+  "低": {
+    "hanViet": "ĐÊ",
+    "meaning": "thấp",
+    "on": "テイ",
+    "kun": "ひく(い)"
+  },
+  "短": {
+    "hanViet": "ĐOẢN",
+    "meaning": "ngắn",
+    "on": "タン",
+    "kun": "みじか(い)"
+  },
+  "狭": {
+    "hanViet": "HIỆP",
+    "meaning": "hẹp",
+    "on": "キョウ",
+    "kun": "せま(い)"
+  },
+  "軽": {
+    "hanViet": "KHINH",
+    "meaning": "nhẹ",
+    "on": "ケイ",
+    "kun": "かる(い)"
+  },
+  "辛": {
+    "hanViet": "TÂN",
+    "meaning": "cay; cay đắng",
+    "on": "シン",
+    "kun": "から(い)、つら(い)"
+  },
+  "暇": {
+    "hanViet": "HẠ",
+    "meaning": "rảnh rỗi",
+    "on": "カ",
+    "kun": "ひま"
   }
 };

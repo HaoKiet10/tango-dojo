@@ -61,8 +61,8 @@ export function PracticePage({ settings, onSettings, rand = Math.random }: Props
   const [qid, setQid] = useState(0);
 
   const jlpt = useMemo(() => poolFor(JLPT_ITEMS, settings.deck, settings.level), [settings.deck, settings.level]);
-  // Đọc hiểu, and Từ vựng at N5, have no words of their own: their JLPT items are the pool (and size its gap).
-  const pool = useMemo(() => (jlptOnly(settings.deck, settings.level) ? jlpt : poolFor(ITEMS, settings.deck, settings.level)), [settings.deck, settings.level, jlpt]);
+  // Đọc hiểu has no words of its own: its JLPT items are the pool (and size its gap).
+  const pool = useMemo(() => (jlptOnly(settings.deck) ? jlpt : poolFor(ITEMS, settings.deck, settings.level)), [settings.deck, settings.level, jlpt]);
 
   const makeQuestion = useCallback((): Question => {
     let mode: ConcreteMode = settings.mode === "mixed" ? pickMode(settings.deck, rand, settings.level) : settings.mode;

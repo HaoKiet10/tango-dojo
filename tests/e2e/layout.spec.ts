@@ -48,9 +48,9 @@ for (const deck of ["kanji", "vocab", "grammar", "reading"] as const) {
   }
 }
 
-// N5 Từ vựng and Đọc hiểu come from the JLPT items alone.
-for (const [deck, mode] of [["vocab", "mixed"], ["vocab", "hyouki"], ["vocab", "iikae"], ["reading", "dokkai"]] as const) {
-  test(`N5 ${deck} · ${mode}: a JLPT question that fits the screen and waits for Next`, async ({ page }) => {
+// N5: Từ vựng's own words (Điền chỗ trống) and its JLPT types, and Đọc hiểu, which is JLPT items alone.
+for (const [deck, mode] of [["vocab", "fill"], ["vocab", "hyouki"], ["vocab", "iikae"], ["reading", "dokkai"]] as const) {
+  test(`N5 ${deck} · ${mode}: a four-option question that fits the screen and waits for Next`, async ({ page }) => {
     const errors = await gotoPractice(page, { deck, mode, level: "5" });
     await expectNoHorizontalOverflow(page);
     await expect(page.getByTestId("choice-option")).toHaveCount(4);

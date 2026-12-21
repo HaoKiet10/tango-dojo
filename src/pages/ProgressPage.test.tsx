@@ -3,16 +3,17 @@ import { dayOf, emptyProgress, recordAnswer, saveProgress } from "../lib/progres
 import { ProgressPage } from "./ProgressPage";
 import { GRAMMAR } from "../data/grammar";
 import { JLPT_ITEMS } from "../data/jlpt";
+import { VOCAB } from "../data/vocab";
 
-test("shows the eight decks with their totals", () => {
+test("shows the nine decks with their totals", () => {
   render(<ProgressPage />);
   const bars = screen.getAllByTestId("deck-bar").map(b => b.textContent);
   expect(bars).toEqual([
     expect.stringContaining("Kanji 漢字 · N5đã thuộc 0 / 99"),
     expect.stringContaining("Kanji 漢字 · N4đã thuộc 0 / 150"),
     expect.stringContaining("Kanji 漢字 · N3đã thuộc 0 / 368"),
-    expect.stringContaining("Từ vựng 語彙 · N4đã thuộc 0 / 172"),
-    expect.stringContaining("Từ vựng 語彙 · N3đã thuộc 0 / 164"),
+    ...([5, 4, 3] as const).map(l =>
+      expect.stringContaining(`Từ vựng 語彙 · N${l}đã thuộc 0 / ${VOCAB.filter(v => v.level === l).length}`)),
     ...([5, 4, 3] as const).map(l =>
       expect.stringContaining(`Ngữ pháp 文法 · N${l}đã thuộc 0 / ${GRAMMAR.filter(g => g.level === l).length}`)),
   ]);

@@ -49,14 +49,14 @@ const DECK_MODES: Record<Deck, ConcreteMode[]> = {
   grammar: ["choice", "grammar", "order", "star", "bunshou"],
   reading: ["dokkai"],
 };
-/** Từ vựng at N5 has no words of its own, only its JLPT-format items. */
-const N5_VOCAB_MODES: ConcreteMode[] = ["hyouki", "iikae"];
+/** The real N5 paper has no 用法, so Từ vựng at N5 offers every type but that one. */
+const notAtN5 = (deck: Deck, level?: LevelFilter) => (m: ConcreteMode) => !(deck === "vocab" && level === "5" && m === "youhou");
 
-/** A deck and level whose pool is its JLPT-format items alone (Đọc hiểu, and Từ vựng at N5). */
-export const jlptOnly = (deck: Deck, level?: LevelFilter): boolean => deck === "reading" || (deck === "vocab" && level === "5");
+/** A deck and level whose pool is its JLPT-format items alone (Đọc hiểu). */
+export const jlptOnly = (deck: Deck): boolean => deck === "reading";
 
 export const availableModes = (deck: Deck, level?: LevelFilter): ConcreteMode[] =>
-  deck === "vocab" && level === "5" ? N5_VOCAB_MODES : DECK_MODES[deck];
+  DECK_MODES[deck].filter(notAtN5(deck, level));
 
 /** The type a pinned setting falls back to when the deck doesn't offer it at this level. */
 export const defaultMode = (deck: Deck, level?: LevelFilter): ConcreteMode => availableModes(deck, level)[0] ?? "choice";
@@ -65,7 +65,7 @@ const pickOne = <T,>(xs: readonly T[], rand: Rand): T => xs[Math.floor(rand() * 
 
 /** Hỗn hợp: draw a question type from the deck's bag in tuning.ts. */
 export const pickMode = (deck: Deck, rand: Rand = Math.random, level?: LevelFilter): ConcreteMode =>
-  deck === "vocab" && level === "5" ? pickOne(N5_VOCAB_MODES, rand) : pickOne(bag(MIXED_BAG[deck]), rand);
+  pickOne(bag(MIXED_BAG[deck]).filter(notAtN5(deck, level)), rand);
 
 export const choiceField = (kind: ChoiceKind) => (i: Item): string =>
   kind === "meaning" ? i.meaning : kind === "hanViet" ? i.hanViet ?? "" : kind === "prompt" ? i.prompt : i.reading;
@@ -79,7 +79,7 @@ export const isJlptMode = (m: ConcreteMode): m is JlptKind =>
 /**
  * The mode to actually ask. A deck of words: a JLPT mode with no questions at this level becomes Trắc
  * nghiệm, and in Hỗn hợp so does one whose questions are all still inside their gap, rather than repeating one.
- * A deck of JLPT items alone (Đọc hiểu, Từ vựng N5) has nothing for Trắc nghiệm: it asks the mode (its
+ * A deck of JLPT items alone (Đọc hiểu) has nothing for Trắc nghiệm: it asks the mode (its
  * oldest item if all are waiting), or another of its types when this one has no questions.
  */
 export function playableMode(mode: ConcreteMode, ctx: QuestionContext, mixed: boolean): ConcreteMode {

@@ -4,7 +4,7 @@ import { availableModes } from "./question";
 
 /**
  * Keep settings to combinations that have content: a mode the deck (at that level) doesn't offer falls
- * back to mixed. Từ vựng at N5 offers only its JLPT types.
+ * back to mixed. Từ vựng at N5 has no 用法.
  */
 function fit(s: Settings): Settings {
   const next = { ...s };

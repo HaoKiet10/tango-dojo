@@ -25,7 +25,7 @@ export interface SimResult {
 export function simulate({ deck, level, mixed, questions, seed = 1 }: SimOptions): SimResult {
   const rand = seeded(seed);
   const jlpt = poolFor(JLPT_ITEMS, deck, level);
-  const pool = jlptOnly(deck, level) ? jlpt : poolFor(ITEMS, deck, level);   // Đọc hiểu and Từ vựng N5: their JLPT items are the pool, as on the practice page
+  const pool = jlptOnly(deck) ? jlpt : poolFor(ITEMS, deck, level);   // Đọc hiểu: its JLPT items are the pool, as on the practice page
   let p = emptyProgress();
   for (const i of pool) p = recordAnswer(p, i.id, true, 0, 0);
   const missed = pool[0].id;

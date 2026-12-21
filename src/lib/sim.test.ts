@@ -1,6 +1,7 @@
 import { gapFor, poolFor } from "./picker";
 import { simulate } from "./sim";
 import { JLPT_ITEMS } from "../data/jlpt";
+import { ITEMS } from "../data/items";
 
 const CASES = [["vocab", "4", true], ["vocab", "4", false], ["kanji", "5", true], ["grammar", "5", true], ["grammar", "5", false]] as const;
 
@@ -22,10 +23,10 @@ test("the simulator plays the Đọc hiểu deck from its own passages", () => {
   expect(r.minGap).toBeGreaterThanOrEqual(gapFor(r.pool) - 1);
 });
 
-test("the simulator plays Từ vựng at N5 from the JLPT items alone", () => {
+test("the simulator plays Từ vựng at N5 from its own words", () => {
   for (const mixed of [true, false]) {
     const r = simulate({ deck: "vocab", level: "5", mixed, questions: 300, seed: 4 });
-    expect(r.pool).toBe(poolFor(JLPT_ITEMS, "vocab", "5").length);
+    expect(r.pool).toBe(poolFor(ITEMS, "vocab", "5").length);
     expect(r.pool).toBeGreaterThan(0);
   }
 });

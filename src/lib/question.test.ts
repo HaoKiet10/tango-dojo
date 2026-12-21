@@ -2,7 +2,7 @@ import { ITEMS } from "../data/items";
 import { JLPT_ITEMS } from "../data/jlpt";
 import { emptyProgress } from "./progress";
 import { poolFor } from "./picker";
-import { availableModes, barePattern, playableMode, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode, defaultMode } from "./question";
+import { availableModes, barePattern, playableMode, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode, defaultMode, jlptOnly } from "./question";
 import { kanaUnits } from "./romaji";
 import { seeded } from "../test/seeded";
 import type { Deck, Grammar, Item } from "../data/types";
@@ -231,11 +231,13 @@ describe("passage questions", () => {
   });
 });
 
-test("vocab at N5 has only the JLPT types, and Hỗn hợp draws only those", () => {
-  expect(availableModes("vocab", "5")).toEqual(["hyouki", "iikae"]);
-  expect(availableModes("vocab", "4")).toContain("choice");
+test("vocab at N5 has its word types and the JLPT types except 用法 (N5 has none), and Hỗn hợp never draws 用法", () => {
+  expect(availableModes("vocab", "5")).toEqual(["choice", "match", "type", "spell", "fill", "cards", "hyouki", "iikae"]);
+  expect(availableModes("vocab", "4")).toContain("youhou");
+  expect(jlptOnly("vocab")).toBe(false);
   const drawn = new Set(Array.from({ length: 300 }, (_, s) => pickMode("vocab", seeded(s), "5")));
-  expect([...drawn].sort()).toEqual(["hyouki", "iikae"]);
+  expect(drawn.has("youhou")).toBe(false);
+  expect(drawn.has("choice")).toBe(true);
 });
 
 test("a deck made only of JLPT items never falls back to Trắc nghiệm while its items wait", () => {
@@ -254,6 +256,6 @@ test("a deck made only of JLPT items asks another of its types when one has no i
 
 test("the default type is the first one a deck has at that level", () => {
   expect(defaultMode("kanji", "4")).toBe("choice");
-  expect(defaultMode("vocab", "5")).toBe("hyouki");
+  expect(defaultMode("vocab", "5")).toBe("choice");
   expect(defaultMode("reading", "5")).toBe("dokkai");
 });

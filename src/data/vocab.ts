@@ -3697,5 +3697,3503 @@ export const VOCAB: Vocab[] = [
       "ja": "私たちは＿＿助け合った。",
       "vi": "Chúng tôi đã giúp đỡ lẫn nhau."
     }
+  },
+  {
+    "word": "私",
+    "reading": "わたし",
+    "meaning": "tôi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿はベトナムから来ました。",
+      "vi": "Tôi đến từ Việt Nam."
+    }
+  },
+  {
+    "word": "父",
+    "reading": "ちち",
+    "meaning": "bố (của mình)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は母より三つ年上です。",
+      "vi": "Bố tôi hơn mẹ ba tuổi."
+    }
+  },
+  {
+    "word": "母",
+    "reading": "はは",
+    "meaning": "mẹ (của mình)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は父と同じ年です。",
+      "vi": "Mẹ tôi bằng tuổi bố."
+    }
+  },
+  {
+    "word": "兄",
+    "reading": "あに",
+    "meaning": "anh trai (của mình)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私は＿＿が一人います。名前は太郎で、私より三つ上です。",
+      "vi": "Tôi có một anh trai, tên là Taro, hơn tôi ba tuổi."
+    }
+  },
+  {
+    "word": "姉",
+    "reading": "あね",
+    "meaning": "chị gái (của mình)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私は＿＿が一人います。名前は花子で、私より二つ上です。",
+      "vi": "Tôi có một chị gái, tên là Hanako, hơn tôi hai tuổi."
+    }
+  },
+  {
+    "word": "弟",
+    "reading": "おとうと",
+    "meaning": "em trai",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私には＿＿がいます。名前は次郎で、まだ小学生です。",
+      "vi": "Tôi có một em trai tên Jiro, vẫn đang học tiểu học."
+    }
+  },
+  {
+    "word": "妹",
+    "reading": "いもうと",
+    "meaning": "em gái",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私には＿＿がいます。名前は春子で、まだ中学生です。",
+      "vi": "Tôi có một em gái tên Haruko, vẫn đang học cấp hai."
+    }
+  },
+  {
+    "word": "家族",
+    "reading": "かぞく",
+    "meaning": "gia đình",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は五人です。",
+      "vi": "Gia đình tôi có năm người."
+    }
+  },
+  {
+    "word": "両親",
+    "reading": "りょうしん",
+    "meaning": "bố mẹ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "夏休みに＿＿の家へ帰ります。",
+      "vi": "Kỳ nghỉ hè tôi về nhà bố mẹ."
+    }
+  },
+  {
+    "word": "子供",
+    "reading": "こども",
+    "meaning": "trẻ con",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私には＿＿が二人います。息子と娘です。",
+      "vi": "Tôi có hai đứa con, một trai một gái."
+    }
+  },
+  {
+    "word": "友達",
+    "reading": "ともだち",
+    "meaning": "bạn bè",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "日曜日に＿＿と映画を見ました。",
+      "vi": "Chủ nhật tôi xem phim với bạn."
+    }
+  },
+  {
+    "word": "先生",
+    "reading": "せんせい",
+    "meaning": "thầy cô giáo",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "分からない時は＿＿に聞きます。",
+      "vi": "Khi không hiểu tôi hỏi thầy cô."
+    }
+  },
+  {
+    "word": "学生",
+    "reading": "がくせい",
+    "meaning": "học sinh, sinh viên",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この大学には＿＿が一万人います。",
+      "vi": "Trường đại học này có mười nghìn sinh viên."
+    }
+  },
+  {
+    "word": "大人",
+    "reading": "おとな",
+    "meaning": "người lớn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "切符は＿＿が五百円、子供が三百円です。",
+      "vi": "Vé người lớn năm trăm yên, trẻ em ba trăm yên."
+    }
+  },
+  {
+    "word": "男の人",
+    "reading": "おとこのひと",
+    "meaning": "người đàn ông",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "あの＿＿は私の兄です。",
+      "vi": "Người đàn ông kia là anh trai tôi."
+    }
+  },
+  {
+    "word": "女の人",
+    "reading": "おんなのひと",
+    "meaning": "người phụ nữ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "あの＿＿は私の姉です。",
+      "vi": "Người phụ nữ kia là chị gái tôi."
+    }
+  },
+  {
+    "word": "男の子",
+    "reading": "おとこのこ",
+    "meaning": "bé trai",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "太郎くんは元気な＿＿です。",
+      "vi": "Taro là một cậu bé hiếu động."
+    }
+  },
+  {
+    "word": "女の子",
+    "reading": "おんなのこ",
+    "meaning": "bé gái",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "花子ちゃんはかわいい＿＿です。",
+      "vi": "Hanako là một cô bé dễ thương."
+    }
+  },
+  {
+    "word": "医者",
+    "reading": "いしゃ",
+    "meaning": "bác sĩ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "兄は病院で働いている＿＿です。",
+      "vi": "Anh tôi là bác sĩ làm ở bệnh viện."
+    }
+  },
+  {
+    "word": "会社員",
+    "reading": "かいしゃいん",
+    "meaning": "nhân viên công ty",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿なので、毎日スーツで会社へ行きます。",
+      "vi": "Là nhân viên công ty nên ngày nào tôi cũng mặc vest đi làm."
+    }
+  },
+  {
+    "word": "外国人",
+    "reading": "がいこくじん",
+    "meaning": "người nước ngoài",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この町には＿＿がたくさん住んでいます。",
+      "vi": "Khu này có nhiều người nước ngoài sinh sống."
+    }
+  },
+  {
+    "word": "自分",
+    "reading": "じぶん",
+    "meaning": "bản thân",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "部屋は＿＿で掃除してください。",
+      "vi": "Hãy tự mình dọn phòng."
+    }
+  },
+  {
+    "word": "皆さん",
+    "reading": "みなさん",
+    "meaning": "mọi người (các bạn)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿、おはようございます。",
+      "vi": "Chào buổi sáng mọi người."
+    }
+  },
+  {
+    "word": "今日",
+    "reading": "きょう",
+    "meaning": "hôm nay",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "昨日は雨でしたが、＿＿はいい天気ですね。",
+      "vi": "Hôm qua mưa, nhưng hôm nay trời đẹp nhỉ."
+    }
+  },
+  {
+    "word": "明日",
+    "reading": "あした",
+    "meaning": "ngày mai",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は月曜日ですから、＿＿は火曜日です。",
+      "vi": "Hôm nay là thứ Hai nên ngày mai là thứ Ba."
+    }
+  },
+  {
+    "word": "毎日",
+    "reading": "まいにち",
+    "meaning": "mỗi ngày",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿一時間ずつ日本語を勉強しています。",
+      "vi": "Ngày nào tôi cũng học tiếng Nhật một tiếng."
+    }
+  },
+  {
+    "word": "毎朝",
+    "reading": "まいあさ",
+    "meaning": "mỗi sáng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿、起きてすぐコーヒーを飲みます。",
+      "vi": "Sáng nào tôi cũng uống cà phê ngay khi thức dậy."
+    }
+  },
+  {
+    "word": "毎晩",
+    "reading": "まいばん",
+    "meaning": "mỗi tối",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿、寝る前にシャワーを浴びます。",
+      "vi": "Tối nào trước khi ngủ tôi cũng tắm vòi sen."
+    }
+  },
+  {
+    "word": "今朝",
+    "reading": "けさ",
+    "meaning": "sáng nay",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は何も食べませんでした。",
+      "vi": "Sáng nay tôi không ăn gì."
+    }
+  },
+  {
+    "word": "朝",
+    "reading": "あさ",
+    "meaning": "buổi sáng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿はいつもコーヒーを飲みます。",
+      "vi": "Buổi sáng tôi luôn uống cà phê."
+    }
+  },
+  {
+    "word": "昼",
+    "reading": "ひる",
+    "meaning": "buổi trưa; ban ngày",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "会社の＿＿休みは十二時からです。",
+      "vi": "Giờ nghỉ trưa ở công ty bắt đầu từ mười hai giờ."
+    }
+  },
+  {
+    "word": "夜",
+    "reading": "よる",
+    "meaning": "ban đêm",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は暗いので、あまり外に出ません。",
+      "vi": "Ban đêm trời tối nên tôi ít ra ngoài."
+    }
+  },
+  {
+    "word": "夕方",
+    "reading": "ゆうがた",
+    "meaning": "chiều tối",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿から雨が降るそうです。",
+      "vi": "Nghe nói từ chiều tối trời sẽ mưa."
+    }
+  },
+  {
+    "word": "午前",
+    "reading": "ごぜん",
+    "meaning": "sáng (AM)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "銀行は＿＿九時から午後三時までです。",
+      "vi": "Ngân hàng mở từ chín giờ sáng đến ba giờ chiều."
+    }
+  },
+  {
+    "word": "午後",
+    "reading": "ごご",
+    "meaning": "chiều (PM)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "午前中は忙しいので、＿＿に来てください。",
+      "vi": "Buổi sáng tôi bận nên hãy đến vào buổi chiều."
+    }
+  },
+  {
+    "word": "今",
+    "reading": "いま",
+    "meaning": "bây giờ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿何時ですか。",
+      "vi": "Bây giờ là mấy giờ?"
+    }
+  },
+  {
+    "word": "先週",
+    "reading": "せんしゅう",
+    "meaning": "tuần trước",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の土曜日に京都へ行きました。",
+      "vi": "Thứ Bảy tuần trước tôi đã đi Kyoto."
+    }
+  },
+  {
+    "word": "今週",
+    "reading": "こんしゅう",
+    "meaning": "tuần này",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "先週は暇でしたが、＿＿はとても忙しいです。",
+      "vi": "Tuần trước tôi rảnh, nhưng tuần này rất bận."
+    }
+  },
+  {
+    "word": "来週",
+    "reading": "らいしゅう",
+    "meaning": "tuần sau",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今週は忙しいので、テストは＿＿の月曜日です。",
+      "vi": "Tuần này bận nên bài kiểm tra vào thứ Hai tuần sau."
+    }
+  },
+  {
+    "word": "先月",
+    "reading": "せんげつ",
+    "meaning": "tháng trước",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の十日に日本に来ました。",
+      "vi": "Tôi đến Nhật vào ngày mười tháng trước."
+    }
+  },
+  {
+    "word": "来月",
+    "reading": "らいげつ",
+    "meaning": "tháng sau",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今は四月です。＿＿の五月に引っ越します。",
+      "vi": "Bây giờ là tháng Tư. Tháng sau, tháng Năm, tôi chuyển nhà."
+    }
+  },
+  {
+    "word": "今年",
+    "reading": "ことし",
+    "meaning": "năm nay",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "去年の夏より、＿＿の夏は暑いですね。",
+      "vi": "Mùa hè năm nay nóng hơn năm ngoái nhỉ."
+    }
+  },
+  {
+    "word": "去年",
+    "reading": "きょねん",
+    "meaning": "năm ngoái",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の冬は雪が多かったです。",
+      "vi": "Mùa đông năm ngoái tuyết rơi nhiều."
+    }
+  },
+  {
+    "word": "来年",
+    "reading": "らいねん",
+    "meaning": "năm sau",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今、高校三年生です。＿＿大学に入りたいです。",
+      "vi": "Bây giờ tôi học lớp mười hai. Năm sau tôi muốn vào đại học."
+    }
+  },
+  {
+    "word": "毎週",
+    "reading": "まいしゅう",
+    "meaning": "mỗi tuần",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿日曜日にテニスをします。",
+      "vi": "Chủ nhật hằng tuần tôi chơi quần vợt."
+    }
+  },
+  {
+    "word": "毎月",
+    "reading": "まいつき",
+    "meaning": "mỗi tháng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿、月の初めに家族に手紙を書きます。",
+      "vi": "Đầu tháng nào tôi cũng viết thư cho gia đình."
+    }
+  },
+  {
+    "word": "時間",
+    "reading": "じかん",
+    "meaning": "thời gian",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は＿＿がありません。",
+      "vi": "Hôm nay tôi không có thời gian."
+    }
+  },
+  {
+    "word": "誕生日",
+    "reading": "たんじょうび",
+    "meaning": "sinh nhật",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿にケーキを食べました。",
+      "vi": "Vào sinh nhật tôi đã ăn bánh kem."
+    }
+  },
+  {
+    "word": "休み",
+    "reading": "やすみ",
+    "meaning": "ngày nghỉ; giờ nghỉ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "明日は学校が＿＿です。",
+      "vi": "Ngày mai trường được nghỉ."
+    }
+  },
+  {
+    "word": "半分",
+    "reading": "はんぶん",
+    "meaning": "một nửa",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "ケーキを＿＿食べました。",
+      "vi": "Tôi đã ăn một nửa cái bánh."
+    }
+  },
+  {
+    "word": "学校",
+    "reading": "がっこう",
+    "meaning": "trường học",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は八時半に始まります。",
+      "vi": "Trường bắt đầu lúc tám rưỡi."
+    }
+  },
+  {
+    "word": "大学",
+    "reading": "だいがく",
+    "meaning": "trường đại học",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "兄は東京の＿＿で勉強しています。",
+      "vi": "Anh tôi học ở một trường đại học tại Tokyo."
+    }
+  },
+  {
+    "word": "会社",
+    "reading": "かいしゃ",
+    "meaning": "công ty",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿まで電車で一時間かかります。",
+      "vi": "Đi tàu đến công ty mất một tiếng."
+    }
+  },
+  {
+    "word": "銀行",
+    "reading": "ぎんこう",
+    "meaning": "ngân hàng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は三時に閉まります。",
+      "vi": "Ngân hàng đóng cửa lúc ba giờ."
+    }
+  },
+  {
+    "word": "病院",
+    "reading": "びょういん",
+    "meaning": "bệnh viện",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "おばあさんは今＿＿に入院しています。",
+      "vi": "Bà tôi đang nằm viện."
+    }
+  },
+  {
+    "word": "図書館",
+    "reading": "としょかん",
+    "meaning": "thư viện",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿で本を借りました。",
+      "vi": "Tôi đã mượn sách ở thư viện."
+    }
+  },
+  {
+    "word": "駅",
+    "reading": "えき",
+    "meaning": "nhà ga",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の前で待っています。",
+      "vi": "Tôi đang đợi trước nhà ga."
+    }
+  },
+  {
+    "word": "店",
+    "reading": "みせ",
+    "meaning": "cửa tiệm",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "あの＿＿のパンはおいしいです。",
+      "vi": "Bánh mì ở tiệm kia ngon."
+    }
+  },
+  {
+    "word": "本屋",
+    "reading": "ほんや",
+    "meaning": "hiệu sách",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "駅の近くに＿＿があります。",
+      "vi": "Gần ga có một hiệu sách."
+    }
+  },
+  {
+    "word": "部屋",
+    "reading": "へや",
+    "meaning": "căn phòng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私の＿＿は二階にあります。",
+      "vi": "Phòng tôi ở tầng hai."
+    }
+  },
+  {
+    "word": "家",
+    "reading": "いえ",
+    "meaning": "ngôi nhà",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "大きい庭がある＿＿に住みたいです。",
+      "vi": "Tôi muốn sống trong một ngôi nhà có vườn rộng."
+    }
+  },
+  {
+    "word": "台所",
+    "reading": "だいどころ",
+    "meaning": "nhà bếp",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "母は＿＿で料理を作っています。",
+      "vi": "Mẹ đang nấu ăn trong bếp."
+    }
+  },
+  {
+    "word": "庭",
+    "reading": "にわ",
+    "meaning": "sân vườn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿に花がたくさん咲いています。",
+      "vi": "Trong vườn hoa nở rất nhiều."
+    }
+  },
+  {
+    "word": "公園",
+    "reading": "こうえん",
+    "meaning": "công viên",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝＿＿を散歩します。",
+      "vi": "Sáng nào tôi cũng đi dạo trong công viên."
+    }
+  },
+  {
+    "word": "食堂",
+    "reading": "しょくどう",
+    "meaning": "nhà ăn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "大学の＿＿は安くておいしいです。",
+      "vi": "Nhà ăn của trường vừa rẻ vừa ngon."
+    }
+  },
+  {
+    "word": "教室",
+    "reading": "きょうしつ",
+    "meaning": "lớp học (phòng)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿に学生が二十人います。",
+      "vi": "Trong lớp có hai mươi học sinh."
+    }
+  },
+  {
+    "word": "入口",
+    "reading": "いりぐち",
+    "meaning": "lối vào",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿はあちらです。",
+      "vi": "Lối vào ở đằng kia."
+    }
+  },
+  {
+    "word": "出口",
+    "reading": "でぐち",
+    "meaning": "lối ra",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "映画が終わったら、あの＿＿から出てください。",
+      "vi": "Phim kết thúc thì hãy ra bằng lối ra kia."
+    }
+  },
+  {
+    "word": "道",
+    "reading": "みち",
+    "meaning": "đường đi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿をまっすぐ行ってください。",
+      "vi": "Hãy đi thẳng con đường này."
+    }
+  },
+  {
+    "word": "町",
+    "reading": "まち",
+    "meaning": "thị trấn, khu phố",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私の＿＿は静かです。",
+      "vi": "Khu phố của tôi yên tĩnh."
+    }
+  },
+  {
+    "word": "国",
+    "reading": "くに",
+    "meaning": "đất nước",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "あなたの＿＿はどこですか。",
+      "vi": "Bạn đến từ nước nào?"
+    }
+  },
+  {
+    "word": "外国",
+    "reading": "がいこく",
+    "meaning": "nước ngoài",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿へ旅行に行きたいです。",
+      "vi": "Tôi muốn đi du lịch nước ngoài."
+    }
+  },
+  {
+    "word": "映画館",
+    "reading": "えいがかん",
+    "meaning": "rạp chiếu phim",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "駅の前に＿＿があります。",
+      "vi": "Trước ga có rạp chiếu phim."
+    }
+  },
+  {
+    "word": "交番",
+    "reading": "こうばん",
+    "meaning": "đồn cảnh sát (nhỏ)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "道が分からない時は＿＿で聞きます。",
+      "vi": "Khi không biết đường tôi hỏi ở đồn cảnh sát."
+    }
+  },
+  {
+    "word": "建物",
+    "reading": "たてもの",
+    "meaning": "tòa nhà",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "あの高い＿＿は何ですか。",
+      "vi": "Tòa nhà cao kia là gì vậy?"
+    }
+  },
+  {
+    "word": "池",
+    "reading": "いけ",
+    "meaning": "cái ao",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "公園の＿＿に魚がいます。",
+      "vi": "Trong ao ở công viên có cá."
+    }
+  },
+  {
+    "word": "川",
+    "reading": "かわ",
+    "meaning": "dòng sông",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿で泳いではいけません。",
+      "vi": "Không được bơi ở sông."
+    }
+  },
+  {
+    "word": "山",
+    "reading": "やま",
+    "meaning": "ngọn núi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "夏休みに＿＿に登りました。",
+      "vi": "Kỳ nghỉ hè tôi đã leo núi."
+    }
+  },
+  {
+    "word": "海",
+    "reading": "うみ",
+    "meaning": "biển",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿で泳ぐのが好きです。",
+      "vi": "Tôi thích bơi ở biển."
+    }
+  },
+  {
+    "word": "空",
+    "reading": "そら",
+    "meaning": "bầu trời",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は＿＿がとても青いです。",
+      "vi": "Hôm nay trời rất xanh."
+    }
+  },
+  {
+    "word": "隣",
+    "reading": "となり",
+    "meaning": "bên cạnh",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "銀行の＿＿に本屋があります。",
+      "vi": "Bên cạnh ngân hàng có hiệu sách."
+    }
+  },
+  {
+    "word": "前",
+    "reading": "まえ",
+    "meaning": "phía trước",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "家の＿＿に車があります。",
+      "vi": "Trước nhà có một chiếc xe."
+    }
+  },
+  {
+    "word": "後ろ",
+    "reading": "うしろ",
+    "meaning": "phía sau",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "ドアの＿＿に猫がいます。",
+      "vi": "Sau cánh cửa có con mèo."
+    }
+  },
+  {
+    "word": "上",
+    "reading": "うえ",
+    "meaning": "bên trên",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "机の＿＿に本があります。",
+      "vi": "Trên bàn có quyển sách."
+    }
+  },
+  {
+    "word": "下",
+    "reading": "した",
+    "meaning": "bên dưới",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "椅子の＿＿にかばんがあります。",
+      "vi": "Dưới ghế có cái cặp."
+    }
+  },
+  {
+    "word": "外",
+    "reading": "そと",
+    "meaning": "bên ngoài",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は寒いですよ。",
+      "vi": "Bên ngoài lạnh đấy."
+    }
+  },
+  {
+    "word": "右",
+    "reading": "みぎ",
+    "meaning": "bên phải",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "次の角を＿＿に曲がってください。",
+      "vi": "Hãy rẽ phải ở góc tiếp theo."
+    }
+  },
+  {
+    "word": "左",
+    "reading": "ひだり",
+    "meaning": "bên trái",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "トイレは＿＿にあります。",
+      "vi": "Nhà vệ sinh ở bên trái."
+    }
+  },
+  {
+    "word": "東",
+    "reading": "ひがし",
+    "meaning": "phía đông",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "駅の＿＿に大きいデパートがあります。",
+      "vi": "Phía đông nhà ga có một trung tâm thương mại lớn."
+    }
+  },
+  {
+    "word": "西",
+    "reading": "にし",
+    "meaning": "phía tây",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "太陽は＿＿に沈みます。",
+      "vi": "Mặt trời lặn ở phía tây."
+    }
+  },
+  {
+    "word": "南",
+    "reading": "みなみ",
+    "meaning": "phía nam",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "ベトナムの＿＿はとても暑いです。",
+      "vi": "Miền nam Việt Nam rất nóng."
+    }
+  },
+  {
+    "word": "北",
+    "reading": "きた",
+    "meaning": "phía bắc",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "日本の＿＿の方は冬がとても寒いです。",
+      "vi": "Miền bắc Nhật Bản mùa đông rất lạnh."
+    }
+  },
+  {
+    "word": "本",
+    "reading": "ほん",
+    "meaning": "quyển sách",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "寝る前に＿＿を読みます。",
+      "vi": "Trước khi ngủ tôi đọc sách."
+    }
+  },
+  {
+    "word": "辞書",
+    "reading": "じしょ",
+    "meaning": "từ điển",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "分からない言葉は＿＿で調べます。",
+      "vi": "Từ nào không hiểu tôi tra từ điển."
+    }
+  },
+  {
+    "word": "新聞",
+    "reading": "しんぶん",
+    "meaning": "tờ báo",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "父は毎朝＿＿を読みます。",
+      "vi": "Sáng nào bố cũng đọc báo."
+    }
+  },
+  {
+    "word": "手紙",
+    "reading": "てがみ",
+    "meaning": "lá thư",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "国の母に＿＿を書きました。",
+      "vi": "Tôi đã viết thư cho mẹ ở quê."
+    }
+  },
+  {
+    "word": "切手",
+    "reading": "きって",
+    "meaning": "tem thư",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "郵便局で＿＿を買いました。",
+      "vi": "Tôi đã mua tem ở bưu điện."
+    }
+  },
+  {
+    "word": "写真",
+    "reading": "しゃしん",
+    "meaning": "bức ảnh",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "ここで＿＿を撮ってもいいですか。",
+      "vi": "Tôi chụp ảnh ở đây được không?"
+    }
+  },
+  {
+    "word": "電話",
+    "reading": "でんわ",
+    "meaning": "điện thoại",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "夜、母に＿＿をかけました。",
+      "vi": "Buổi tối tôi gọi điện cho mẹ."
+    }
+  },
+  {
+    "word": "時計",
+    "reading": "とけい",
+    "meaning": "đồng hồ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿は五分進んでいます。",
+      "vi": "Cái đồng hồ này chạy nhanh năm phút."
+    }
+  },
+  {
+    "word": "傘",
+    "reading": "かさ",
+    "meaning": "cái ô",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "雨が降りそうなので、＿＿を持って行きます。",
+      "vi": "Trời có vẻ sắp mưa nên tôi mang ô đi."
+    }
+  },
+  {
+    "word": "靴",
+    "reading": "くつ",
+    "meaning": "đôi giày",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "新しい＿＿を買いました。",
+      "vi": "Tôi đã mua đôi giày mới."
+    }
+  },
+  {
+    "word": "帽子",
+    "reading": "ぼうし",
+    "meaning": "cái mũ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "暑いので＿＿をかぶります。",
+      "vi": "Trời nóng nên tôi đội mũ."
+    }
+  },
+  {
+    "word": "服",
+    "reading": "ふく",
+    "meaning": "quần áo",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "デパートで＿＿を見ました。",
+      "vi": "Tôi đã xem quần áo ở trung tâm thương mại."
+    }
+  },
+  {
+    "word": "机",
+    "reading": "つくえ",
+    "meaning": "cái bàn (học, làm việc)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の前に座って勉強します。",
+      "vi": "Tôi ngồi vào bàn học bài."
+    }
+  },
+  {
+    "word": "椅子",
+    "reading": "いす",
+    "meaning": "cái ghế",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿に座ってください。",
+      "vi": "Mời ngồi ghế này."
+    }
+  },
+  {
+    "word": "窓",
+    "reading": "まど",
+    "meaning": "cửa sổ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "暑いので＿＿を開けました。",
+      "vi": "Trời nóng nên tôi đã mở cửa sổ."
+    }
+  },
+  {
+    "word": "車",
+    "reading": "くるま",
+    "meaning": "xe hơi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "父は＿＿を運転して会社へ行きます。",
+      "vi": "Bố tôi lái xe hơi đi làm."
+    }
+  },
+  {
+    "word": "自転車",
+    "reading": "じてんしゃ",
+    "meaning": "xe đạp",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "家から近いので、＿＿で学校に行きます。",
+      "vi": "Nhà gần nên tôi đi học bằng xe đạp."
+    }
+  },
+  {
+    "word": "電車",
+    "reading": "でんしゃ",
+    "meaning": "tàu điện",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "朝の＿＿はとても込んでいます。",
+      "vi": "Tàu điện buổi sáng rất đông."
+    }
+  },
+  {
+    "word": "地下鉄",
+    "reading": "ちかてつ",
+    "meaning": "tàu điện ngầm",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の駅はどこですか。",
+      "vi": "Ga tàu điện ngầm ở đâu?"
+    }
+  },
+  {
+    "word": "飛行機",
+    "reading": "ひこうき",
+    "meaning": "máy bay",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "空港から＿＿に乗って大阪へ行きます。",
+      "vi": "Tôi đi máy bay từ sân bay đến Osaka."
+    }
+  },
+  {
+    "word": "お金",
+    "reading": "おかね",
+    "meaning": "tiền",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今、＿＿があまりありません。",
+      "vi": "Bây giờ tôi không có mấy tiền."
+    }
+  },
+  {
+    "word": "財布",
+    "reading": "さいふ",
+    "meaning": "cái ví",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の中にお金が少しあります。",
+      "vi": "Trong ví có một ít tiền."
+    }
+  },
+  {
+    "word": "紙",
+    "reading": "かみ",
+    "meaning": "giấy",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿に名前を書いてください。",
+      "vi": "Hãy viết tên vào tờ giấy này."
+    }
+  },
+  {
+    "word": "荷物",
+    "reading": "にもつ",
+    "meaning": "hành lý",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "重い＿＿を持ちましょうか。",
+      "vi": "Để tôi xách hành lý nặng giúp nhé?"
+    }
+  },
+  {
+    "word": "切符",
+    "reading": "きっぷ",
+    "meaning": "vé (tàu, xe)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "駅で＿＿を買います。",
+      "vi": "Tôi mua vé ở nhà ga."
+    }
+  },
+  {
+    "word": "映画",
+    "reading": "えいが",
+    "meaning": "bộ phim",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "昨日、友達と＿＿を見ました。",
+      "vi": "Hôm qua tôi xem phim với bạn."
+    }
+  },
+  {
+    "word": "音楽",
+    "reading": "おんがく",
+    "meaning": "âm nhạc",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私は＿＿を聞くのが好きです。",
+      "vi": "Tôi thích nghe nhạc."
+    }
+  },
+  {
+    "word": "歌",
+    "reading": "うた",
+    "meaning": "bài hát",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "日本の＿＿を覚えたいです。",
+      "vi": "Tôi muốn thuộc các bài hát Nhật."
+    }
+  },
+  {
+    "word": "絵",
+    "reading": "え",
+    "meaning": "bức tranh",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "妹は＿＿を描くのが上手です。",
+      "vi": "Em gái tôi vẽ tranh giỏi."
+    }
+  },
+  {
+    "word": "色",
+    "reading": "いろ",
+    "meaning": "màu",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "どの＿＿が好きですか。",
+      "vi": "Bạn thích màu nào?"
+    }
+  },
+  {
+    "word": "言葉",
+    "reading": "ことば",
+    "meaning": "từ, lời nói",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿の意味が分かりません。",
+      "vi": "Tôi không hiểu nghĩa của từ này."
+    }
+  },
+  {
+    "word": "漢字",
+    "reading": "かんじ",
+    "meaning": "chữ Hán",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "毎日＿＿を十個覚えます。",
+      "vi": "Mỗi ngày tôi học thuộc mười chữ kanji."
+    }
+  },
+  {
+    "word": "宿題",
+    "reading": "しゅくだい",
+    "meaning": "bài tập về nhà",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は＿＿がたくさんあります。",
+      "vi": "Hôm nay có nhiều bài tập về nhà."
+    }
+  },
+  {
+    "word": "質問",
+    "reading": "しつもん",
+    "meaning": "câu hỏi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "何か＿＿がありますか。",
+      "vi": "Có câu hỏi gì không?"
+    }
+  },
+  {
+    "word": "問題",
+    "reading": "もんだい",
+    "meaning": "vấn đề; câu, bài (thi)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿は難しいです。",
+      "vi": "Câu này khó."
+    }
+  },
+  {
+    "word": "試験",
+    "reading": "しけん",
+    "meaning": "kỳ thi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "来週、日本語の＿＿があります。",
+      "vi": "Tuần sau có kỳ thi tiếng Nhật."
+    }
+  },
+  {
+    "word": "授業",
+    "reading": "じゅぎょう",
+    "meaning": "giờ học, tiết học",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は九時から始まります。",
+      "vi": "Giờ học bắt đầu từ chín giờ."
+    }
+  },
+  {
+    "word": "仕事",
+    "reading": "しごと",
+    "meaning": "công việc",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は六時に終わります。",
+      "vi": "Công việc kết thúc lúc sáu giờ."
+    }
+  },
+  {
+    "word": "名前",
+    "reading": "なまえ",
+    "meaning": "tên",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "ここに＿＿を書いてください。",
+      "vi": "Hãy viết tên vào đây."
+    }
+  },
+  {
+    "word": "天気",
+    "reading": "てんき",
+    "meaning": "thời tiết",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "明日の＿＿はどうですか。",
+      "vi": "Thời tiết ngày mai thế nào?"
+    }
+  },
+  {
+    "word": "雨",
+    "reading": "あめ",
+    "meaning": "mưa",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿が降っているので、傘を持って行きます。",
+      "vi": "Trời đang mưa nên tôi mang ô đi."
+    }
+  },
+  {
+    "word": "雪",
+    "reading": "ゆき",
+    "meaning": "tuyết",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "北海道は冬に＿＿がたくさん降ります。",
+      "vi": "Mùa đông ở Hokkaido tuyết rơi nhiều."
+    }
+  },
+  {
+    "word": "風",
+    "reading": "かぜ",
+    "meaning": "gió",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は＿＿が強いです。",
+      "vi": "Hôm nay gió mạnh."
+    }
+  },
+  {
+    "word": "病気",
+    "reading": "びょうき",
+    "meaning": "bệnh, ốm",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿で学校を休みました。",
+      "vi": "Tôi nghỉ học vì ốm."
+    }
+  },
+  {
+    "word": "薬",
+    "reading": "くすり",
+    "meaning": "thuốc",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "食事の後で＿＿を飲んでください。",
+      "vi": "Hãy uống thuốc sau bữa ăn."
+    }
+  },
+  {
+    "word": "体",
+    "reading": "からだ",
+    "meaning": "cơ thể",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿に気をつけてください。",
+      "vi": "Hãy giữ gìn sức khỏe nhé."
+    }
+  },
+  {
+    "word": "頭",
+    "reading": "あたま",
+    "meaning": "cái đầu",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "朝から＿＿が痛いです。",
+      "vi": "Tôi đau đầu từ sáng."
+    }
+  },
+  {
+    "word": "顔",
+    "reading": "かお",
+    "meaning": "mặt",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "起きてから＿＿を洗います。",
+      "vi": "Dậy xong tôi rửa mặt."
+    }
+  },
+  {
+    "word": "目",
+    "reading": "め",
+    "meaning": "mắt",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿が悪いので、眼鏡をかけています。",
+      "vi": "Mắt tôi kém nên tôi đeo kính."
+    }
+  },
+  {
+    "word": "耳",
+    "reading": "みみ",
+    "meaning": "tai",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "うさぎは＿＿が長いです。",
+      "vi": "Con thỏ có đôi tai dài."
+    }
+  },
+  {
+    "word": "口",
+    "reading": "くち",
+    "meaning": "miệng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿を大きく開けてください。",
+      "vi": "Hãy há to miệng ra."
+    }
+  },
+  {
+    "word": "手",
+    "reading": "て",
+    "meaning": "bàn tay",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "食べる前に＿＿を洗いましょう。",
+      "vi": "Rửa tay trước khi ăn nhé."
+    }
+  },
+  {
+    "word": "足",
+    "reading": "あし",
+    "meaning": "chân",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "たくさん歩いたので、＿＿が痛いです。",
+      "vi": "Đi bộ nhiều nên tôi đau chân."
+    }
+  },
+  {
+    "word": "歯",
+    "reading": "は",
+    "meaning": "răng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "寝る前に＿＿を磨きます。",
+      "vi": "Trước khi ngủ tôi đánh răng."
+    }
+  },
+  {
+    "word": "声",
+    "reading": "こえ",
+    "meaning": "giọng, tiếng nói",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "もう少し大きい＿＿で話してください。",
+      "vi": "Hãy nói to hơn một chút."
+    }
+  },
+  {
+    "word": "動物",
+    "reading": "どうぶつ",
+    "meaning": "động vật",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "どんな＿＿が好きですか。",
+      "vi": "Bạn thích con vật nào?"
+    }
+  },
+  {
+    "word": "犬",
+    "reading": "いぬ",
+    "meaning": "con chó",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝＿＿と散歩します。",
+      "vi": "Sáng nào tôi cũng đi dạo với con chó."
+    }
+  },
+  {
+    "word": "猫",
+    "reading": "ねこ",
+    "meaning": "con mèo",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿が椅子の上で寝ています。",
+      "vi": "Con mèo đang ngủ trên ghế."
+    }
+  },
+  {
+    "word": "鳥",
+    "reading": "とり",
+    "meaning": "con chim",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "木の上に＿＿がいます。",
+      "vi": "Trên cây có con chim."
+    }
+  },
+  {
+    "word": "魚",
+    "reading": "さかな",
+    "meaning": "con cá",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "私は肉より＿＿が好きです。",
+      "vi": "Tôi thích cá hơn thịt."
+    }
+  },
+  {
+    "word": "花",
+    "reading": "はな",
+    "meaning": "bông hoa",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "母の日に＿＿をあげました。",
+      "vi": "Ngày của mẹ tôi đã tặng hoa."
+    }
+  },
+  {
+    "word": "木",
+    "reading": "き",
+    "meaning": "cái cây",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "庭に大きい＿＿があります。",
+      "vi": "Trong vườn có một cái cây to."
+    }
+  },
+  {
+    "word": "肉",
+    "reading": "にく",
+    "meaning": "thịt",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "スーパーで＿＿を買いました。",
+      "vi": "Tôi đã mua thịt ở siêu thị."
+    }
+  },
+  {
+    "word": "野菜",
+    "reading": "やさい",
+    "meaning": "rau",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "毎日＿＿を食べましょう。",
+      "vi": "Hãy ăn rau mỗi ngày."
+    }
+  },
+  {
+    "word": "果物",
+    "reading": "くだもの",
+    "meaning": "trái cây",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "どんな＿＿が好きですか。",
+      "vi": "Bạn thích loại trái cây nào?"
+    }
+  },
+  {
+    "word": "卵",
+    "reading": "たまご",
+    "meaning": "quả trứng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "朝ご飯に＿＿を食べました。",
+      "vi": "Bữa sáng tôi đã ăn trứng."
+    }
+  },
+  {
+    "word": "牛乳",
+    "reading": "ぎゅうにゅう",
+    "meaning": "sữa bò",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝＿＿を飲みます。",
+      "vi": "Sáng nào tôi cũng uống sữa."
+    }
+  },
+  {
+    "word": "水",
+    "reading": "みず",
+    "meaning": "nước",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿を一杯ください。",
+      "vi": "Cho tôi một cốc nước."
+    }
+  },
+  {
+    "word": "お茶",
+    "reading": "おちゃ",
+    "meaning": "trà",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿をどうぞ。",
+      "vi": "Mời bạn dùng trà."
+    }
+  },
+  {
+    "word": "お酒",
+    "reading": "おさけ",
+    "meaning": "rượu, đồ uống có cồn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "父は＿＿をあまり飲みません。",
+      "vi": "Bố tôi ít uống rượu."
+    }
+  },
+  {
+    "word": "ご飯",
+    "reading": "ごはん",
+    "meaning": "cơm; bữa ăn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿を食べましたか。",
+      "vi": "Bạn ăn cơm chưa?"
+    }
+  },
+  {
+    "word": "朝ご飯",
+    "reading": "あさごはん",
+    "meaning": "bữa sáng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿はパンと牛乳です。",
+      "vi": "Bữa sáng là bánh mì và sữa."
+    }
+  },
+  {
+    "word": "晩ご飯",
+    "reading": "ばんごはん",
+    "meaning": "bữa tối",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "今日の＿＿は何ですか。",
+      "vi": "Bữa tối hôm nay ăn gì?"
+    }
+  },
+  {
+    "word": "料理",
+    "reading": "りょうり",
+    "meaning": "món ăn; nấu nướng",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "日本の＿＿が大好きです。",
+      "vi": "Tôi rất thích món ăn Nhật."
+    }
+  },
+  {
+    "word": "食べ物",
+    "reading": "たべもの",
+    "meaning": "đồ ăn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "一番好きな＿＿は何ですか。",
+      "vi": "Món ăn bạn thích nhất là gì?"
+    }
+  },
+  {
+    "word": "飲み物",
+    "reading": "のみもの",
+    "meaning": "đồ uống",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿は何がいいですか。",
+      "vi": "Bạn uống gì?"
+    }
+  },
+  {
+    "word": "箱",
+    "reading": "はこ",
+    "meaning": "cái hộp",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿の中に何がありますか。",
+      "vi": "Trong hộp này có gì vậy?"
+    }
+  },
+  {
+    "word": "電気",
+    "reading": "でんき",
+    "meaning": "điện; đèn điện",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "部屋の＿＿を消してください。",
+      "vi": "Hãy tắt đèn trong phòng."
+    }
+  },
+  {
+    "word": "英語",
+    "reading": "えいご",
+    "meaning": "tiếng Anh",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "兄は＿＿が話せます。",
+      "vi": "Anh tôi nói được tiếng Anh."
+    }
+  },
+  {
+    "word": "日本語",
+    "reading": "にほんご",
+    "meaning": "tiếng Nhật",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿の勉強は楽しいです。",
+      "vi": "Học tiếng Nhật rất vui."
+    }
+  },
+  {
+    "word": "作文",
+    "reading": "さくぶん",
+    "meaning": "bài văn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "夏休みについて＿＿を書きました。",
+      "vi": "Tôi đã viết bài văn về kỳ nghỉ hè."
+    }
+  },
+  {
+    "word": "番号",
+    "reading": "ばんごう",
+    "meaning": "con số (mã số)",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "電話＿＿を教えてください。",
+      "vi": "Cho tôi xin số điện thoại."
+    }
+  },
+  {
+    "word": "住所",
+    "reading": "じゅうしょ",
+    "meaning": "địa chỉ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "ここに＿＿と名前を書いてください。",
+      "vi": "Hãy viết địa chỉ và tên vào đây."
+    }
+  },
+  {
+    "word": "地図",
+    "reading": "ちず",
+    "meaning": "bản đồ",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿を見ながら歩きます。",
+      "vi": "Tôi vừa xem bản đồ vừa đi."
+    }
+  },
+  {
+    "word": "旅行",
+    "reading": "りょこう",
+    "meaning": "chuyến du lịch",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "来月、家族と＿＿に行きます。",
+      "vi": "Tháng sau tôi đi du lịch cùng gia đình."
+    }
+  },
+  {
+    "word": "散歩",
+    "reading": "さんぽ",
+    "meaning": "đi dạo",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "晩ご飯の後で＿＿をします。",
+      "vi": "Sau bữa tối tôi đi dạo."
+    }
+  },
+  {
+    "word": "買い物",
+    "reading": "かいもの",
+    "meaning": "việc mua sắm",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "週末はデパートで＿＿をします。",
+      "vi": "Cuối tuần tôi đi mua sắm ở trung tâm thương mại."
+    }
+  },
+  {
+    "word": "勉強",
+    "reading": "べんきょう",
+    "meaning": "việc học",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "試験の前は＿＿で忙しいです。",
+      "vi": "Trước kỳ thi tôi bận ôn bài."
+    }
+  },
+  {
+    "word": "練習",
+    "reading": "れんしゅう",
+    "meaning": "luyện tập",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "毎日ピアノの＿＿をしています。",
+      "vi": "Ngày nào tôi cũng tập piano."
+    }
+  },
+  {
+    "word": "掃除",
+    "reading": "そうじ",
+    "meaning": "quét dọn, lau chùi",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "日曜日に部屋の＿＿をします。",
+      "vi": "Chủ nhật tôi lau dọn phòng."
+    }
+  },
+  {
+    "word": "結婚",
+    "reading": "けっこん",
+    "meaning": "kết hôn",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "姉は来年＿＿します。",
+      "vi": "Năm sau chị tôi kết hôn."
+    }
+  },
+  {
+    "word": "一人",
+    "reading": "ひとり",
+    "meaning": "một người",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿で旅行するのが好きです。",
+      "vi": "Tôi thích đi du lịch một mình."
+    }
+  },
+  {
+    "word": "二人",
+    "reading": "ふたり",
+    "meaning": "hai người",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿で映画を見に行きました。",
+      "vi": "Hai chúng tôi đã đi xem phim."
+    }
+  },
+  {
+    "word": "大勢",
+    "reading": "おおぜい",
+    "meaning": "đông người",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "駅に人が＿＿います。",
+      "vi": "Ở ga có rất đông người."
+    }
+  },
+  {
+    "word": "全部",
+    "reading": "ぜんぶ",
+    "meaning": "tất cả",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "宿題は＿＿終わりました。",
+      "vi": "Bài tập về nhà tôi làm xong hết rồi."
+    }
+  },
+  {
+    "word": "本当",
+    "reading": "ほんとう",
+    "meaning": "sự thật",
+    "pos": "n",
+    "level": 5,
+    "sentence": {
+      "ja": "その話は＿＿ですか。",
+      "vi": "Chuyện đó là thật à?"
+    }
+  },
+  {
+    "word": "食べる",
+    "reading": "たべる",
+    "meaning": "ăn",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "朝ご飯を＿＿時間がありません。",
+      "vi": "Tôi không có thời gian ăn sáng."
+    }
+  },
+  {
+    "word": "飲む",
+    "reading": "のむ",
+    "meaning": "uống",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "寝る前に牛乳を＿＿。",
+      "vi": "Trước khi ngủ tôi uống sữa."
+    }
+  },
+  {
+    "word": "行く",
+    "reading": "いく",
+    "meaning": "đi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "明日、病院へ＿＿つもりです。",
+      "vi": "Ngày mai tôi định đi bệnh viện."
+    }
+  },
+  {
+    "word": "来る",
+    "reading": "くる",
+    "meaning": "đến (phía người nói)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "友達が家に＿＿予定です。",
+      "vi": "Bạn tôi định đến nhà chơi."
+    }
+  },
+  {
+    "word": "帰る",
+    "reading": "かえる",
+    "meaning": "về (nhà, nước)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎日七時に家へ＿＿。",
+      "vi": "Ngày nào tôi cũng về nhà lúc bảy giờ."
+    }
+  },
+  {
+    "word": "見る",
+    "reading": "みる",
+    "meaning": "nhìn, xem",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "夜はテレビを＿＿。",
+      "vi": "Buổi tối tôi xem tivi."
+    }
+  },
+  {
+    "word": "聞く",
+    "reading": "きく",
+    "meaning": "nghe; hỏi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝ラジオを＿＿。",
+      "vi": "Sáng nào tôi cũng nghe đài."
+    }
+  },
+  {
+    "word": "読む",
+    "reading": "よむ",
+    "meaning": "đọc",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "電車の中で本を＿＿のが好きです。",
+      "vi": "Tôi thích đọc sách trên tàu."
+    }
+  },
+  {
+    "word": "書く",
+    "reading": "かく",
+    "meaning": "viết",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎晩日記を＿＿。",
+      "vi": "Tối nào tôi cũng viết nhật ký."
+    }
+  },
+  {
+    "word": "話す",
+    "reading": "はなす",
+    "meaning": "nói chuyện",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "日本語を＿＿のはまだ難しいです。",
+      "vi": "Đối với tôi, nói tiếng Nhật vẫn còn khó."
+    }
+  },
+  {
+    "word": "言う",
+    "reading": "いう",
+    "meaning": "nói (ra)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "「Cảm ơn」は日本語で何と＿＿のですか。",
+      "vi": "\"Cảm ơn\" tiếng Nhật nói thế nào?"
+    }
+  },
+  {
+    "word": "買う",
+    "reading": "かう",
+    "meaning": "mua",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "新しいパソコンを＿＿つもりです。",
+      "vi": "Tôi định mua máy tính mới."
+    }
+  },
+  {
+    "word": "会う",
+    "reading": "あう",
+    "meaning": "gặp",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "明日、駅で友達に＿＿。",
+      "vi": "Ngày mai tôi gặp bạn ở ga."
+    }
+  },
+  {
+    "word": "待つ",
+    "reading": "まつ",
+    "meaning": "chờ đợi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "駅で友達を＿＿。",
+      "vi": "Tôi đợi bạn ở ga."
+    }
+  },
+  {
+    "word": "持つ",
+    "reading": "もつ",
+    "meaning": "cầm, mang",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "この荷物は重くて、一人で＿＿のは大変です。",
+      "vi": "Hành lý này nặng, một mình xách thì vất vả."
+    }
+  },
+  {
+    "word": "作る",
+    "reading": "つくる",
+    "meaning": "làm, chế biến",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "日曜日は家族のために料理を＿＿。",
+      "vi": "Chủ nhật tôi nấu ăn cho gia đình."
+    }
+  },
+  {
+    "word": "休む",
+    "reading": "やすむ",
+    "meaning": "nghỉ",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "疲れたら少し＿＿ほうがいいです。",
+      "vi": "Mệt thì nên nghỉ một chút."
+    }
+  },
+  {
+    "word": "働く",
+    "reading": "はたらく",
+    "meaning": "lao động; làm việc",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "兄は来年から銀行で＿＿つもりです。",
+      "vi": "Từ năm sau anh tôi định làm ở ngân hàng."
+    }
+  },
+  {
+    "word": "起きる",
+    "reading": "おきる",
+    "meaning": "thức dậy",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝六時に＿＿。",
+      "vi": "Sáng nào tôi cũng dậy lúc sáu giờ."
+    }
+  },
+  {
+    "word": "寝る",
+    "reading": "ねる",
+    "meaning": "đi ngủ",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎晩十一時に＿＿。",
+      "vi": "Tối nào tôi cũng đi ngủ lúc mười một giờ."
+    }
+  },
+  {
+    "word": "住む",
+    "reading": "すむ",
+    "meaning": "sinh sống",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "将来は東京に＿＿つもりです。",
+      "vi": "Sau này tôi định sống ở Tokyo."
+    }
+  },
+  {
+    "word": "分かる",
+    "reading": "わかる",
+    "meaning": "hiểu",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "先生の話がよく＿＿。",
+      "vi": "Tôi hiểu rõ lời thầy nói."
+    }
+  },
+  {
+    "word": "教える",
+    "reading": "おしえる",
+    "meaning": "dạy; chỉ cho",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "母の仕事は小学校で英語を＿＿ことです。",
+      "vi": "Công việc của mẹ tôi là dạy tiếng Anh ở trường tiểu học."
+    }
+  },
+  {
+    "word": "習う",
+    "reading": "ならう",
+    "meaning": "theo học",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "来月からピアノを＿＿つもりです。",
+      "vi": "Từ tháng sau tôi định học piano."
+    }
+  },
+  {
+    "word": "覚える",
+    "reading": "おぼえる",
+    "meaning": "ghi nhớ, học thuộc",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "新しい言葉を＿＿のは大変です。",
+      "vi": "Nhớ từ mới thật vất vả."
+    }
+  },
+  {
+    "word": "忘れる",
+    "reading": "わすれる",
+    "meaning": "quên",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "宿題を＿＿ことがあります。",
+      "vi": "Thỉnh thoảng tôi quên bài tập về nhà."
+    }
+  },
+  {
+    "word": "入る",
+    "reading": "はいる",
+    "meaning": "đi vào",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "部屋に＿＿前にノックしてください。",
+      "vi": "Hãy gõ cửa trước khi vào phòng."
+    }
+  },
+  {
+    "word": "出る",
+    "reading": "でる",
+    "meaning": "ra; rời",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝八時に家を＿＿。",
+      "vi": "Sáng nào tôi cũng ra khỏi nhà lúc tám giờ."
+    }
+  },
+  {
+    "word": "出かける",
+    "reading": "でかける",
+    "meaning": "ra ngoài",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "雨なので、今日は＿＿のをやめます。",
+      "vi": "Trời mưa nên hôm nay tôi không ra ngoài nữa."
+    }
+  },
+  {
+    "word": "着る",
+    "reading": "きる",
+    "meaning": "mặc (áo)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "寒い日はコートを＿＿。",
+      "vi": "Hôm nào lạnh tôi mặc áo khoác."
+    }
+  },
+  {
+    "word": "脱ぐ",
+    "reading": "ぬぐ",
+    "meaning": "cởi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "日本の家では靴を＿＿。",
+      "vi": "Ở nhà người Nhật phải cởi giày."
+    }
+  },
+  {
+    "word": "歩く",
+    "reading": "あるく",
+    "meaning": "đi bộ",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "駅まで＿＿と十分かかります。",
+      "vi": "Đi bộ đến ga mất mười phút."
+    }
+  },
+  {
+    "word": "走る",
+    "reading": "はしる",
+    "meaning": "chạy",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝公園を＿＿。",
+      "vi": "Sáng nào tôi cũng chạy trong công viên."
+    }
+  },
+  {
+    "word": "泳ぐ",
+    "reading": "およぐ",
+    "meaning": "bơi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎週プールで＿＿。",
+      "vi": "Tuần nào tôi cũng bơi ở bể bơi."
+    }
+  },
+  {
+    "word": "遊ぶ",
+    "reading": "あそぶ",
+    "meaning": "chơi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "子供たちは公園で＿＿のが好きです。",
+      "vi": "Bọn trẻ thích chơi ở công viên."
+    }
+  },
+  {
+    "word": "歌う",
+    "reading": "うたう",
+    "meaning": "hát",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "カラオケで日本の歌を＿＿。",
+      "vi": "Tôi hát bài hát Nhật ở karaoke."
+    }
+  },
+  {
+    "word": "乗る",
+    "reading": "のる",
+    "meaning": "lên xe; đi tàu xe",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎朝バスに＿＿。",
+      "vi": "Sáng nào tôi cũng đi xe buýt."
+    }
+  },
+  {
+    "word": "降りる",
+    "reading": "おりる",
+    "meaning": "xuống (xe)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "次の駅で電車を＿＿。",
+      "vi": "Tôi xuống tàu ở ga tiếp theo."
+    }
+  },
+  {
+    "word": "立つ",
+    "reading": "たつ",
+    "meaning": "đứng",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "電車では、いつもドアの近くに＿＿。",
+      "vi": "Trên tàu tôi luôn đứng gần cửa."
+    }
+  },
+  {
+    "word": "座る",
+    "reading": "すわる",
+    "meaning": "ngồi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "疲れたので、ベンチに＿＿。",
+      "vi": "Mệt nên tôi ngồi xuống ghế băng."
+    }
+  },
+  {
+    "word": "開ける",
+    "reading": "あける",
+    "meaning": "mở",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "暑い時は窓を＿＿。",
+      "vi": "Khi nóng tôi mở cửa sổ."
+    }
+  },
+  {
+    "word": "閉める",
+    "reading": "しめる",
+    "meaning": "đóng (cửa)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "出かける時はドアを＿＿。",
+      "vi": "Khi ra ngoài tôi đóng cửa."
+    }
+  },
+  {
+    "word": "始まる",
+    "reading": "はじまる",
+    "meaning": "bắt đầu (tự)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "授業は九時に＿＿。",
+      "vi": "Giờ học bắt đầu lúc chín giờ."
+    }
+  },
+  {
+    "word": "終わる",
+    "reading": "おわる",
+    "meaning": "kết thúc (tự)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "仕事は五時に＿＿。",
+      "vi": "Công việc kết thúc lúc năm giờ."
+    }
+  },
+  {
+    "word": "止まる",
+    "reading": "とまる",
+    "meaning": "dừng lại (tự)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "この電車は次の駅に＿＿。",
+      "vi": "Tàu này dừng ở ga tiếp theo."
+    }
+  },
+  {
+    "word": "呼ぶ",
+    "reading": "よぶ",
+    "meaning": "gọi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "熱が高い時は医者を＿＿。",
+      "vi": "Khi sốt cao thì gọi bác sĩ."
+    }
+  },
+  {
+    "word": "送る",
+    "reading": "おくる",
+    "meaning": "gửi",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "毎月、国の家族に写真を＿＿。",
+      "vi": "Tháng nào tôi cũng gửi ảnh cho gia đình ở quê."
+    }
+  },
+  {
+    "word": "貸す",
+    "reading": "かす",
+    "meaning": "cho mượn",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "友達に本を＿＿約束をしました。",
+      "vi": "Tôi đã hứa cho bạn mượn sách."
+    }
+  },
+  {
+    "word": "借りる",
+    "reading": "かりる",
+    "meaning": "mượn",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "図書館で本を＿＿。",
+      "vi": "Tôi mượn sách ở thư viện."
+    }
+  },
+  {
+    "word": "返す",
+    "reading": "かえす",
+    "meaning": "trả lại",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "明日までに本を＿＿つもりです。",
+      "vi": "Tôi định trả sách chậm nhất là ngày mai."
+    }
+  },
+  {
+    "word": "洗う",
+    "reading": "あらう",
+    "meaning": "rửa, giặt",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "食べる前に手を＿＿。",
+      "vi": "Trước khi ăn tôi rửa tay."
+    }
+  },
+  {
+    "word": "切る",
+    "reading": "きる",
+    "meaning": "cắt",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "はさみで紙を＿＿。",
+      "vi": "Tôi cắt giấy bằng kéo."
+    }
+  },
+  {
+    "word": "降る",
+    "reading": "ふる",
+    "meaning": "(mưa, tuyết) rơi xuống",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "明日は雪が＿＿そうです。",
+      "vi": "Nghe nói mai tuyết sẽ rơi."
+    }
+  },
+  {
+    "word": "吸う",
+    "reading": "すう",
+    "meaning": "hút; hít",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "ここでたばこを＿＿のはだめです。",
+      "vi": "Không được hút thuốc ở đây."
+    }
+  },
+  {
+    "word": "押す",
+    "reading": "おす",
+    "meaning": "ấn, bấm",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "このボタンを＿＿と、ドアが開きます。",
+      "vi": "Bấm nút này thì cửa mở."
+    }
+  },
+  {
+    "word": "引く",
+    "reading": "ひく",
+    "meaning": "kéo",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "このドアは＿＿と開きます。",
+      "vi": "Cửa này kéo thì mở."
+    }
+  },
+  {
+    "word": "置く",
+    "reading": "おく",
+    "meaning": "đặt, để",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "かばんはいつも机の上に＿＿。",
+      "vi": "Tôi luôn để cặp trên bàn."
+    }
+  },
+  {
+    "word": "消す",
+    "reading": "けす",
+    "meaning": "tắt; xóa",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "寝る前に電気を＿＿。",
+      "vi": "Trước khi ngủ tôi tắt đèn."
+    }
+  },
+  {
+    "word": "曲がる",
+    "reading": "まがる",
+    "meaning": "rẽ",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "あの角を右に＿＿と、駅があります。",
+      "vi": "Rẽ phải ở góc kia là tới ga."
+    }
+  },
+  {
+    "word": "渡る",
+    "reading": "わたる",
+    "meaning": "băng qua",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "この道を＿＿時は気をつけてください。",
+      "vi": "Khi băng qua đường này hãy cẩn thận."
+    }
+  },
+  {
+    "word": "困る",
+    "reading": "こまる",
+    "meaning": "gặp khó, bối rối",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "お金がなくて＿＿ことがあります。",
+      "vi": "Thỉnh thoảng tôi gặp khó khăn vì hết tiền."
+    }
+  },
+  {
+    "word": "答える",
+    "reading": "こたえる",
+    "meaning": "trả lời",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "先生の質問に日本語で＿＿。",
+      "vi": "Tôi trả lời câu hỏi của thầy bằng tiếng Nhật."
+    }
+  },
+  {
+    "word": "死ぬ",
+    "reading": "しぬ",
+    "meaning": "chết",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "ペットが＿＿のはとても悲しいです。",
+      "vi": "Thú cưng chết thì rất buồn."
+    }
+  },
+  {
+    "word": "生まれる",
+    "reading": "うまれる",
+    "meaning": "được sinh ra",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "来月、姉の子供が＿＿予定です。",
+      "vi": "Tháng sau con của chị tôi sẽ chào đời."
+    }
+  },
+  {
+    "word": "並ぶ",
+    "reading": "ならぶ",
+    "meaning": "xếp hàng",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "人気の店の前で一時間＿＿こともあります。",
+      "vi": "Có khi phải xếp hàng một tiếng trước quán nổi tiếng."
+    }
+  },
+  {
+    "word": "撮る",
+    "reading": "とる",
+    "meaning": "chụp (ảnh)",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "旅行でたくさん写真を＿＿つもりです。",
+      "vi": "Tôi định chụp thật nhiều ảnh trong chuyến đi."
+    }
+  },
+  {
+    "word": "掛ける",
+    "reading": "かける",
+    "meaning": "treo; gọi điện",
+    "pos": "v",
+    "level": 5,
+    "sentence": {
+      "ja": "コートをハンガーに＿＿。",
+      "vi": "Tôi treo áo khoác lên móc."
+    }
+  },
+  {
+    "word": "大きい",
+    "reading": "おおきい",
+    "meaning": "to, lớn",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "駅の前に＿＿ホテルがあります。",
+      "vi": "Trước ga có một khách sạn lớn."
+    }
+  },
+  {
+    "word": "小さい",
+    "reading": "ちいさい",
+    "meaning": "nhỏ, bé",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿かばんは私のです。",
+      "vi": "Cái túi nhỏ này là của tôi."
+    }
+  },
+  {
+    "word": "新しい",
+    "reading": "あたらしい",
+    "meaning": "mới",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿パソコンがほしいです。",
+      "vi": "Tôi muốn có máy tính mới."
+    }
+  },
+  {
+    "word": "古い",
+    "reading": "ふるい",
+    "meaning": "cũ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この町には＿＿お寺があります。",
+      "vi": "Thị trấn này có một ngôi chùa cổ."
+    }
+  },
+  {
+    "word": "高い",
+    "reading": "たかい",
+    "meaning": "cao; đắt",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "このホテルは一泊三万円で、とても＿＿です。",
+      "vi": "Khách sạn này một đêm ba vạn yên, rất đắt."
+    }
+  },
+  {
+    "word": "安い",
+    "reading": "やすい",
+    "meaning": "rẻ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "このシャツは百円で、とても＿＿です。",
+      "vi": "Chiếc áo này một trăm yên, rất rẻ."
+    }
+  },
+  {
+    "word": "低い",
+    "reading": "ひくい",
+    "meaning": "thấp",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "弟は兄より背が＿＿です。",
+      "vi": "Em trai thấp hơn anh trai."
+    }
+  },
+  {
+    "word": "長い",
+    "reading": "ながい",
+    "meaning": "dài",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "妹の髪は背中まであって、とても＿＿です。",
+      "vi": "Tóc em gái tôi dài tới lưng, rất dài."
+    }
+  },
+  {
+    "word": "短い",
+    "reading": "みじかい",
+    "meaning": "ngắn",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "夏は＿＿ズボンをはきます。",
+      "vi": "Mùa hè tôi mặc quần ngắn."
+    }
+  },
+  {
+    "word": "広い",
+    "reading": "ひろい",
+    "meaning": "rộng",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "新しい部屋は前の部屋の二倍で、とても＿＿です。",
+      "vi": "Phòng mới rộng gấp đôi phòng cũ, rất rộng."
+    }
+  },
+  {
+    "word": "狭い",
+    "reading": "せまい",
+    "meaning": "chật hẹp; chật chội",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "私のアパートは部屋が一つだけで、＿＿です。",
+      "vi": "Căn hộ của tôi chỉ có một phòng nên chật."
+    }
+  },
+  {
+    "word": "重い",
+    "reading": "おもい",
+    "meaning": "nặng",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この荷物は二十キロもあって、＿＿です。",
+      "vi": "Hành lý này tận hai mươi cân, nặng lắm."
+    }
+  },
+  {
+    "word": "軽い",
+    "reading": "かるい",
+    "meaning": "nhẹ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "このパソコンは一キロしかないので、＿＿です。",
+      "vi": "Máy tính này chỉ một cân nên nhẹ."
+    }
+  },
+  {
+    "word": "暑い",
+    "reading": "あつい",
+    "meaning": "nóng nực (thời tiết)",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は三十五度で、とても＿＿です。",
+      "vi": "Hôm nay ba mươi lăm độ, nóng quá."
+    }
+  },
+  {
+    "word": "寒い",
+    "reading": "さむい",
+    "meaning": "rét; trời lạnh",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "北海道の冬はとても＿＿です。",
+      "vi": "Mùa đông ở Hokkaido rất rét."
+    }
+  },
+  {
+    "word": "暖かい",
+    "reading": "あたたかい",
+    "meaning": "ấm áp",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "春は＿＿です。",
+      "vi": "Mùa xuân ấm áp."
+    }
+  },
+  {
+    "word": "涼しい",
+    "reading": "すずしい",
+    "meaning": "mát mẻ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "秋は＿＿ですね。",
+      "vi": "Mùa thu mát mẻ nhỉ."
+    }
+  },
+  {
+    "word": "熱い",
+    "reading": "あつい",
+    "meaning": "nóng bỏng (đồ vật)",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "このスープはまだ＿＿です。",
+      "vi": "Bát canh này vẫn còn nóng."
+    }
+  },
+  {
+    "word": "早い",
+    "reading": "はやい",
+    "meaning": "sớm",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "父は朝が＿＿です。",
+      "vi": "Bố tôi dậy sớm."
+    }
+  },
+  {
+    "word": "速い",
+    "reading": "はやい",
+    "meaning": "nhanh",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "新幹線はとても＿＿です。",
+      "vi": "Tàu Shinkansen rất nhanh."
+    }
+  },
+  {
+    "word": "近い",
+    "reading": "ちかい",
+    "meaning": "gần",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "家から駅まで歩いて二分で、とても＿＿です。",
+      "vi": "Từ nhà đến ga đi bộ hai phút, rất gần."
+    }
+  },
+  {
+    "word": "遠い",
+    "reading": "とおい",
+    "meaning": "xa",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "学校は家から＿＿ので、毎朝バスに乗ります。",
+      "vi": "Trường xa nhà nên sáng nào tôi cũng đi xe buýt."
+    }
+  },
+  {
+    "word": "多い",
+    "reading": "おおい",
+    "meaning": "nhiều",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "東京は人が＿＿ので、電車がいつも込んでいます。",
+      "vi": "Tokyo đông người nên tàu lúc nào cũng chật."
+    }
+  },
+  {
+    "word": "少ない",
+    "reading": "すくない",
+    "meaning": "ít",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この町は店が＿＿ので、買い物が不便です。",
+      "vi": "Thị trấn này ít cửa hàng nên mua sắm bất tiện."
+    }
+  },
+  {
+    "word": "強い",
+    "reading": "つよい",
+    "meaning": "mạnh",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は風が＿＿です。",
+      "vi": "Hôm nay gió mạnh."
+    }
+  },
+  {
+    "word": "弱い",
+    "reading": "よわい",
+    "meaning": "yếu",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "おばあさんは体が＿＿です。",
+      "vi": "Bà tôi yếu."
+    }
+  },
+  {
+    "word": "明るい",
+    "reading": "あかるい",
+    "meaning": "sáng sủa",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この部屋は窓が大きくて＿＿です。",
+      "vi": "Phòng này cửa sổ to nên sáng sủa."
+    }
+  },
+  {
+    "word": "暗い",
+    "reading": "くらい",
+    "meaning": "tối tăm",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "夜の公園は電気がなくて、＿＿です。",
+      "vi": "Công viên ban đêm không có đèn nên tối om."
+    }
+  },
+  {
+    "word": "白い",
+    "reading": "しろい",
+    "meaning": "màu trắng",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "雪は＿＿です。",
+      "vi": "Tuyết màu trắng."
+    }
+  },
+  {
+    "word": "黒い",
+    "reading": "くろい",
+    "meaning": "màu đen",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "カラスは＿＿鳥です。",
+      "vi": "Quạ là loài chim màu đen."
+    }
+  },
+  {
+    "word": "赤い",
+    "reading": "あかい",
+    "meaning": "màu đỏ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿りんごを買いました。",
+      "vi": "Tôi đã mua táo đỏ."
+    }
+  },
+  {
+    "word": "青い",
+    "reading": "あおい",
+    "meaning": "màu xanh (da trời)",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は空が＿＿です。",
+      "vi": "Hôm nay trời xanh."
+    }
+  },
+  {
+    "word": "楽しい",
+    "reading": "たのしい",
+    "meaning": "vui",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "旅行はとても＿＿です。",
+      "vi": "Đi du lịch rất vui."
+    }
+  },
+  {
+    "word": "面白い",
+    "reading": "おもしろい",
+    "meaning": "thú vị, hay",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この本はとても＿＿です。",
+      "vi": "Quyển sách này rất hay."
+    }
+  },
+  {
+    "word": "忙しい",
+    "reading": "いそがしい",
+    "meaning": "bận rộn",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "今週は仕事が＿＿です。",
+      "vi": "Tuần này công việc bận."
+    }
+  },
+  {
+    "word": "痛い",
+    "reading": "いたい",
+    "meaning": "đau",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "歯が＿＿ので、病院へ行きます。",
+      "vi": "Tôi đau răng nên đi khám."
+    }
+  },
+  {
+    "word": "若い",
+    "reading": "わかい",
+    "meaning": "trẻ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "田中さんはまだ＿＿です。",
+      "vi": "Anh Tanaka vẫn còn trẻ."
+    }
+  },
+  {
+    "word": "甘い",
+    "reading": "あまい",
+    "meaning": "ngọt",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "このケーキはとても＿＿です。",
+      "vi": "Cái bánh này rất ngọt."
+    }
+  },
+  {
+    "word": "辛い",
+    "reading": "からい",
+    "meaning": "cay",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "タイ料理は＿＿です。",
+      "vi": "Món Thái cay."
+    }
+  },
+  {
+    "word": "悪い",
+    "reading": "わるい",
+    "meaning": "xấu; tệ",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "今日は天気が＿＿です。",
+      "vi": "Hôm nay thời tiết xấu."
+    }
+  },
+  {
+    "word": "太い",
+    "reading": "ふとい",
+    "meaning": "dày, mập (sợi, nét)",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "この＿＿ペンで書いてください。",
+      "vi": "Hãy viết bằng cây bút nét to này."
+    }
+  },
+  {
+    "word": "難しい",
+    "reading": "むずかしい",
+    "meaning": "khó",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "漢字は＿＿ですが、面白いです。",
+      "vi": "Kanji khó nhưng thú vị."
+    }
+  },
+  {
+    "word": "易しい",
+    "reading": "やさしい",
+    "meaning": "dễ (bài, câu hỏi)",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "このテストは＿＿ので、みんな百点でした。",
+      "vi": "Bài kiểm tra này dễ nên ai cũng được 100 điểm."
+    }
+  },
+  {
+    "word": "危ない",
+    "reading": "あぶない",
+    "meaning": "nguy, coi chừng",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "道で遊ぶのは＿＿です。",
+      "vi": "Chơi ngoài đường thì nguy hiểm."
+    }
+  },
+  {
+    "word": "欲しい",
+    "reading": "ほしい",
+    "meaning": "muốn có",
+    "pos": "i",
+    "level": 5,
+    "sentence": {
+      "ja": "新しい靴が＿＿です。",
+      "vi": "Tôi muốn có đôi giày mới."
+    }
+  },
+  {
+    "word": "好き",
+    "reading": "すき",
+    "meaning": "thích",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "私は日本の歌が＿＿です。",
+      "vi": "Tôi thích bài hát Nhật."
+    }
+  },
+  {
+    "word": "嫌い",
+    "reading": "きらい",
+    "meaning": "ghét",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "弟は野菜が＿＿で、全然食べません。",
+      "vi": "Em trai tôi ghét rau, chẳng ăn chút nào."
+    }
+  },
+  {
+    "word": "上手",
+    "reading": "じょうず",
+    "meaning": "khéo léo; giỏi giang",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "姉は料理が＿＿で、毎日おいしいご飯を作ります。",
+      "vi": "Chị tôi nấu ăn giỏi, ngày nào cũng nấu cơm ngon."
+    }
+  },
+  {
+    "word": "下手",
+    "reading": "へた",
+    "meaning": "vụng về; dở",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "私は歌が＿＿なので、カラオケに行きません。",
+      "vi": "Tôi hát dở nên không đi karaoke."
+    }
+  },
+  {
+    "word": "元気",
+    "reading": "げんき",
+    "meaning": "khỏe khoắn",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "おじいさんは九十歳ですが、とても＿＿です。",
+      "vi": "Ông tôi chín mươi tuổi nhưng rất khỏe."
+    }
+  },
+  {
+    "word": "静か",
+    "reading": "しずか",
+    "meaning": "yên tĩnh",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "図書館の中は＿＿です。",
+      "vi": "Trong thư viện yên tĩnh."
+    }
+  },
+  {
+    "word": "有名",
+    "reading": "ゆうめい",
+    "meaning": "nổi tiếng",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "この店はラーメンで＿＿です。",
+      "vi": "Quán này nổi tiếng về mì ramen."
+    }
+  },
+  {
+    "word": "親切",
+    "reading": "しんせつ",
+    "meaning": "tử tế",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "隣の人はとても＿＿です。",
+      "vi": "Người hàng xóm rất tử tế."
+    }
+  },
+  {
+    "word": "大丈夫",
+    "reading": "だいじょうぶ",
+    "meaning": "ổn; không có vấn đề gì",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "少し熱がありますが、＿＿です。",
+      "vi": "Tôi hơi sốt nhưng không sao."
+    }
+  },
+  {
+    "word": "大変",
+    "reading": "たいへん",
+    "meaning": "vất vả; nghiêm trọng",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "毎日の仕事は＿＿です。",
+      "vi": "Công việc hằng ngày vất vả."
+    }
+  },
+  {
+    "word": "暇",
+    "reading": "ひま",
+    "meaning": "rảnh rỗi",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "週末は＿＿です。",
+      "vi": "Cuối tuần tôi rảnh."
+    }
+  },
+  {
+    "word": "同じ",
+    "reading": "おなじ",
+    "meaning": "giống nhau",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "兄と私は＿＿学校に通っています。",
+      "vi": "Anh tôi và tôi học cùng một trường."
+    }
+  },
+  {
+    "word": "少し",
+    "reading": "すこし",
+    "meaning": "một chút",
+    "pos": "adv",
+    "level": 5,
+    "sentence": {
+      "ja": "日本語が＿＿分かります。",
+      "vi": "Tôi hiểu tiếng Nhật một chút."
+    }
+  },
+  {
+    "word": "時々",
+    "reading": "ときどき",
+    "meaning": "thỉnh thoảng",
+    "pos": "adv",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿母に電話をかけます。",
+      "vi": "Thỉnh thoảng tôi gọi điện cho mẹ."
+    }
+  },
+  {
+    "word": "一番",
+    "reading": "いちばん",
+    "meaning": "nhất",
+    "pos": "adv",
+    "level": 5,
+    "sentence": {
+      "ja": "果物の中でりんごが＿＿好きです。",
+      "vi": "Trong các loại trái cây tôi thích táo nhất."
+    }
+  },
+  {
+    "word": "多分",
+    "reading": "たぶん",
+    "meaning": "có lẽ",
+    "pos": "adv",
+    "level": 5,
+    "sentence": {
+      "ja": "明日は＿＿雨でしょう。",
+      "vi": "Ngày mai có lẽ trời mưa."
+    }
+  },
+  {
+    "word": "一緒に",
+    "reading": "いっしょに",
+    "meaning": "cùng nhau",
+    "pos": "adv",
+    "level": 5,
+    "sentence": {
+      "ja": "＿＿昼ご飯を食べませんか。",
+      "vi": "Cùng ăn trưa nhé?"
+    }
+  },
+  {
+    "word": "色々",
+    "reading": "いろいろ",
+    "meaning": "nhiều thứ, đủ loại",
+    "pos": "na",
+    "level": 5,
+    "sentence": {
+      "ja": "日本で＿＿な所へ行きました。",
+      "vi": "Ở Nhật tôi đã đi nhiều nơi."
+    }
   }
 ];
