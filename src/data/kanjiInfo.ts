@@ -8,24 +8,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ジュ",
     "kun": "さず(ける)"
   },
-  "宿": {
-    "hanViet": "TÚC",
-    "meaning": "trọ",
-    "on": "シュク",
-    "kun": "やど"
-  },
-  "便": {
-    "hanViet": "TIỆN",
-    "meaning": "tiện lợi; thư tín",
-    "on": "ベン、ビン",
-    "kun": "たよ(り)"
-  },
-  "園": {
-    "hanViet": "VIÊN",
-    "meaning": "vườn",
-    "on": "エン",
-    "kun": "その"
-  },
   "菜": {
     "hanViet": "THÁI",
     "meaning": "rau",
@@ -50,12 +32,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ラク",
     "kun": "から(む)"
   },
-  "束": {
-    "hanViet": "THÚC",
-    "meaning": "bó",
-    "on": "ソク",
-    "kun": "たば"
-  },
   "療": {
     "hanViet": "LIỆU",
     "meaning": "chữa trị",
@@ -68,35 +44,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "コウ",
     "kun": ""
   },
-  "欠": {
-    "hanViet": "KHIẾM",
-    "meaning": "thiếu",
-    "on": "ケツ",
-    "kun": "か(ける)"
-  },
-  "因": {
-    "hanViet": "NHÂN",
-    "meaning": "nguyên nhân",
-    "on": "イン",
-    "kun": "よ(る)"
-  },
   "接": {
     "hanViet": "TIẾP",
     "meaning": "tiếp xúc",
     "on": "セツ",
     "kun": "つ(ぐ)"
-  },
-  "号": {
-    "hanViet": "HIỆU",
-    "meaning": "số hiệu",
-    "on": "ゴウ",
-    "kun": ""
-  },
-  "存": {
-    "hanViet": "TỒN",
-    "meaning": "tồn tại",
-    "on": "ソン、ゾン",
-    "kun": ""
   },
   "票": {
     "hanViet": "PHIẾU",
@@ -134,12 +86,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "シュ",
     "kun": "おもむき"
   },
-  "慣": {
-    "hanViet": "QUÁN",
-    "meaning": "quen",
-    "on": "カン",
-    "kun": "な(れる)"
-  },
   "則": {
     "hanViet": "TẮC",
     "meaning": "quy tắc",
@@ -151,12 +97,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "tướng; sắp",
     "on": "ショウ",
     "kun": ""
-  },
-  "留": {
-    "hanViet": "LƯU",
-    "meaning": "giữ lại",
-    "on": "リュウ、ル",
-    "kun": "と(める)"
   },
   "久": {
     "hanViet": "CỬU",
@@ -176,35 +116,17 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ショウ",
     "kun": "さわ(る)"
   },
-  "夢": {
-    "hanViet": "MỘNG",
-    "meaning": "giấc mơ",
-    "on": "ム",
-    "kun": "ゆめ"
-  },
   "震": {
     "hanViet": "CHẤN",
     "meaning": "rung",
     "on": "シン",
     "kun": "ふる(える)"
   },
-  "遠": {
-    "hanViet": "VIỄN",
-    "meaning": "xa",
-    "on": "エン",
-    "kun": "とお(い)"
-  },
   "慮": {
     "hanViet": "LỰ",
     "meaning": "lo nghĩ",
     "on": "リョ",
     "kun": ""
-  },
-  "越": {
-    "hanViet": "VIỆT",
-    "meaning": "vượt qua",
-    "on": "エツ",
-    "kun": "こ(す)"
   },
   "届": {
     "hanViet": "GIỚI",
@@ -242,18 +164,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ホウ",
     "kun": "ほ(める)"
   },
-  "盗": {
-    "hanViet": "ĐẠO",
-    "meaning": "trộm",
-    "on": "トウ",
-    "kun": "ぬす(む)"
-  },
-  "冷": {
-    "hanViet": "LÃNH",
-    "meaning": "lạnh",
-    "on": "レイ",
-    "kun": "つめ(たい)"
-  },
   "珍": {
     "hanViet": "TRÂN",
     "meaning": "quý hiếm",
@@ -266,28 +176,10 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ゲン",
     "kun": "きび(しい)"
   },
-  "恥": {
-    "hanViet": "SỈ",
-    "meaning": "xấu hổ",
-    "on": "チ",
-    "kun": "は(じる)"
-  },
-  "眠": {
-    "hanViet": "MIÊN",
-    "meaning": "ngủ",
-    "on": "ミン",
-    "kun": "ねむ(る)"
-  },
   "簡": {
     "hanViet": "GIẢN",
     "meaning": "đơn giản",
     "on": "カン",
-    "kun": ""
-  },
-  "単": {
-    "hanViet": "ĐƠN",
-    "meaning": "đơn",
-    "on": "タン",
     "kun": ""
   },
   "丁": {
@@ -302,12 +194,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ネイ",
     "kun": ""
   },
-  "熱": {
-    "hanViet": "NHIỆT",
-    "meaning": "nóng; nhiệt",
-    "on": "ネツ",
-    "kun": "あつ(い)"
-  },
   "環": {
     "hanViet": "HOÀN",
     "meaning": "vòng",
@@ -319,24 +205,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "ranh giới; hoàn cảnh",
     "on": "キョウ、ケイ",
     "kun": "さかい"
-  },
-  "責": {
-    "hanViet": "TRÁCH",
-    "meaning": "trách",
-    "on": "セキ",
-    "kun": "せ(める)"
-  },
-  "努": {
-    "hanViet": "NỖ",
-    "meaning": "cố gắng",
-    "on": "ド",
-    "kun": "つと(める)"
-  },
-  "給": {
-    "hanViet": "CẤP",
-    "meaning": "cung cấp",
-    "on": "キュウ",
-    "kun": ""
   },
   "締": {
     "hanViet": "ĐẾ",
@@ -374,12 +242,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "キョウ",
     "kun": ""
   },
-  "迷": {
-    "hanViet": "MÊ",
-    "meaning": "lạc; mê",
-    "on": "メイ",
-    "kun": "まよ(う)"
-  },
   "諦": {
     "hanViet": "ĐẾ",
     "meaning": "từ bỏ; chân lý",
@@ -392,12 +254,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ゲン",
     "kun": "へ(る)"
   },
-  "頼": {
-    "hanViet": "LẠI",
-    "meaning": "nhờ cậy",
-    "on": "ライ",
-    "kun": "たの(む)"
-  },
   "預": {
     "hanViet": "DỰ",
     "meaning": "gửi",
@@ -409,18 +265,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "ngạc nhiên",
     "on": "キョウ",
     "kun": "おどろ(く)"
-  },
-  "似": {
-    "hanViet": "TỰ",
-    "meaning": "giống",
-    "on": "ジ",
-    "kun": "に(る)"
-  },
-  "払": {
-    "hanViet": "PHẤT",
-    "meaning": "trả tiền",
-    "on": "フツ",
-    "kun": "はら(う)"
   },
   "詳": {
     "hanViet": "TƯỜNG",
@@ -458,12 +302,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "フク",
     "kun": ""
   },
-  "雑": {
-    "hanViet": "TẠP",
-    "meaning": "tạp",
-    "on": "ザツ、ゾウ",
-    "kun": ""
-  },
   "素": {
     "hanViet": "TỐ",
     "meaning": "nguyên tố; mộc mạc",
@@ -488,29 +326,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "フ",
     "kun": ""
   },
-  "突": {
-    "hanViet": "ĐỘT",
-    "meaning": "đột ngột",
-    "on": "トツ",
-    "kun": "つ(く)"
-  },
   "第": {
     "hanViet": "ĐỆ",
     "meaning": "thứ (số thứ tự)",
     "on": "ダイ",
     "kun": ""
-  },
-  "偶": {
-    "hanViet": "NGẪU",
-    "meaning": "ngẫu nhiên",
-    "on": "グウ",
-    "kun": ""
-  },
-  "速": {
-    "hanViet": "TỐC",
-    "meaning": "nhanh",
-    "on": "ソク",
-    "kun": "はや(い)"
   },
   "挨": {
     "hanViet": "AI",
@@ -560,12 +380,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "カイ",
     "kun": ""
   },
-  "招": {
-    "hanViet": "CHIÊU",
-    "meaning": "mời, vẫy gọi",
-    "on": "ショウ",
-    "kun": "まね(く)"
-  },
   "暖": {
     "hanViet": "NOÃN",
     "meaning": "ấm",
@@ -577,18 +391,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "buồng, phòng",
     "on": "ボウ",
     "kun": "ふさ"
-  },
-  "値": {
-    "hanViet": "TRỊ",
-    "meaning": "giá trị, giá",
-    "on": "チ",
-    "kun": "ね、あたい"
-  },
-  "返": {
-    "hanViet": "PHẢN",
-    "meaning": "trả lại",
-    "on": "ヘン",
-    "kun": "かえ(す)、かえ(る)"
   },
   "歴": {
     "hanViet": "LỊCH",
@@ -620,24 +422,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ハイ",
     "kun": ""
   },
-  "祖": {
-    "hanViet": "TỔ",
-    "meaning": "tổ tiên",
-    "on": "ソ",
-    "kun": ""
-  },
-  "息": {
-    "hanViet": "TỨC",
-    "meaning": "hơi thở; con trai",
-    "on": "ソク",
-    "kun": "いき"
-  },
-  "娘": {
-    "hanViet": "NƯƠNG",
-    "meaning": "con gái",
-    "on": "",
-    "kun": "むすめ"
-  },
   "眼": {
     "hanViet": "NHÃN",
     "meaning": "mắt",
@@ -661,12 +445,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "hồ",
     "on": "コ",
     "kun": "みずうみ"
-  },
-  "昔": {
-    "hanViet": "TÍCH",
-    "meaning": "ngày xưa",
-    "on": "セキ、シャク",
-    "kun": "むかし"
   },
   "虫": {
     "hanViet": "TRÙNG",
@@ -692,12 +470,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "キョウ、ケイ",
     "kun": "きそ(う)"
   },
-  "背": {
-    "hanViet": "BỐI",
-    "meaning": "lưng; chiều cao",
-    "on": "ハイ",
-    "kun": "せ、せい"
-  },
   "駐": {
     "hanViet": "TRÚ",
     "meaning": "dừng lại, đóng quân",
@@ -715,18 +487,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "cây gậy",
     "on": "ボウ",
     "kun": ""
-  },
-  "具": {
-    "hanViet": "CỤ",
-    "meaning": "dụng cụ",
-    "on": "グ",
-    "kun": ""
-  },
-  "寝": {
-    "hanViet": "TẨM",
-    "meaning": "ngủ",
-    "on": "シン",
-    "kun": "ね(る)"
   },
   "坊": {
     "hanViet": "PHƯỜNG",
@@ -752,12 +512,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ボウ",
     "kun": ""
   },
-  "易": {
-    "hanViet": "DỊCH, DỊ",
-    "meaning": "trao đổi; dễ",
-    "on": "エキ、イ",
-    "kun": "やさ(しい)"
-  },
   "律": {
     "hanViet": "LUẬT",
     "meaning": "luật lệ",
@@ -776,24 +530,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ヤク",
     "kun": "わけ"
   },
-  "忘": {
-    "hanViet": "VONG",
-    "meaning": "quên",
-    "on": "ボウ",
-    "kun": "わす(れる)"
-  },
-  "泳": {
-    "hanViet": "VỊNH",
-    "meaning": "bơi",
-    "on": "エイ",
-    "kun": "およ(ぐ)"
-  },
-  "怒": {
-    "hanViet": "NỘ",
-    "meaning": "giận",
-    "on": "ド",
-    "kun": "おこ(る)、いか(る)"
-  },
   "飾": {
     "hanViet": "SỨC",
     "meaning": "trang trí",
@@ -806,29 +542,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "カン",
     "kun": "かわ(く)"
   },
-  "探": {
-    "hanViet": "THÁM",
-    "meaning": "tìm, dò",
-    "on": "タン",
-    "kun": "さが(す)、さぐ(る)"
-  },
   "叱": {
     "hanViet": "SẤT",
     "meaning": "mắng",
     "on": "シツ",
     "kun": "しか(る)"
-  },
-  "倒": {
-    "hanViet": "ĐẢO",
-    "meaning": "đổ, ngã",
-    "on": "トウ",
-    "kun": "たお(れる)"
-  },
-  "捕": {
-    "hanViet": "BỘ",
-    "meaning": "bắt",
-    "on": "ホ",
-    "kun": "つか(まえる)、と(る)"
   },
   "包": {
     "hanViet": "BAO",
@@ -842,35 +560,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ハク",
     "kun": "と(まる)"
   },
-  "逃": {
-    "hanViet": "ĐÀO",
-    "meaning": "chạy trốn",
-    "on": "トウ",
-    "kun": "に(げる)"
-  },
   "拾": {
     "hanViet": "THẬP",
     "meaning": "nhặt",
     "on": "シュウ",
     "kun": "ひろ(う)"
-  },
-  "迎": {
-    "hanViet": "NGHÊNH",
-    "meaning": "đón",
-    "on": "ゲイ",
-    "kun": "むか(える)"
-  },
-  "戻": {
-    "hanViet": "LỆ",
-    "meaning": "quay lại",
-    "on": "レイ",
-    "kun": "もど(る)"
-  },
-  "喜": {
-    "hanViet": "HỶ",
-    "meaning": "vui mừng",
-    "on": "キ",
-    "kun": "よろこ(ぶ)"
   },
   "頑": {
     "hanViet": "NGOAN",
@@ -914,12 +608,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "トウ",
     "kun": "ふ(む)"
   },
-  "鳴": {
-    "hanViet": "MINH",
-    "meaning": "kêu, hót",
-    "on": "メイ",
-    "kun": "な(る)、な(く)"
-  },
   "濡": {
     "hanViet": "NHU",
     "meaning": "ướt",
@@ -938,29 +626,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "キ",
     "kun": "うれ(しい)"
   },
-  "悲": {
-    "hanViet": "BI",
-    "meaning": "buồn",
-    "on": "ヒ",
-    "kun": "かな(しい)"
-  },
-  "苦": {
-    "hanViet": "KHỔ",
-    "meaning": "khổ; đắng",
-    "on": "ク",
-    "kun": "くる(しい)、にが(い)"
-  },
   "寂": {
     "hanViet": "TỊCH",
     "meaning": "vắng lặng, cô đơn",
     "on": "ジャク、セキ",
     "kun": "さび(しい)"
-  },
-  "怖": {
-    "hanViet": "BỐ",
-    "meaning": "sợ",
-    "on": "フ",
-    "kun": "こわ(い)"
   },
   "柔": {
     "hanViet": "NHU",
@@ -979,18 +649,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "cứng, chắc",
     "on": "コ",
     "kun": "かた(い)"
-  },
-  "危": {
-    "hanViet": "NGUY",
-    "meaning": "nguy",
-    "on": "キ",
-    "kun": "あぶ(ない)"
-  },
-  "険": {
-    "hanViet": "HIỂM",
-    "meaning": "hiểm trở, nguy hiểm",
-    "on": "ケン",
-    "kun": "けわ(しい)"
   },
   "派": {
     "hanViet": "PHÁI",
@@ -1130,12 +788,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ミツ",
     "kun": ""
   },
-  "才": {
-    "hanViet": "TÀI",
-    "meaning": "tài năng; tuổi",
-    "on": "サイ",
-    "kun": ""
-  },
   "就": {
     "hanViet": "TỰU",
     "meaning": "đảm nhận, theo",
@@ -1244,12 +896,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ホ",
     "kun": "おぎな(う)"
   },
-  "抱": {
-    "hanViet": "BÃO",
-    "meaning": "ôm",
-    "on": "ホウ",
-    "kun": "だ(く)、かか(える)"
-  },
   "隠": {
     "hanViet": "ẨN",
     "meaning": "giấu",
@@ -1334,12 +980,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ジョウ",
     "kun": "ゆず(る)"
   },
-  "許": {
-    "hanViet": "HỨA",
-    "meaning": "cho phép",
-    "on": "キョ",
-    "kun": "ゆる(す)"
-  },
   "鋭": {
     "hanViet": "DUỆ",
     "meaning": "sắc bén",
@@ -1370,12 +1010,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ドン",
     "kun": "にぶ(い)"
   },
-  "貧": {
-    "hanViet": "BẦN",
-    "meaning": "nghèo",
-    "on": "ヒン、ビン",
-    "kun": "まず(しい)"
-  },
   "羨": {
     "hanViet": "TIỆN",
     "meaning": "thèm muốn",
@@ -1387,12 +1021,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "dữ dội",
     "on": "ゲキ",
     "kun": "はげ(しい)"
-  },
-  "適": {
-    "hanViet": "THÍCH",
-    "meaning": "thích hợp",
-    "on": "テキ",
-    "kun": ""
   },
   "屈": {
     "hanViet": "KHUẤT",
@@ -1418,23 +1046,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "サイ、サ",
     "kun": "ふたた(び)"
   },
-  "互": {
-    "hanViet": "HỖ",
-    "meaning": "lẫn nhau",
-    "on": "ゴ",
-    "kun": "たが(い)"
-  },
   "板": {
     "hanViet": "BẢN",
     "meaning": "tấm ván",
     "on": "ハン、バン",
     "kun": "いた"
-  },
-  "窓": {
-    "hanViet": "SONG",
-    "meaning": "cửa sổ",
-    "on": "ソウ",
-    "kun": "まど"
   },
   "涼": {
     "hanViet": "LƯƠNG",
@@ -1442,89 +1058,17 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "リョウ",
     "kun": "すず(しい)"
   },
-  "降": {
-    "hanViet": "GIÁNG",
-    "meaning": "rơi, đi xuống",
-    "on": "コウ",
-    "kun": "ふ(る)、お(りる)"
-  },
-  "押": {
-    "hanViet": "ÁP",
-    "meaning": "ấn, đẩy",
-    "on": "オウ",
-    "kun": "お(す)"
-  },
-  "彼": {
-    "hanViet": "BỈ",
-    "meaning": "anh ấy; bên kia",
-    "on": "ヒ",
-    "kun": "かれ、かの"
-  },
-  "遅": {
-    "hanViet": "TRÌ",
-    "meaning": "muộn, chậm",
-    "on": "チ",
-    "kun": "おそ(い)、おく(れる)"
-  },
-  "暗": {
-    "hanViet": "ÁM",
-    "meaning": "tối",
-    "on": "アン",
-    "kun": "くら(い)"
-  },
-  "婚": {
-    "hanViet": "HÔN",
-    "meaning": "hôn nhân",
-    "on": "コン",
-    "kun": ""
-  },
   "誰": {
     "hanViet": "THÙY",
     "meaning": "ai",
     "on": "スイ",
     "kun": "だれ"
   },
-  "痛": {
-    "hanViet": "THỐNG",
-    "meaning": "đau",
-    "on": "ツウ",
-    "kun": "いた(い)"
-  },
-  "閉": {
-    "hanViet": "BẾ",
-    "meaning": "đóng",
-    "on": "ヘイ",
-    "kun": "し(まる)、と(じる)"
-  },
   "荷": {
     "hanViet": "HÀ",
     "meaning": "hành lý, gánh",
     "on": "カ",
     "kun": "に"
-  },
-  "覚": {
-    "hanViet": "GIÁC",
-    "meaning": "nhớ; tỉnh giấc",
-    "on": "カク",
-    "kun": "おぼ(える)、さ(める)"
-  },
-  "酒": {
-    "hanViet": "TỬU",
-    "meaning": "rượu",
-    "on": "シュ",
-    "kun": "さけ"
-  },
-  "晩": {
-    "hanViet": "VÃN",
-    "meaning": "buổi tối",
-    "on": "バン",
-    "kun": ""
-  },
-  "勤": {
-    "hanViet": "CẦN",
-    "meaning": "làm việc, chuyên cần",
-    "on": "キン、ゴン",
-    "kun": "つと(める)"
   },
   "甘": {
     "hanViet": "CAM",
@@ -1538,35 +1082,17 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "サツ",
     "kun": "と(る)"
   },
-  "薬": {
-    "hanViet": "DƯỢC",
-    "meaning": "thuốc",
-    "on": "ヤク",
-    "kun": "くすり"
-  },
   "弁": {
     "hanViet": "BIỆN",
     "meaning": "biện luận; cơm hộp",
     "on": "ベン",
     "kun": ""
   },
-  "靴": {
-    "hanViet": "NGOA",
-    "meaning": "giày",
-    "on": "カ",
-    "kun": "くつ"
-  },
   "符": {
     "hanViet": "PHÙ",
     "meaning": "phù hiệu, vé",
     "on": "フ",
     "kun": ""
-  },
-  "遊": {
-    "hanViet": "DU",
-    "meaning": "chơi",
-    "on": "ユウ",
-    "kun": "あそ(ぶ)"
   },
   "司": {
     "hanViet": "TI",
@@ -1580,35 +1106,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ソウ",
     "kun": "は(く)"
   },
-  "除": {
-    "hanViet": "TRỪ",
-    "meaning": "loại bỏ",
-    "on": "ジョ、ジ",
-    "kun": "のぞ(く)"
-  },
-  "辞": {
-    "hanViet": "TỪ",
-    "meaning": "từ ngữ; từ bỏ",
-    "on": "ジ",
-    "kun": "や(める)"
-  },
-  "緒": {
-    "hanViet": "TỰ",
-    "meaning": "đầu mối; cùng nhau",
-    "on": "ショ、チョ",
-    "kun": "お"
-  },
   "暑": {
     "hanViet": "THỬ",
     "meaning": "nóng (thời tiết)",
     "on": "ショ",
     "kun": "あつ(い)"
-  },
-  "富": {
-    "hanViet": "PHÚ",
-    "meaning": "giàu có",
-    "on": "フ、フウ",
-    "kun": "とみ、と(む)"
   },
   "士": {
     "hanViet": "SĨ",
@@ -1616,47 +1118,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "シ",
     "kun": ""
   },
-  "登": {
-    "hanViet": "ĐĂNG",
-    "meaning": "leo, trèo",
-    "on": "トウ、ト",
-    "kun": "のぼ(る)"
-  },
-  "吸": {
-    "hanViet": "HẤP",
-    "meaning": "hút, hít",
-    "on": "キュウ",
-    "kun": "す(う)"
-  },
-  "歯": {
-    "hanViet": "XỈ",
-    "meaning": "răng",
-    "on": "シ",
-    "kun": "は"
-  },
-  "洗": {
-    "hanViet": "TẨY",
-    "meaning": "rửa, giặt",
-    "on": "セン",
-    "kun": "あら(う)"
-  },
-  "晴": {
-    "hanViet": "TÌNH",
-    "meaning": "trời quang, nắng",
-    "on": "セイ",
-    "kun": "は(れる)"
-  },
   "紅": {
     "hanViet": "HỒNG",
     "meaning": "đỏ thắm",
     "on": "コウ、ク",
     "kun": "べに、くれない"
-  },
-  "願": {
-    "hanViet": "NGUYỆN",
-    "meaning": "cầu mong, nhờ",
-    "on": "ガン",
-    "kun": "ねが(う)"
   },
   "誕": {
     "hanViet": "ĐẢN",
@@ -1682,18 +1148,6 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "コ、ク",
     "kun": ""
   },
-  "寒": {
-    "hanViet": "HÀN",
-    "meaning": "lạnh",
-    "on": "カン",
-    "kun": "さむ(い)"
-  },
-  "杯": {
-    "hanViet": "BÔI",
-    "meaning": "cái chén, cốc",
-    "on": "ハイ",
-    "kun": "さかずき"
-  },
   "泣": {
     "hanViet": "KHẤP",
     "meaning": "khóc",
@@ -1706,53 +1160,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ケン、ゲン",
     "kun": "きら(い)、いや"
   },
-  "忙": {
-    "hanViet": "MANG",
-    "meaning": "bận rộn",
-    "on": "ボウ",
-    "kun": "いそが(しい)"
-  },
-  "絵": {
-    "hanViet": "HỘI",
-    "meaning": "bức tranh",
-    "on": "カイ、エ",
-    "kun": ""
-  },
-  "雪": {
-    "hanViet": "TUYẾT",
-    "meaning": "tuyết",
-    "on": "セツ",
-    "kun": "ゆき"
-  },
-  "客": {
-    "hanViet": "KHÁCH",
-    "meaning": "khách",
-    "on": "キャク、カク",
-    "kun": ""
-  },
-  "礼": {
-    "hanViet": "LỄ",
-    "meaning": "lễ nghi, cảm ơn",
-    "on": "レイ、ライ",
-    "kun": ""
-  },
   "豆": {
     "hanViet": "ĐẬU",
     "meaning": "hạt đậu",
     "on": "トウ、ズ",
     "kun": "まめ"
-  },
-  "刻": {
-    "hanViet": "KHẮC",
-    "meaning": "khắc; thời khắc",
-    "on": "コク",
-    "kun": "きざ(む)"
-  },
-  "犯": {
-    "hanViet": "PHẠM",
-    "meaning": "phạm tội",
-    "on": "ハン",
-    "kun": "おか(す)"
   },
   "宝": {
     "hanViet": "BẢO",
@@ -1796,29 +1208,11 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "ユ",
     "kun": "あぶら"
   },
-  "類": {
-    "hanViet": "LOẠI",
-    "meaning": "loại",
-    "on": "ルイ",
-    "kun": ""
-  },
-  "幸": {
-    "hanViet": "HẠNH",
-    "meaning": "hạnh phúc, may mắn",
-    "on": "コウ",
-    "kun": "しあわ(せ)、さいわ(い)"
-  },
   "希": {
     "hanViet": "HY",
     "meaning": "mong; hiếm",
     "on": "キ",
     "kun": ""
-  },
-  "光": {
-    "hanViet": "QUANG",
-    "meaning": "ánh sáng",
-    "on": "コウ",
-    "kun": "ひかり、ひか(る)"
   },
   "階": {
     "hanViet": "GIAI",
@@ -1826,16 +1220,34 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "on": "カイ",
     "kun": ""
   },
-  "散": {
-    "hanViet": "TÁN",
-    "meaning": "tản ra, rải rác",
-    "on": "サン",
-    "kun": "ち(る)、ち(らす)"
-  },
   "乳": {
     "hanViet": "NHŨ",
     "meaning": "sữa",
     "on": "ニュウ",
     "kun": "ちち"
+  },
+  "可": {
+    "hanViet": "KHẢ",
+    "meaning": "có thể; được phép",
+    "on": "カ",
+    "kun": ""
+  },
+  "誌": {
+    "hanViet": "CHÍ",
+    "meaning": "ghi chép; tạp chí",
+    "on": "シ",
+    "kun": ""
+  },
+  "惑": {
+    "hanViet": "HOẶC",
+    "meaning": "bối rối; mê hoặc",
+    "on": "ワク",
+    "kun": "まど(う)"
+  },
+  "禁": {
+    "hanViet": "CẤM",
+    "meaning": "cấm",
+    "on": "キン",
+    "kun": ""
   }
 };

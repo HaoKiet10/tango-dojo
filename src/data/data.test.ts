@@ -10,18 +10,18 @@ const CJK = /[\u4e00-\u9faf]/;
 const allWords = [...KANJI.map(k => k.example.word), ...VOCAB.map(v => v.word)];
 
 test("counts match the audited data", () => {
-  expect(KANJI).toHaveLength(449);
-  expect(KANJI.filter(k => k.level === 3)).toHaveLength(200);
+  expect(KANJI).toHaveLength(617);
+  expect(KANJI.filter(k => k.level === 3)).toHaveLength(368);
   expect(KANJI.filter(k => k.level === 5)).toHaveLength(99);
   expect(VOCAB).toHaveLength(336);
-  expect(Object.keys(KANJI_INFO)).toHaveLength(306);
+  expect(Object.keys(KANJI_INFO)).toHaveLength(208);
   expect(GRAMMAR).toHaveLength(156);
   expect(GRAMMAR.filter(g => g.level === 3)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 5)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 4)).toHaveLength(58);
   expect(KANJI.filter(k => k.level === 4)).toHaveLength(150);
   expect(VOCAB.filter(v => v.level === 4)).toHaveLength(172);
-  expect(ITEMS).toHaveLength(785 + GRAMMAR.length);
+  expect(ITEMS).toHaveLength(953 + GRAMMAR.length);
 });
 
 test("readings are hiragana only", () => {
