@@ -11,9 +11,13 @@ export function TopBar({ route }: { route: Route }) {
           <span className="text-base font-semibold">Tango Dojo</span>
         </a>
         <nav aria-label="Điều hướng" className="hidden items-center gap-1 sm:flex">
-          {NAV.map(n => (
-            <a key={n.route} href={`#/${n.route}`} aria-current={route === n.route ? "page" : undefined}
-              className={`rounded-[6px] px-3 py-1.5 text-sm no-underline ${route === n.route ? "bg-active text-ink" : "text-muted hover:text-ink"}`}>
+          {NAV.map((n) => (
+            <a
+              key={n.route}
+              href={`#/${n.route}`}
+              aria-current={route === n.route ? "page" : undefined}
+              className={`rounded-[6px] px-3 py-1.5 text-sm no-underline ${route === n.route ? "bg-active text-ink" : "text-muted hover:text-ink"}`}
+            >
               {n.label}
             </a>
           ))}

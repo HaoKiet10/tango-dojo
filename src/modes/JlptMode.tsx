@@ -37,14 +37,30 @@ export function JlptMode({ question, locked, onAnswer }: ModeProps) {
 
   return (
     <>
-      <p className="m-0 mt-4 text-center text-sm text-muted"><span className="font-jp">{INSTRUCTIONS[kind]}</span></p>
+      <p className="m-0 mt-4 text-center text-sm text-muted">
+        <span className="font-jp">{INSTRUCTIONS[kind]}</span>
+      </p>
       {passage && (
-        <div data-testid="passage" className="mx-auto mt-3 max-h-[40vh] max-w-xl overflow-y-auto rounded-control border border-line p-3 text-base leading-relaxed">
+        <div
+          data-testid="passage"
+          className="mx-auto mt-3 max-h-[40vh] max-w-xl overflow-y-auto rounded-control border border-line p-3 text-base leading-relaxed"
+        >
           <MarkedText text={passage.text} />
         </div>
       )}
-      <p data-testid="jlpt-prompt" className={`m-0 mt-3 text-center leading-relaxed ${passage ? "text-lg" : "text-2xl sm:text-3xl"}`}><MarkedText text={q.prompt} /></p>
-      <OptionList options={question.options ?? []} answer={question.answer} picked={picked ?? (locked ? "" : null)} jp onPick={choose} />
+      <p
+        data-testid="jlpt-prompt"
+        className={`m-0 mt-3 text-center leading-relaxed ${passage ? "text-lg" : "text-2xl sm:text-3xl"}`}
+      >
+        <MarkedText text={q.prompt} />
+      </p>
+      <OptionList
+        options={question.options ?? []}
+        answer={question.answer}
+        picked={picked ?? (locked ? "" : null)}
+        jp
+        onPick={choose}
+      />
     </>
   );
 }

@@ -1,0 +1,4 @@
+# Everything in .gitignore is skipped too.
+package-lock.json
+# Dated design notes, kept as they were written.
+docs/superpowers/

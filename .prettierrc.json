@@ -1,0 +1,9 @@
+{
+  "printWidth": 100,
+  "overrides": [
+    {
+      "files": ["src/data/{vocab,grammar,kanji,kanjiInfo}.ts"],
+      "options": { "quoteProps": "preserve", "trailingComma": "none" }
+    }
+  ]
+}

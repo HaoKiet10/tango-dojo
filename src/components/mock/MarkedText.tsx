@@ -7,9 +7,18 @@ export function MarkedText({ text, className = "" }: { text: string; className?:
   return (
     <span className={`whitespace-pre-line font-jp ${className}`}>
       {parts.map((p, i) =>
-        p.startsWith("［") ? <u key={i} className="underline-offset-4">{p.slice(1, -1)}</u>
-          : p === "＿＿" || p === "＿★＿" ? <span key={i} className="whitespace-nowrap">{p}</span>
-          : p)}
+        p.startsWith("［") ? (
+          <u key={i} className="underline-offset-4">
+            {p.slice(1, -1)}
+          </u>
+        ) : p === "＿＿" || p === "＿★＿" ? (
+          <span key={i} className="whitespace-nowrap">
+            {p}
+          </span>
+        ) : (
+          p
+        ),
+      )}
     </span>
   );
 }

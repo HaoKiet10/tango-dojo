@@ -61,7 +61,7 @@ export const CHOICE_KINDS: Record<Deck, Partial<Record<ChoiceKind, number>>> = {
   kanji: { meaning: 2, hanViet: 1, prompt: 1, reading: 1 },
   vocab: { meaning: 1, prompt: 1, reading: 1 },
   grammar: { meaning: 1, prompt: 1 },
-  reading: { meaning: 1 },   // unused: the reading deck has no Trắc nghiệm
+  reading: { meaning: 1 }, // unused: the reading deck has no Trắc nghiệm
 };
 
 /** Words in one Kéo nối round. */
@@ -95,7 +95,11 @@ export const STAMP_WEEKS = 8;
 export const FALLBACK_STAMP = "道";
 
 /** Dojo ranks: reached at `from` total goal days. Missing a day never takes a rank away. */
-export interface Rank { ja: string; vi: string; from: number }
+export interface Rank {
+  ja: string;
+  vi: string;
+  from: number;
+}
 export const RANKS: Rank[] = [
   { ja: "10級", vi: "cấp 10", from: 1 },
   { ja: "9級", vi: "cấp 9", from: 3 },

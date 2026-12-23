@@ -6,7 +6,7 @@ import { fold } from "../lib/fold";
 
 const rows = () => screen.queryAllByTestId("grammar-row");
 const search = () => screen.getByRole("searchbox", { name: "Tìm mẫu ngữ pháp" });
-const nagara = GRAMMAR.find(g => g.id === "nagara")!;
+const nagara = GRAMMAR.find((g) => g.id === "nagara")!;
 
 test("shows every pattern by default", () => {
   render(<GrammarPage />);
@@ -17,17 +17,21 @@ test("shows every pattern by default", () => {
 test("a level chip filters to that level", async () => {
   render(<GrammarPage />);
   await userEvent.click(screen.getByRole("button", { name: "N4" }));
-  expect(rows()).toHaveLength(GRAMMAR.filter(g => g.level === 4).length);
+  expect(rows()).toHaveLength(GRAMMAR.filter((g) => g.level === 4).length);
   await userEvent.click(screen.getByRole("button", { name: "N3" }));
-  expect(rows()).toHaveLength(GRAMMAR.filter(g => g.level === 3).length);
+  expect(rows()).toHaveLength(GRAMMAR.filter((g) => g.level === 3).length);
 });
 
 test("search matches the meaning without accents, and the pattern without 〜", async () => {
   render(<GrammarPage />);
   await userEvent.type(search(), "vua");
-  const matches = GRAMMAR.filter(g => fold(g.meaning).includes("vua"));
+  const matches = GRAMMAR.filter((g) => fold(g.meaning).includes("vua"));
   expect(rows()).toHaveLength(matches.length);
-  expect(rows().map(r => r.textContent).join()).toContain("〜ながら");
+  expect(
+    rows()
+      .map((r) => r.textContent)
+      .join(),
+  ).toContain("〜ながら");
   await userEvent.clear(search());
   await userEvent.type(search(), "ながら");
   expect(rows()).toHaveLength(1);

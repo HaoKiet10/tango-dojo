@@ -19,7 +19,13 @@ export default defineConfig({
     { name: "phone-390", use: { viewport: { width: 390, height: 844 }, ...phone } },
     { name: "tablet-768", use: { viewport: { width: 768, height: 1024 } } },
     { name: "desktop-1280", use: { viewport: { width: 1280, height: 800 } } },
-    { name: "phone-390-dark", use: { viewport: { width: 390, height: 844 }, ...phone, colorScheme: "dark" } },
-    { name: "desktop-1280-dark", use: { viewport: { width: 1280, height: 800 }, colorScheme: "dark" } },
+    {
+      name: "phone-390-dark",
+      use: { viewport: { width: 390, height: 844 }, ...phone, colorScheme: "dark" },
+    },
+    {
+      name: "desktop-1280-dark",
+      use: { viewport: { width: 1280, height: 800 }, colorScheme: "dark" },
+    },
   ],
 });

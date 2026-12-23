@@ -1,18 +1,37 @@
 /** A row of toggle buttons; the selected one is a neutral grey pill. */
-export function Segmented<T extends string>({ label, value, options, onChange, grid, tall }: {
-  label: string; value: T; options: { value: T; text: string }[]; onChange: (v: T) => void;
+export function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+  grid,
+  tall,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; text: string }[];
+  onChange: (v: T) => void;
   /** Lay the options out as an even grid (4 per row from 640px) so long labels never clip. */
   grid?: boolean;
   /** 44px buttons, for a page where the chips are the main control. */
   tall?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label}
-      className={`flex gap-1 rounded-card border border-line bg-surface p-1 ${grid ? "flex-wrap sm:grid sm:grid-cols-4" : "flex-wrap"}`}>
-      {options.map(o => (
-        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
+    <div
+      role="group"
+      aria-label={label}
+      className={`flex gap-1 rounded-card border border-line bg-surface p-1 ${grid ? "flex-wrap sm:grid sm:grid-cols-4" : "flex-wrap"}`}
+    >
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          aria-pressed={value === o.value}
+          onClick={() => onChange(o.value)}
           className={`${tall ? "min-h-11" : "min-h-9"} rounded-control px-3 text-sm transition-colors ${
-            value === o.value ? "bg-active font-semibold text-ink" : "text-muted hover:text-ink"}`}>
+            value === o.value ? "bg-active font-semibold text-ink" : "text-muted hover:text-ink"
+          }`}
+        >
           {o.text}
         </button>
       ))}

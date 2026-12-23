@@ -5,18 +5,27 @@ import type { Question } from "../lib/question";
 import { JlptMode } from "./JlptMode";
 import type { AnswerResult } from "./types";
 
-const it = JLPT_ITEMS.find(i => i.jlpt?.kind === "hyouki")!;
-const question: Question = { mode: "hyouki", items: [it], options: it.jlpt!.q.options, answer: it.word };
+const it = JLPT_ITEMS.find((i) => i.jlpt?.kind === "hyouki")!;
+const question: Question = {
+  mode: "hyouki",
+  items: [it],
+  options: it.jlpt!.q.options,
+  answer: it.word,
+};
 const right = it.jlpt!.q.answer;
 const setup = (locked = false) => {
   const answers: AnswerResult[] = [];
-  const r = render(<JlptMode question={question} locked={locked} onAnswer={a => answers.push(a)} />);
+  const r = render(
+    <JlptMode question={question} locked={locked} onAnswer={(a) => answers.push(a)} />,
+  );
   return { answers, ...r };
 };
 
 test("shows the 表記 instruction and the marked prompt", () => {
   setup();
-  expect(screen.getByText("＿＿の ことばを 漢字で 書くと、どれが 正しいですか。")).toBeInTheDocument();
+  expect(
+    screen.getByText("＿＿の ことばを 漢字で 書くと、どれが 正しいですか。"),
+  ).toBeInTheDocument();
   expect(screen.getAllByTestId("choice-option")).toHaveLength(4);
 });
 

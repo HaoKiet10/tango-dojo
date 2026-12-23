@@ -8,7 +8,8 @@ import { availableModes } from "./question";
  */
 function fit(s: Settings): Settings {
   const next = { ...s };
-  if (next.mode !== "mixed" && !availableModes(next.deck, next.level).includes(next.mode)) next.mode = "mixed";
+  if (next.mode !== "mixed" && !availableModes(next.deck, next.level).includes(next.mode))
+    next.mode = "mixed";
   return next;
 }
 
@@ -16,7 +17,7 @@ function fit(s: Settings): Settings {
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
   const [settings, setSettings] = useState<Settings>(() => fit(loadSettings()));
   const update = useCallback((patch: Partial<Settings>) => {
-    setSettings(prev => {
+    setSettings((prev) => {
       const next = fit({ ...prev, ...patch });
       saveSettings(next);
       return next;

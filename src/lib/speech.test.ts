@@ -1,10 +1,19 @@
 import { speak } from "./speech";
 
-class FakeUtterance { lang = ""; rate = 1; voice: unknown = null; constructor(public text: string) {} }
+class FakeUtterance {
+  lang = "";
+  rate = 1;
+  voice: unknown = null;
+  constructor(public text: string) {}
+}
 
 function installFake(voices: { lang: string }[] = []) {
   const spoken: FakeUtterance[] = [];
-  const synth = { cancel: vi.fn(), speak: vi.fn((u: FakeUtterance) => spoken.push(u)), getVoices: () => voices };
+  const synth = {
+    cancel: vi.fn(),
+    speak: vi.fn((u: FakeUtterance) => spoken.push(u)),
+    getVoices: () => voices,
+  };
   vi.stubGlobal("speechSynthesis", synth);
   vi.stubGlobal("SpeechSynthesisUtterance", FakeUtterance);
   return { synth, spoken };

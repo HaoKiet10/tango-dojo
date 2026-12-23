@@ -11,7 +11,8 @@ const ROUTES: readonly Route[] = ["practice", "learn", "mock", "progress", "sett
 export function parseHash(hash: string): { route: Route; part?: LearnPart } {
   const [head, sub] = hash.replace(/^#\/?/, "").split("/");
   if (head === "grammar" || head === "kana") return { route: "learn", part: head };
-  if (head === "learn") return { route: "learn", part: sub === "grammar" || sub === "kana" ? sub : undefined };
+  if (head === "learn")
+    return { route: "learn", part: sub === "grammar" || sub === "kana" ? sub : undefined };
   return { route: ROUTES.includes(head as Route) ? (head as Route) : "practice" };
 }
 
@@ -22,6 +23,9 @@ export function useHashRoute(): [Route, (r: Route) => void, LearnPart | undefine
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
-  const go = useCallback((r: Route) => { window.location.hash = "#/" + r; setState({ route: r }); }, []);
+  const go = useCallback((r: Route) => {
+    window.location.hash = "#/" + r;
+    setState({ route: r });
+  }, []);
   return [state.route, go, state.part];
 }

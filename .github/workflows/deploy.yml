@@ -27,7 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e        # builds the site and serves it via playwright.config webServer
+      - run: npm run e2e # builds the site and serves it via playwright.config webServer
         env:
           CI: true
       - uses: actions/upload-artifact@v4

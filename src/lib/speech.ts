@@ -8,8 +8,10 @@ export function speak(text: string, enabled: boolean): void {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ja-JP";
     u.rate = 0.85;
-    const voice = synth.getVoices().find(v => v.lang.startsWith("ja"));
+    const voice = synth.getVoices().find((v) => v.lang.startsWith("ja"));
     if (voice) u.voice = voice;
     synth.speak(u);
-  } catch { /* some browsers throw while voices load; sound is optional */ }
+  } catch {
+    /* some browsers throw while voices load; sound is optional */
+  }
 }

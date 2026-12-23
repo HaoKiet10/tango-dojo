@@ -16,4 +16,7 @@ export const KIND_LABELS: Record<MockKind, string> = {
   info: "Tìm thông tin · 情報検索",
 };
 
-export const SECTION_LABELS = { moji: "Chữ · Từ vựng 文字・語彙", "bunpou-dokkai": "Ngữ pháp · Đọc hiểu 文法・読解" } as const;
+export const SECTION_LABELS = {
+  moji: "Chữ · Từ vựng 文字・語彙",
+  "bunpou-dokkai": "Ngữ pháp · Đọc hiểu 文法・読解",
+} as const;

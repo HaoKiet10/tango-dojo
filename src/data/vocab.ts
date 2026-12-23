@@ -3200,7 +3200,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "子供が「助けて」と＿＿声が聞こえた。",
-      "vi": "Tôi nghe thấy tiếng đứa trẻ hét lên \"cứu với\"."
+      "vi": 'Tôi nghe thấy tiếng đứa trẻ hét lên "cứu với".'
     }
   },
   {
@@ -5884,7 +5884,7 @@ export const VOCAB: Vocab[] = [
     "level": 5,
     "sentence": {
       "ja": "「Cảm ơn」は日本語で何と＿＿のですか。",
-      "vi": "\"Cảm ơn\" tiếng Nhật nói thế nào?"
+      "vi": '"Cảm ơn" tiếng Nhật nói thế nào?'
     }
   },
   {
@@ -9954,7 +9954,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「怒っているの？」「ううん、＿＿怒っていないよ。」",
-      "vi": "\"Giận à?\" \"Không, có giận gì đâu.\""
+      "vi": '"Giận à?" "Không, có giận gì đâu."'
     }
   },
   {
@@ -10075,7 +10075,7 @@ export const VOCAB: Vocab[] = [
     "level": 5,
     "sentence": {
       "ja": "「写真の男の人は、＿＿ですか。」「はい、私の兄です。」",
-      "vi": "\"Người đàn ông trong ảnh là anh trai bạn à?\" \"Vâng, anh trai tôi.\""
+      "vi": '"Người đàn ông trong ảnh là anh trai bạn à?" "Vâng, anh trai tôi."'
     }
   },
   {
@@ -10086,7 +10086,7 @@ export const VOCAB: Vocab[] = [
     "level": 5,
     "sentence": {
       "ja": "「写真の女の人は、＿＿ですか。」「はい、私の姉です。」",
-      "vi": "\"Người phụ nữ trong ảnh là chị gái bạn à?\" \"Vâng, chị gái tôi.\""
+      "vi": '"Người phụ nữ trong ảnh là chị gái bạn à?" "Vâng, chị gái tôi."'
     }
   },
   {
@@ -10581,7 +10581,7 @@ export const VOCAB: Vocab[] = [
     "level": 5,
     "sentence": {
       "ja": "「もう寝ましょう。」「＿＿だ！まだ遊びたい。」",
-      "vi": "\"Đi ngủ thôi con.\" \"Không chịu đâu! Con còn muốn chơi.\""
+      "vi": '"Đi ngủ thôi con." "Không chịu đâu! Con còn muốn chơi."'
     }
   },
   {
@@ -10691,7 +10691,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「先生の＿＿はどちらですか。」「大学から歩いて五分の所に住んでいます。」",
-      "vi": "\"Nhà thầy ở đâu ạ?\" \"Tôi sống cách trường năm phút đi bộ.\""
+      "vi": '"Nhà thầy ở đâu ạ?" "Tôi sống cách trường năm phút đi bộ."'
     }
   },
   {
@@ -10878,7 +10878,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「＿＿が好きだ。結婚してほしい」と、僕は彼女に言いました。",
-      "vi": "Tôi nói với cô ấy: \"Anh yêu em. Lấy anh nhé.\""
+      "vi": 'Tôi nói với cô ấy: "Anh yêu em. Lấy anh nhé."'
     }
   },
   {
@@ -10889,7 +10889,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "男の子が「＿＿も一緒に行きたい」と言いました。",
-      "vi": "Cậu bé nói: \"Tớ cũng muốn đi cùng.\""
+      "vi": 'Cậu bé nói: "Tớ cũng muốn đi cùng."'
     }
   },
   {
@@ -11318,7 +11318,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「＿＿は今、娘と買い物に行っています。」と夫が言いました。",
-      "vi": "Người chồng nói: \"Bà xã tôi đang đi mua sắm với con gái.\""
+      "vi": 'Người chồng nói: "Bà xã tôi đang đi mua sắm với con gái."'
     }
   },
   {
@@ -11593,7 +11593,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "人が死ぬことを、丁寧な言葉で「＿＿」と言います。",
-      "vi": "Nói lịch sự về việc một người chết thì dùng từ \"qua đời\"."
+      "vi": 'Nói lịch sự về việc một người chết thì dùng từ "qua đời".'
     }
   },
   {
@@ -11692,7 +11692,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「来月、仕事で大阪へ＿＿予定でございます。」",
-      "vi": "\"Tháng sau tôi sẽ đi Osaka công tác ạ.\""
+      "vi": '"Tháng sau tôi sẽ đi Osaka công tác ạ."'
     }
   },
   {
@@ -11758,7 +11758,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「先生のお手紙を＿＿しました。」",
-      "vi": "\"Em đã đọc thư của thầy ạ.\""
+      "vi": '"Em đã đọc thư của thầy ạ."'
     }
   },
   {
@@ -11780,7 +11780,7 @@ export const VOCAB: Vocab[] = [
     "level": 4,
     "sentence": {
       "ja": "「もう一杯いかがですか。」「いいえ、もう＿＿です。」",
-      "vi": "\"Anh dùng thêm ly nữa không?\" \"Dạ thôi, tôi đủ rồi ạ.\""
+      "vi": '"Anh dùng thêm ly nữa không?" "Dạ thôi, tôi đủ rồi ạ."'
     }
   },
   {
@@ -12022,7 +12022,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "会議で「新しい商品を作りましょう」と＿＿したが、全員に反対された。",
-      "vi": "Trong cuộc họp tôi đề xuất \"Mình làm sản phẩm mới đi\", nhưng bị mọi người phản đối."
+      "vi": 'Trong cuộc họp tôi đề xuất "Mình làm sản phẩm mới đi", nhưng bị mọi người phản đối.'
     }
   },
   {
@@ -12517,7 +12517,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "会社で一緒に働いている、上司や部下ではない人のことを「＿＿」と言います。",
-      "vi": "Người cùng làm ở công ty mà không phải cấp trên hay cấp dưới thì gọi là \"đồng nghiệp\"."
+      "vi": 'Người cùng làm ở công ty mà không phải cấp trên hay cấp dưới thì gọi là "đồng nghiệp".'
     }
   },
   {
@@ -12528,7 +12528,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "弟は、砂場で遊んでいる子供たちに「僕も＿＿に入れて」と頼んだ。",
-      "vi": "Em trai tôi xin mấy đứa trẻ đang chơi ở hố cát: \"Cho tớ chơi cùng với!\""
+      "vi": 'Em trai tôi xin mấy đứa trẻ đang chơi ở hố cát: "Cho tớ chơi cùng với!"'
     }
   },
   {
@@ -13276,7 +13276,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「一緒に花見に行きませんか」と田中さんを＿＿つもりだ。",
-      "vi": "Tôi định rủ Tanaka: \"Đi ngắm hoa cùng mình nhé?\""
+      "vi": 'Tôi định rủ Tanaka: "Đi ngắm hoa cùng mình nhé?"'
     }
   },
   {
@@ -14134,7 +14134,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "熱い鍋に触って、＿＿「あっ」と声を出した。",
-      "vi": "Chạm phải nồi nóng, tôi bất giác kêu \"Á\"."
+      "vi": 'Chạm phải nồi nóng, tôi bất giác kêu "Á".'
     }
   },
   {
@@ -14211,7 +14211,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "夏目漱石は、『坊っちゃん』などの小説で知られる、日本を代表する＿＿だ。",
-      "vi": "Natsume Soseki là nhà văn tiêu biểu của Nhật, nổi tiếng với các tiểu thuyết như \"Botchan\"."
+      "vi": 'Natsume Soseki là nhà văn tiêu biểu của Nhật, nổi tiếng với các tiểu thuyết như "Botchan".'
     }
   },
   {
@@ -14420,7 +14420,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "書類のここに、名前と今日の＿＿を書いてください。例えば「五月三日」です。",
-      "vi": "Xin ghi tên và ngày tháng hôm nay vào chỗ này trên giấy tờ. Ví dụ \"ngày 3 tháng 5\"."
+      "vi": 'Xin ghi tên và ngày tháng hôm nay vào chỗ này trên giấy tờ. Ví dụ "ngày 3 tháng 5".'
     }
   },
   {
@@ -14442,7 +14442,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "五月五日は「こどもの日」という＿＿で、学校も会社も休みだ。",
-      "vi": "Mùng 5 tháng 5 là ngày lễ \"Tết Thiếu nhi\", trường học và công ty đều nghỉ."
+      "vi": 'Mùng 5 tháng 5 là ngày lễ "Tết Thiếu nhi", trường học và công ty đều nghỉ.'
     }
   },
   {
@@ -14497,7 +14497,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "女性に「おいくつですか」と＿＿を聞くのは失礼だ。",
-      "vi": "Hỏi tuổi phụ nữ, kiểu \"Chị bao nhiêu tuổi?\", là bất lịch sự."
+      "vi": 'Hỏi tuổi phụ nữ, kiểu "Chị bao nhiêu tuổi?", là bất lịch sự.'
     }
   },
   {
@@ -14585,7 +14585,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "旅館の案内に、「朝食は七時、昼食は十二時、＿＿は六時から」と書いてある。",
-      "vi": "Bảng hướng dẫn của lữ quán ghi: \"Bữa sáng từ 7 giờ, bữa trưa từ 12 giờ, bữa tối từ 6 giờ\"."
+      "vi": 'Bảng hướng dẫn của lữ quán ghi: "Bữa sáng từ 7 giờ, bữa trưa từ 12 giờ, bữa tối từ 6 giờ".'
     }
   },
   {
@@ -14706,7 +14706,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "断られるのが怖かったが、＿＿を出して、好きな人に「付き合ってください」と言った。",
-      "vi": "Tôi sợ bị từ chối nhưng vẫn lấy hết can đảm nói với người mình thích: \"Làm người yêu tớ nhé\"."
+      "vi": 'Tôi sợ bị từ chối nhưng vẫn lấy hết can đảm nói với người mình thích: "Làm người yêu tớ nhé".'
     }
   },
   {
@@ -14827,7 +14827,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「山田太郎」の「山田」は＿＿で、「太郎」は下の名前だ。",
-      "vi": "Trong \"Yamada Taro\" thì \"Yamada\" là họ, còn \"Taro\" là tên."
+      "vi": 'Trong "Yamada Taro" thì "Yamada" là họ, còn "Taro" là tên.'
     }
   },
   {
@@ -15113,7 +15113,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "レストランの店員が、「ご＿＿はお決まりですか」と聞きに来た。",
-      "vi": "Nhân viên nhà hàng đến hỏi: \"Quý khách đã chọn món chưa ạ?\""
+      "vi": 'Nhân viên nhà hàng đến hỏi: "Quý khách đã chọn món chưa ạ?"'
     }
   },
   {
@@ -15146,7 +15146,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "時計を買いに行くと、店員に「ご＿＿はいくらぐらいですか」と聞かれた。",
-      "vi": "Tôi đi mua đồng hồ thì được nhân viên hỏi: \"Anh chị dự tính mua khoảng bao nhiêu tiền ạ?\""
+      "vi": 'Tôi đi mua đồng hồ thì được nhân viên hỏi: "Anh chị dự tính mua khoảng bao nhiêu tiền ạ?"'
     }
   },
   {
@@ -15168,7 +15168,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「頑張れ！」と大きな声で、自分の学校のチームを＿＿した。",
-      "vi": "Tôi hét to \"Cố lên!\" cổ vũ đội trường mình."
+      "vi": 'Tôi hét to "Cố lên!" cổ vũ đội trường mình.'
     }
   },
   {
@@ -15366,7 +15366,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "岩手県の＿＿は約一万五千平方キロメートルで、日本の県の中で一番大きい。",
-      "vi": "Diện tích tỉnh Iwate khoảng 15 nghìn km², lớn nhất trong các tỉnh \"ken\" của Nhật."
+      "vi": 'Diện tích tỉnh Iwate khoảng 15 nghìn km², lớn nhất trong các tỉnh "ken" của Nhật.'
     }
   },
   {
@@ -15388,7 +15388,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「優しくて、背が高くて、料理が上手な人が＿＿です」と彼女は言った。",
-      "vi": "Cô ấy nói: \"Mẫu người lý tưởng của tôi là dịu dàng, cao ráo và nấu ăn ngon\"."
+      "vi": 'Cô ấy nói: "Mẫu người lý tưởng của tôi là dịu dàng, cao ráo và nấu ăn ngon".'
     }
   },
   {
@@ -15410,7 +15410,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「地球は太陽の周りを回っている」というのは、意見や想像ではなく＿＿だ。",
-      "vi": "\"Trái Đất quay quanh Mặt Trời\" không phải là ý kiến hay tưởng tượng mà là sự thật."
+      "vi": '"Trái Đất quay quanh Mặt Trời" không phải là ý kiến hay tưởng tượng mà là sự thật.'
     }
   },
   {
@@ -15487,7 +15487,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "日本では、「いただきます」と言うとき、胸の前で両手を＿＿人が多い。",
-      "vi": "Ở Nhật, nhiều người chắp hai tay trước ngực khi nói \"Itadakimasu\"."
+      "vi": 'Ở Nhật, nhiều người chắp hai tay trước ngực khi nói "Itadakimasu".'
     }
   },
   {
@@ -15597,7 +15597,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「ばか」などと言われたら、誰でも心が＿＿。",
-      "vi": "Bị nói \"đồ ngốc\" thì ai cũng tổn thương."
+      "vi": 'Bị nói "đồ ngốc" thì ai cũng tổn thương.'
     }
   },
   {
@@ -15685,7 +15685,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "犯人は、「相手を＿＿つもりはなかった。死ぬとは思わなかった」と話している。",
-      "vi": "Hung thủ khai: \"Tôi không định giết người ta. Tôi không nghĩ là người ta sẽ chết\"."
+      "vi": 'Hung thủ khai: "Tôi không định giết người ta. Tôi không nghĩ là người ta sẽ chết".'
     }
   },
   {
@@ -16092,7 +16092,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「税込み千円」というのは、税金を＿＿値段が千円だという意味だ。",
-      "vi": "\"Zeikomi 1.000 yên\" nghĩa là giá đã gồm thuế là 1.000 yên."
+      "vi": '"Zeikomi 1.000 yên" nghĩa là giá đã gồm thuế là 1.000 yên.'
     }
   },
   {
@@ -16389,7 +16389,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「いつか会いましょう」ではなく、日や場所を＿＿に決めよう。",
-      "vi": "Đừng nói \"hôm nào gặp nhé\" mà hãy chốt cụ thể ngày và địa điểm."
+      "vi": 'Đừng nói "hôm nào gặp nhé" mà hãy chốt cụ thể ngày và địa điểm.'
     }
   },
   {
@@ -16422,7 +16422,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "冗談だと思ったが、彼は笑わずに＿＿な顔で「結婚してください」と言った。",
-      "vi": "Tôi tưởng anh ấy đùa, nhưng anh không cười, nghiêm mặt nói: \"Cưới anh nhé\"."
+      "vi": 'Tôi tưởng anh ấy đùa, nhưng anh không cười, nghiêm mặt nói: "Cưới anh nhé".'
     }
   },
   {
@@ -16928,7 +16928,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "面接で「あなたの＿＿と短所を教えてください」と言われた。",
-      "vi": "Khi phỏng vấn, tôi được hỏi: \"Hãy cho biết điểm mạnh và điểm yếu của bạn\"."
+      "vi": 'Khi phỏng vấn, tôi được hỏi: "Hãy cho biết điểm mạnh và điểm yếu của bạn".'
     }
   },
   {
@@ -17115,7 +17115,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "地震のとき、「階段で外に出てください」という係の人の＿＿に従って、みんなで避難した。",
-      "vi": "Lúc động đất, mọi người cùng sơ tán theo chỉ dẫn của người phụ trách: \"Hãy ra ngoài bằng cầu thang bộ\"."
+      "vi": 'Lúc động đất, mọi người cùng sơ tán theo chỉ dẫn của người phụ trách: "Hãy ra ngoài bằng cầu thang bộ".'
     }
   },
   {
@@ -17192,7 +17192,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「書く」は「書いて」になるが、「行く」は＿＿で、「行って」になる。",
-      "vi": "\"Kaku\" thành \"kaite\", nhưng \"iku\" là ngoại lệ, thành \"itte\"."
+      "vi": '"Kaku" thành "kaite", nhưng "iku" là ngoại lệ, thành "itte".'
     }
   },
   {
@@ -17390,7 +17390,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "アンデルセンの「＿＿アヒルの子」は、いじめられていた子が、最後に美しい白鳥になる話だ。",
-      "vi": "\"Vịt con xấu xí\" của Andersen kể về chú vịt con bị bắt nạt, cuối cùng trở thành thiên nga xinh đẹp."
+      "vi": '"Vịt con xấu xí" của Andersen kể về chú vịt con bị bắt nạt, cuối cùng trở thành thiên nga xinh đẹp.'
     }
   },
   {
@@ -17456,7 +17456,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "「できるだけ早く」ではなく、「五日までに」と＿＿に伝えたほうがいい。",
-      "vi": "Đừng nói \"càng sớm càng tốt\" mà nên nói rõ ràng là \"chậm nhất ngày mồng 5\"."
+      "vi": 'Đừng nói "càng sớm càng tốt" mà nên nói rõ ràng là "chậm nhất ngày mồng 5".'
     }
   },
   {
@@ -17555,7 +17555,7 @@ export const VOCAB: Vocab[] = [
     "level": 3,
     "sentence": {
       "ja": "店員が「ただ今調べますので、＿＿お待ちください」と言った。",
-      "vi": "Nhân viên nói: \"Tôi kiểm tra ngay, xin quý khách chờ một lát\"."
+      "vi": 'Nhân viên nói: "Tôi kiểm tra ngay, xin quý khách chờ một lát".'
     }
   },
   {

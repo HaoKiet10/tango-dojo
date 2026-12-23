@@ -24,4 +24,9 @@ export const DECK_LABELS: Record<Deck, { full: string; short: string }> = {
   grammar: { full: "Ngữ pháp 文法", short: "Ngữ pháp" },
   reading: { full: "Đọc hiểu 読解", short: "Đọc hiểu" },
 };
-export const LEVEL_LABELS: Record<LevelFilter, string> = { "5": "N5", "4": "N4", "3": "N3", both: "Tất cả" };
+export const LEVEL_LABELS: Record<LevelFilter, string> = {
+  "5": "N5",
+  "4": "N4",
+  "3": "N3",
+  both: "Tất cả",
+};

@@ -34,7 +34,10 @@ test("unknown hash falls back to practice", () => {
 
 test("hash change from outside switches page", () => {
   render(<App />);
-  act(() => { window.location.hash = "#/progress"; window.dispatchEvent(new HashChangeEvent("hashchange")); });
+  act(() => {
+    window.location.hash = "#/progress";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
   expect(h1()).toHaveTextContent("Tiến độ 進捗");
 });
 
@@ -46,21 +49,37 @@ test("the Thi thử tab opens the mock tests", async () => {
 });
 
 describe("tabs: Học and Cài đặt", () => {
-  const go = (hash: string) => act(() => { window.location.hash = hash; window.dispatchEvent(new HashChangeEvent("hashchange")); });
+  const go = (hash: string) =>
+    act(() => {
+      window.location.hash = hash;
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
 
   test("the five tabs", () => {
     render(<App />);
-    expect(tabs().getAllByRole("link").map(a => a.textContent)).toEqual(["Luyện tập", "Học", "Thi thử", "Tiến độ", "Cài đặt"]);
+    expect(
+      tabs()
+        .getAllByRole("link")
+        .map((a) => a.textContent),
+    ).toEqual(["Luyện tập", "Học", "Thi thử", "Tiến độ", "Cài đặt"]);
   });
 
   test("old #/kana and #/grammar links open their part of Học", () => {
     render(<App />);
     go("#/kana");
     expect(h1()).toHaveTextContent("Học 学習");
-    expect(within(screen.getByRole("group", { name: "Phần" })).getByRole("button", { name: "Kana かな" })).toHaveAttribute("aria-pressed", "true");
+    expect(
+      within(screen.getByRole("group", { name: "Phần" })).getByRole("button", {
+        name: "Kana かな",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
     expect(tabs().getByRole("link", { name: "Học" })).toHaveAttribute("aria-current", "page");
     go("#/grammar");
-    expect(within(screen.getByRole("group", { name: "Phần" })).getByRole("button", { name: "Ngữ pháp 文法" })).toHaveAttribute("aria-pressed", "true");
+    expect(
+      within(screen.getByRole("group", { name: "Phần" })).getByRole("button", {
+        name: "Ngữ pháp 文法",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByTestId("grammar-row").length).toBeGreaterThan(0);
   });
 

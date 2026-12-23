@@ -9,6 +9,9 @@ export type JlptQuestion = MockQuestion & { level: Level };
 
 /** A passage with several questions (文章の文法 gaps, or reading questions); practice asks one at a time. */
 export interface JlptPassage {
-  id: string; level: Level; kind: "bunshou" | "short" | "medium" | "long" | "info";
-  text: string; questions: MockQuestion[];
+  id: string;
+  level: Level;
+  kind: "bunshou" | "short" | "medium" | "long" | "info";
+  text: string;
+  questions: MockQuestion[];
 }

@@ -6,7 +6,8 @@
 export function isAnswerKey(e: KeyboardEvent): boolean {
   if (e.ctrlKey || e.metaKey || e.altKey) return false;
   const t = e.target;
-  if (!(t instanceof HTMLElement) || t === document.body || t === document.documentElement) return true;
+  if (!(t instanceof HTMLElement) || t === document.body || t === document.documentElement)
+    return true;
   if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) return false;
   return !!t.closest('[data-testid="question"],[data-testid="next-button"]');
 }

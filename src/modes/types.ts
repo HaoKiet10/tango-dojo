@@ -11,4 +11,8 @@ export interface AnswerResult {
   speakText?: string;
 }
 
-export interface ModeProps { question: Question; locked: boolean; onAnswer: (r: AnswerResult) => void }
+export interface ModeProps {
+  question: Question;
+  locked: boolean;
+  onAnswer: (r: AnswerResult) => void;
+}

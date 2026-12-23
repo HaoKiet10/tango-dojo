@@ -5,7 +5,15 @@ import { GoalControl } from "./GoalControl";
 
 function Harness({ start, seen }: { start: number; seen: number[] }) {
   const [goal, setGoal] = useState(start);
-  return <GoalControl goal={goal} onChange={g => { seen.push(g); setGoal(g); }} />;
+  return (
+    <GoalControl
+      goal={goal}
+      onChange={(g) => {
+        seen.push(g);
+        setGoal(g);
+      }}
+    />
+  );
 }
 const box = () => screen.getByRole("spinbutton", { name: "Số câu mỗi ngày" });
 

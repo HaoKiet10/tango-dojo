@@ -7,26 +7,27 @@ import { fullSentence } from "../lib/question";
 
 const HIRAGANA = /^[\u3040-\u309f\u30fc]+$/;
 const CJK = /[\u4e00-\u9faf]/;
-const allWords = [...KANJI.map(k => k.example.word), ...VOCAB.map(v => v.word)];
+const allWords = [...KANJI.map((k) => k.example.word), ...VOCAB.map((v) => v.word)];
 
 test("counts match the audited data", () => {
   expect(KANJI).toHaveLength(617);
-  expect(KANJI.filter(k => k.level === 3)).toHaveLength(368);
-  expect(KANJI.filter(k => k.level === 5)).toHaveLength(99);
+  expect(KANJI.filter((k) => k.level === 3)).toHaveLength(368);
+  expect(KANJI.filter((k) => k.level === 5)).toHaveLength(99);
   expect(VOCAB).toHaveLength(1601);
-  expect(VOCAB.filter(v => v.level === 5).length).toBeGreaterThanOrEqual(250);
+  expect(VOCAB.filter((v) => v.level === 5).length).toBeGreaterThanOrEqual(250);
   expect(Object.keys(KANJI_INFO)).toHaveLength(508);
   expect(GRAMMAR).toHaveLength(246);
-  expect(GRAMMAR.filter(g => g.level === 3)).toHaveLength(104);
-  expect(GRAMMAR.filter(g => g.level === 5)).toHaveLength(49);
-  expect(GRAMMAR.filter(g => g.level === 4)).toHaveLength(93);
-  expect(KANJI.filter(k => k.level === 4)).toHaveLength(150);
-  expect(VOCAB.filter(v => v.level === 4)).toHaveLength(505);
+  expect(GRAMMAR.filter((g) => g.level === 3)).toHaveLength(104);
+  expect(GRAMMAR.filter((g) => g.level === 5)).toHaveLength(49);
+  expect(GRAMMAR.filter((g) => g.level === 4)).toHaveLength(93);
+  expect(KANJI.filter((k) => k.level === 4)).toHaveLength(150);
+  expect(VOCAB.filter((v) => v.level === 4)).toHaveLength(505);
   expect(ITEMS).toHaveLength(2218 + GRAMMAR.length);
 });
 
 test("readings are hiragana only", () => {
-  for (const r of [...KANJI.map(k => k.example.reading), ...VOCAB.map(v => v.reading)]) expect(r).toMatch(HIRAGANA);
+  for (const r of [...KANJI.map((k) => k.example.reading), ...VOCAB.map((v) => v.reading)])
+    expect(r).toMatch(HIRAGANA);
 });
 
 test("every example word contains its kanji", () => {
@@ -45,7 +46,8 @@ test("okurigana in a word matches the end of its reading", () => {
 });
 
 test("every kanji in every word has a lookup entry", () => {
-  for (const w of allWords) for (const c of w) if (CJK.test(c)) expect(lookupKanji(c), c).toBeDefined();
+  for (const w of allWords)
+    for (const c of w) if (CJK.test(c)) expect(lookupKanji(c), c).toBeDefined();
 });
 
 test("a deck kanji is not also kept in KANJI_INFO (one source for its readings)", () => {
@@ -60,36 +62,51 @@ test("lookupKanji marks core kanji", () => {
 });
 
 test("no two items in a deck share a meaning token", () => {
-  const tokens = (m: string) => m.split(/[;,]/).map(t => t.replace(/\(.*?\)/g, "").trim().toLowerCase()).filter(Boolean);
-  for (const [name, list] of [["kanji", KANJI.map(k => [k.char, k.meaning])], ["vocab", VOCAB.map(v => [v.word, v.meaning])]] as const) {
+  const tokens = (m: string) =>
+    m
+      .split(/[;,]/)
+      .map((t) =>
+        t
+          .replace(/\(.*?\)/g, "")
+          .trim()
+          .toLowerCase(),
+      )
+      .filter(Boolean);
+  for (const [name, list] of [
+    ["kanji", KANJI.map((k) => [k.char, k.meaning])],
+    ["vocab", VOCAB.map((v) => [v.word, v.meaning])],
+  ] as const) {
     const seen = new Map<string, string>();
-    for (const [id, m] of list) for (const t of tokens(m)) {
-      const prev = seen.get(t);
-      expect(prev === undefined || prev === id, `${name}: "${t}" in ${prev} and ${id}`).toBe(true);
-      seen.set(t, id);
-    }
+    for (const [id, m] of list)
+      for (const t of tokens(m)) {
+        const prev = seen.get(t);
+        expect(prev === undefined || prev === id, `${name}: "${t}" in ${prev} and ${id}`).toBe(
+          true,
+        );
+        seen.set(t, id);
+      }
   }
 });
 
 test("ids are unique", () => {
-  expect(new Set(ITEMS.map(i => i.id)).size).toBe(ITEMS.length);
+  expect(new Set(ITEMS.map((i) => i.id)).size).toBe(ITEMS.length);
 });
 
 test("grammar is listed from N5 to N3", () => {
-  const levels = GRAMMAR.map(g => g.level);
+  const levels = GRAMMAR.map((g) => g.level);
   expect(levels).toEqual([...levels].sort((a, b) => b - a));
 });
 
 test("grammar patterns become items", () => {
-  const g = ITEMS.filter(i => i.deck === "grammar");
+  const g = ITEMS.filter((i) => i.deck === "grammar");
   expect(g).toHaveLength(GRAMMAR.length);
-  expect(g.map(i => i.id)).toEqual(GRAMMAR.map(x => "g:" + x.id));
+  expect(g.map((i) => i.id)).toEqual(GRAMMAR.map((x) => "g:" + x.id));
   expect(g[0].grammar).toBe(GRAMMAR[0]);
 });
 
 describe("grammar", () => {
-  const ids = new Set(GRAMMAR.map(g => g.id));
-  const examples = GRAMMAR.flatMap(g => g.examples.map(ex => ({ g, ex })));
+  const ids = new Set(GRAMMAR.map((g) => g.id));
+  const examples = GRAMMAR.flatMap((g) => g.examples.map((ex) => ({ g, ex })));
 
   test("ids are unique slugs", () => {
     expect(ids.size).toBe(GRAMMAR.length);
@@ -97,10 +114,11 @@ describe("grammar", () => {
   });
 
   test("confusables point to other real patterns", () => {
-    for (const g of GRAMMAR) for (const c of g.confusables) {
-      expect(ids.has(c), `${g.id} → ${c}`).toBe(true);
-      expect(c).not.toBe(g.id);
-    }
+    for (const g of GRAMMAR)
+      for (const c of g.confusables) {
+        expect(ids.has(c), `${g.id} → ${c}`).toBe(true);
+        expect(c).not.toBe(g.id);
+      }
   });
 
   test("each example has exactly one ＿＿", () => {
@@ -112,21 +130,35 @@ describe("grammar", () => {
       expect(ex.pieces.join(""), g.id).toBe(fullSentence(ex));
       expect(ex.pieces.length, g.id).toBeGreaterThanOrEqual(3);
       expect(ex.pieces.length, g.id).toBeLessThanOrEqual(5);
-      expect(ex.pieces.filter(p => p.startsWith(ex.answer)), g.id).toHaveLength(1);
+      expect(
+        ex.pieces.filter((p) => p.startsWith(ex.answer)),
+        g.id,
+      ).toHaveLength(1);
     }
   });
 
   test("no two patterns share a meaning token", () => {
-    const tokens = (m: string) => m.split(/[;,]/).map(t => t.replace(/\(.*?\)/g, "").trim().toLowerCase()).filter(Boolean);
+    const tokens = (m: string) =>
+      m
+        .split(/[;,]/)
+        .map((t) =>
+          t
+            .replace(/\(.*?\)/g, "")
+            .trim()
+            .toLowerCase(),
+        )
+        .filter(Boolean);
     const seen = new Map<string, string>();
-    for (const g of GRAMMAR) for (const t of tokens(g.meaning)) {
-      const prev = seen.get(t);
-      expect(prev === undefined || prev === g.id, `"${t}" in ${prev} and ${g.id}`).toBe(true);
-      seen.set(t, g.id);
-    }
+    for (const g of GRAMMAR)
+      for (const t of tokens(g.meaning)) {
+        const prev = seen.get(t);
+        expect(prev === undefined || prev === g.id, `"${t}" in ${prev} and ${g.id}`).toBe(true);
+        seen.set(t, g.id);
+      }
   });
 
   test("every kanji in every example has a lookup entry", () => {
-    for (const { ex } of examples) for (const c of fullSentence(ex)) if (CJK.test(c)) expect(lookupKanji(c), c).toBeDefined();
+    for (const { ex } of examples)
+      for (const c of fullSentence(ex)) if (CJK.test(c)) expect(lookupKanji(c), c).toBeDefined();
   });
 });

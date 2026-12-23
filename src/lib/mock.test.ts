@@ -1,8 +1,21 @@
 import type { MockPaper } from "../data/mock/types";
 import { fixturePaper } from "../test/mockFixture";
 import {
-  addResult, choose, clearAttempt, endSection, expireIfDue, isFinished, loadAttempt, loadResults, moveTo, newAttempt,
-  saveAttempt, score, startSection, timeLeft, toggleFlag,
+  addResult,
+  choose,
+  clearAttempt,
+  endSection,
+  expireIfDue,
+  isFinished,
+  loadAttempt,
+  loadResults,
+  moveTo,
+  newAttempt,
+  saveAttempt,
+  score,
+  startSection,
+  timeLeft,
+  toggleFlag,
 } from "./mock";
 
 const t0 = new Date(2026, 10, 29, 9).getTime();
@@ -14,7 +27,7 @@ describe("attempt", () => {
     const a = newAttempt(paper);
     expect(a).toMatchObject({ paperId: "test-1", current: 0 });
     expect(a.sections).toHaveLength(2);
-    expect(timeLeft(a, paper, t0)).toBe(60_000);                 // not started: the whole section
+    expect(timeLeft(a, paper, t0)).toBe(60_000); // not started: the whole section
     expect(started().sections[0].startedAt).toBe(t0);
     expect(timeLeft(started(), paper, t0 + 30_000)).toBe(30_000);
     expect(timeLeft(started(), paper, t0 + 90_000)).toBe(0);
@@ -24,8 +37,8 @@ describe("attempt", () => {
     expect(choose(newAttempt(paper), paper, "t1", 2, t0).sections[0].answers).toEqual({});
     const a = choose(started(), paper, "t1", 2, t0 + 1000);
     expect(a.sections[0].answers).toEqual({ t1: 2 });
-    expect(choose(a, paper, "t2", 1, t0 + 60_000).sections[0].answers).toEqual({ t1: 2 });   // at the deadline: too late
-    expect(choose(a, paper, "t3", 1, t0 + 1000).sections[0].answers).toEqual({ t1: 2 });    // not in this section
+    expect(choose(a, paper, "t2", 1, t0 + 60_000).sections[0].answers).toEqual({ t1: 2 }); // at the deadline: too late
+    expect(choose(a, paper, "t3", 1, t0 + 1000).sections[0].answers).toEqual({ t1: 2 }); // not in this section
   });
 
   test("flags toggle and position moves", () => {
@@ -69,25 +82,41 @@ describe("storage", () => {
     expect(loadAttempt()).toBeUndefined();
     localStorage.setItem("tango-dojo:mock-attempt", "{oops");
     expect(loadAttempt()).toBeUndefined();
-    localStorage.setItem("tango-dojo:mock-attempt", JSON.stringify({ paperId: "x", current: 0, sections: "no" }));
+    localStorage.setItem(
+      "tango-dojo:mock-attempt",
+      JSON.stringify({ paperId: "x", current: 0, sections: "no" }),
+    );
     expect(loadAttempt()).toBeUndefined();
   });
 
   test("saved results without score parts, per-type scores or answers are dropped, so the list can't crash", () => {
-    localStorage.setItem("tango-dojo:mock-results", JSON.stringify([
-      { paperId: "a", finishedAt: 1, answers: {}, scores: {} },
-      { paperId: "b", finishedAt: 2, scores: { parts: [], byKind: [], neededListening: null } },
-      { paperId: "c", finishedAt: 3, answers: {}, scores: { parts: [], byKind: [], neededListening: null } },
-      { paperId: "d", finishedAt: 4, answers: {}, scores: { parts: [], neededListening: null } },
-    ]));
-    expect(loadResults().map(r => r.paperId)).toEqual(["c"]);
+    localStorage.setItem(
+      "tango-dojo:mock-results",
+      JSON.stringify([
+        { paperId: "a", finishedAt: 1, answers: {}, scores: {} },
+        { paperId: "b", finishedAt: 2, scores: { parts: [], byKind: [], neededListening: null } },
+        {
+          paperId: "c",
+          finishedAt: 3,
+          answers: {},
+          scores: { parts: [], byKind: [], neededListening: null },
+        },
+        { paperId: "d", finishedAt: 4, answers: {}, scores: { parts: [], neededListening: null } },
+      ]),
+    );
+    expect(loadResults().map((r) => r.paperId)).toEqual(["c"]);
   });
 
   test("results are kept in order", () => {
-    const r = (n: number) => ({ paperId: "test-1", finishedAt: n, answers: {}, scores: score(paper, {}) });
+    const r = (n: number) => ({
+      paperId: "test-1",
+      finishedAt: n,
+      answers: {},
+      scores: score(paper, {}),
+    });
     addResult(r(1));
     addResult(r(2));
-    expect(loadResults().map(x => x.finishedAt)).toEqual([1, 2]);
+    expect(loadResults().map((x) => x.finishedAt)).toEqual([1, 2]);
     localStorage.setItem("tango-dojo:mock-results", "{oops");
     expect(loadResults()).toEqual([]);
   });
@@ -96,21 +125,28 @@ describe("storage", () => {
 describe("score", () => {
   test("N4: one part out of 120, and the listening score still needed", () => {
     const all = score(paper, { t1: 0, t2: 1, t3: 0, t4: 1 });
-    expect(all.parts).toEqual([{ label: "言語知識・読解", got: 120, max: 120, min: 38, pass: true }]);
+    expect(all.parts).toEqual([
+      { label: "言語知識・読解", got: 120, max: 120, min: 38, pass: true },
+    ]);
     expect(all.neededListening).toBe(19);
-    expect(score(paper, { t1: 0, t2: 1 }).neededListening).toBe(30);       // 60 → needs 30 of 60
-    const low = score(paper, { t1: 0 });                                  // 30, under 38
+    expect(score(paper, { t1: 0, t2: 1 }).neededListening).toBe(30); // 60 → needs 30 of 60
+    const low = score(paper, { t1: 0 }); // 30, under 38
     expect(low.parts[0].pass).toBe(false);
     expect(low.neededListening).toBeNull();
     expect(all.byKind).toEqual([
-      { kind: "kanji-reading", right: 2, total: 2 }, { kind: "grammar-form", right: 1, total: 1 }, { kind: "short", right: 1, total: 1 },
+      { kind: "kanji-reading", right: 2, total: 2 },
+      { kind: "grammar-form", right: 1, total: 1 },
+      { kind: "short", right: 1, total: 1 },
     ]);
   });
 
   test("N3: 言語知識 and 読解 are scored apart", () => {
     const n3: MockPaper = { ...fixturePaper(), id: "test-n3", level: 3 };
-    const s = score(n3, { t1: 0, t2: 1, t3: 0 });                         // reading question t4 wrong
-    expect(s.parts.map(p => [p.label, p.got, p.max, p.min, p.pass])).toEqual([["言語知識", 60, 60, 19, true], ["読解", 0, 60, 19, false]]);
+    const s = score(n3, { t1: 0, t2: 1, t3: 0 }); // reading question t4 wrong
+    expect(s.parts.map((p) => [p.label, p.got, p.max, p.min, p.pass])).toEqual([
+      ["言語知識", 60, 60, 19, true],
+      ["読解", 0, 60, 19, false],
+    ]);
     expect(s.neededListening).toBeNull();
     const ok = score(n3, { t1: 0, t2: 1, t3: 0, t4: 1 });
     expect(ok.neededListening).toBe(19);
@@ -118,10 +154,12 @@ describe("score", () => {
 
   test("N5: one part out of 120 with minimum 38, and a pass mark of 80", () => {
     const n5: MockPaper = { ...fixturePaper(), id: "test-n5", level: 5 };
-    const half = score(n5, { t1: 0, t2: 1 });                             // 60 → needs 20 of 60
-    expect(half.parts).toEqual([{ label: "言語知識・読解", got: 60, max: 120, min: 38, pass: true }]);
+    const half = score(n5, { t1: 0, t2: 1 }); // 60 → needs 20 of 60
+    expect(half.parts).toEqual([
+      { label: "言語知識・読解", got: 60, max: 120, min: 38, pass: true },
+    ]);
     expect(half.neededListening).toBe(20);
     expect(score(n5, { t1: 0, t2: 1, t3: 0, t4: 1 }).neededListening).toBe(19);
-    expect(score(n5, { t1: 0 }).neededListening).toBeNull();               // 30, under 38
+    expect(score(n5, { t1: 0 }).neededListening).toBeNull(); // 30, under 38
   });
 });

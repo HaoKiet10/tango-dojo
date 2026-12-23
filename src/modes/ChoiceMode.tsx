@@ -29,17 +29,32 @@ export function ChoiceMode({ question, locked, onAnswer }: ModeProps) {
 
   return (
     <>
-      {kind === "prompt" ? <Prompt text={it.meaning} kind="meaning" />
-        : kind === "reading" ? <Prompt text={it.word} kind={promptKind(it.word)} />
-        : <Prompt text={it.grammar ? barePattern(it.prompt) : it.prompt} kind={promptKind(it.prompt)} />}
+      {kind === "prompt" ? (
+        <Prompt text={it.meaning} kind="meaning" />
+      ) : kind === "reading" ? (
+        <Prompt text={it.word} kind={promptKind(it.word)} />
+      ) : (
+        <Prompt
+          text={it.grammar ? barePattern(it.prompt) : it.prompt}
+          kind={promptKind(it.prompt)}
+        />
+      )}
       <Hint>
         {kind === "meaning" && "Nghĩa là gì? · 意味は？"}
         {kind === "hanViet" && "Âm Hán Việt là gì? · 漢越音は？"}
         {kind === "reading" && "Đọc thế nào? · 読み方は？"}
-        {kind === "prompt" && (it.deck === "kanji" ? "Chữ kanji nào mang nghĩa này? · どの漢字？" : "Từ nào mang nghĩa này? · どの言葉？")}
+        {kind === "prompt" &&
+          (it.deck === "kanji"
+            ? "Chữ kanji nào mang nghĩa này? · どの漢字？"
+            : "Từ nào mang nghĩa này? · どの言葉？")}
       </Hint>
-      <OptionList options={question.options ?? []} answer={question.answer} picked={picked ?? (locked ? "" : null)}
-        jp={JP_KINDS.includes(kind)} onPick={choose} />
+      <OptionList
+        options={question.options ?? []}
+        answer={question.answer}
+        picked={picked ?? (locked ? "" : null)}
+        jp={JP_KINDS.includes(kind)}
+        onPick={choose}
+      />
     </>
   );
 }
