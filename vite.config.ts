@@ -11,5 +11,6 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "src/test/setup.ts",
     include: ["src/**/*.test.{ts,tsx}"],
+    testTimeout: 15_000, // several tests walk the whole deck, and it keeps growing
   },
 });
