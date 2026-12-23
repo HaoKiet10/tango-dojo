@@ -58,14 +58,13 @@ export async function expectTapTargets(page: Page, selector: string, min = 44) {
   for (const [id, h] of heights) expect(h, `${id} tap target height`).toBeGreaterThanOrEqual(min);
 }
 
-/** The element is inside the viewport and nothing covers its centre. */
+/** The element comes to rest inside the viewport with nothing over its centre (waits out the smooth scroll). */
 export async function expectReachable(page: Page, testId: string) {
-  const ok = await page.getByTestId(testId).evaluate(el => {
+  await expect.poll(() => page.getByTestId(testId).evaluate(el => {
     const r = el.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const inView = r.top >= 0 && r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth;
     const hit = document.elementFromPoint(x, y);
     return inView && !!hit && (hit === el || el.contains(hit));
-  });
-  expect(ok, `${testId} visible and not covered`).toBe(true);
+  }), { message: `${testId} visible and not covered`, timeout: 5000 }).toBe(true);
 }

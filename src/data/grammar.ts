@@ -1704,7 +1704,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "để (mục đích)",
     "note": "Chỉ mục đích mà người nói chủ động hướng tới; hai vế cùng chủ ngữ.",
     "confusables": [
-      "you-ni"
+      "you-ni",
+      "made-ni"
     ],
     "examples": [
       {
@@ -1773,7 +1774,22 @@ export const GRAMMAR: Grammar[] = [
     "form": "Vて + しまう",
     "meaning": "lỡ …, … mất rồi",
     "note": "Hành động đã xong hoàn toàn, thường kèm cảm giác tiếc nuối; văn nói hay rút thành 〜ちゃう.",
-    "confusables": [],
+    "confusables": [
+      "te-oku",
+      "te-aru",
+      "te-miru",
+      "te-kureru",
+      "te-ageru",
+      "te-morau",
+      "te-iku",
+      "te-kuru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-sashiageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
     "examples": [
       {
         "ja": "宿題を忘れて＿＿。",
@@ -1806,7 +1822,19 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "làm sẵn, làm trước",
     "note": "Làm trước để chuẩn bị cho việc sau, hoặc để nguyên trạng thái đó.",
     "confusables": [
-      "te-aru"
+      "te-aru",
+      "te-miru",
+      "te-kureru",
+      "te-ageru",
+      "te-morau",
+      "te-iku",
+      "te-kuru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-sashiageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
     ],
     "examples": [
       {
@@ -1841,7 +1869,19 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "đã được … sẵn (trạng thái)",
     "note": "Trạng thái là kết quả của hành động có chủ ý của ai đó; dùng với tha động từ.",
     "confusables": [
-      "te-oku"
+      "te-oku",
+      "te-miru",
+      "te-kureru",
+      "te-ageru",
+      "te-morau",
+      "te-iku",
+      "te-kuru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-sashiageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
     ],
     "examples": [
       {
@@ -1876,7 +1916,18 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "thử làm",
     "note": "Làm thử một việc để biết kết quả ra sao.",
     "confusables": [
-      "tara-dou"
+      "tara-dou",
+      "te-kureru",
+      "te-ageru",
+      "te-morau",
+      "te-iku",
+      "te-kuru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-sashiageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
     ],
     "examples": [
       {
@@ -1985,7 +2036,9 @@ export const GRAMMAR: Grammar[] = [
     "note": "Kết quả tất yếu, tự nhiên hoặc thói quen; vế sau không dùng ý chí, nhờ vả.",
     "confusables": [
       "tara",
-      "ba"
+      "ba",
+      "made-ni",
+      "baai"
     ],
     "examples": [
       {
@@ -2020,7 +2073,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "nếu là … thì",
     "note": "Lấy điều người kia vừa nói làm chủ đề rồi khuyên hoặc nêu ý kiến.",
     "confusables": [
-      "tara"
+      "tara",
+      "no-wa"
     ],
     "examples": [
       {
@@ -2124,7 +2178,10 @@ export const GRAMMAR: Grammar[] = [
     "form": "(thể thường) + し",
     "meaning": "nào là … nào là, vừa … lại",
     "note": "Liệt kê nhiều lý do hoặc đặc điểm cùng hướng.",
-    "confusables": [],
+    "confusables": [
+      "aida",
+      "node"
+    ],
     "examples": [
       {
         "ja": "この店は安い＿＿、おいしいです。",
@@ -2195,7 +2252,14 @@ export const GRAMMAR: Grammar[] = [
     "note": "Truyền đạt lại thông tin nghe hoặc đọc được, thường nêu nguồn bằng 〜によると.",
     "confusables": [
       "sou-yotai",
-      "rashii"
+      "rashii",
+      "you-da",
+      "mitai",
+      "hazu",
+      "tsumori",
+      "ta-tokoro",
+      "ta-bakari",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2232,7 +2296,12 @@ export const GRAMMAR: Grammar[] = [
     "confusables": [
       "sou-yotai",
       "rashii",
-      "mitai"
+      "mitai",
+      "hazu",
+      "tsumori",
+      "ta-tokoro",
+      "ta-bakari",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2267,7 +2336,22 @@ export const GRAMMAR: Grammar[] = [
     "note": "Phán đoán dựa trên thông tin gián tiếp; người nói ít chịu trách nhiệm về độ chính xác.",
     "confusables": [
       "sou-denbun",
-      "you-da"
+      "you-da",
+      "hazu-ga-nai",
+      "koto-ni-suru",
+      "koto-ni-naru",
+      "you-ni-naru",
+      "you-ni-suru",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da",
+      "hazu",
+      "tsumori",
+      "ta-tokoro",
+      "ta-bakari"
     ],
     "examples": [
       {
@@ -2302,7 +2386,19 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "có lẽ, không chừng",
     "note": "Khả năng xảy ra khoảng một nửa, người nói không chắc chắn.",
     "confusables": [
-      "hazu"
+      "hazu",
+      "rashii",
+      "hazu-ga-nai",
+      "koto-ni-suru",
+      "koto-ni-naru",
+      "you-ni-naru",
+      "you-ni-suru",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2337,7 +2433,11 @@ export const GRAMMAR: Grammar[] = [
     "note": "Người nói tin chắc dựa trên căn cứ, lý lẽ.",
     "confusables": [
       "kamoshirenai",
-      "hazu-ga-nai"
+      "hazu-ga-nai",
+      "tsumori",
+      "ta-tokoro",
+      "ta-bakari",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2372,7 +2472,17 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "không có lý nào",
     "note": "Phủ định mạnh khả năng xảy ra, dựa trên lý lẽ.",
     "confusables": [
-      "hazu"
+      "hazu",
+      "koto-ni-suru",
+      "koto-ni-naru",
+      "you-ni-naru",
+      "you-ni-suru",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2407,7 +2517,10 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "định, có ý định",
     "note": "Dự định đã suy nghĩ từ trước; chắc chắn hơn 〜ようと思う.",
     "confusables": [
-      "you-to-omou"
+      "you-to-omou",
+      "ta-tokoro",
+      "ta-bakari",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2442,7 +2555,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "định sẽ, tính sẽ",
     "note": "Ý định nảy ra hoặc quyết tâm của người nói ngay lúc nói.",
     "confusables": [
-      "tsumori"
+      "tsumori",
+      "yotei"
     ],
     "examples": [
       {
@@ -2477,7 +2591,16 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "quyết định (tự mình)",
     "note": "Người nói tự quyết định làm hay không làm việc gì.",
     "confusables": [
-      "koto-ni-naru"
+      "koto-ni-naru",
+      "you-ni-naru",
+      "you-ni-suru",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "darou",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2512,7 +2635,15 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "được quyết định là, rốt cuộc sẽ",
     "note": "Việc được quyết định bởi người khác hoặc hoàn cảnh, không phải ý mình.",
     "confusables": [
-      "koto-ni-suru"
+      "koto-ni-suru",
+      "you-ni-naru",
+      "you-ni-suru",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "darou",
+      "hitsuyou",
+      "koto-ga-aru",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2548,7 +2679,13 @@ export const GRAMMAR: Grammar[] = [
     "note": "Sự thay đổi về năng lực hoặc thói quen theo thời gian.",
     "confusables": [
       "you-ni-suru",
-      "you-ni"
+      "you-ni",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "darou",
+      "hitsuyou",
+      "yotei",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2582,7 +2719,14 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "cố gắng (để)",
     "note": "Cố gắng duy trì một thói quen hoặc luôn để ý làm gì.",
     "confusables": [
-      "you-ni-naru"
+      "you-ni-naru",
+      "koto-ga-dekiru",
+      "hou-ga-ii",
+      "darou",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -2615,7 +2759,14 @@ export const GRAMMAR: Grammar[] = [
     "form": "V (từ điển) + ことができる",
     "meaning": "có thể (làm)",
     "note": "Khả năng hoặc sự cho phép; trang trọng hơn thể khả năng.",
-    "confusables": [],
+    "confusables": [
+      "hou-ga-ii",
+      "darou",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
+    ],
     "examples": [
       {
         "ja": "ここで写真を撮る＿＿。",
@@ -2684,7 +2835,9 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "không cần … cũng được",
     "note": "Cho phép không phải làm việc gì đó.",
     "confusables": [
-      "nakereba"
+      "nakereba",
+      "yasui",
+      "nikui"
     ],
     "examples": [
       {
@@ -2717,7 +2870,10 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "phải",
     "note": "Nghĩa vụ, bắt buộc phải làm; văn nói hay rút thành 〜なきゃ.",
     "confusables": [
-      "nakute-mo-ii"
+      "nakute-mo-ii",
+      "nakunaru",
+      "shieki",
+      "shieki-ukemi"
     ],
     "examples": [
       {
@@ -2753,7 +2909,13 @@ export const GRAMMAR: Grammar[] = [
     "note": "Người khác làm gì đó cho người nói hoặc người phía mình, kèm lòng biết ơn.",
     "confusables": [
       "te-ageru",
-      "te-morau"
+      "te-morau",
+      "te-iku",
+      "te-kuru",
+      "te-itadaku",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
     ],
     "examples": [
       {
@@ -2789,7 +2951,13 @@ export const GRAMMAR: Grammar[] = [
     "note": "Người nói hoặc phía mình làm gì đó cho người khác; nói với người trên dễ bị coi là kẻ cả.",
     "confusables": [
       "te-kureru",
-      "te-morau"
+      "te-morau",
+      "te-iku",
+      "te-kuru",
+      "te-kudasaru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
     ],
     "examples": [
       {
@@ -2825,7 +2993,13 @@ export const GRAMMAR: Grammar[] = [
     "note": "Người nói nhờ hoặc được người khác làm gì cho mình.",
     "confusables": [
       "te-kureru",
-      "te-ageru"
+      "te-ageru",
+      "te-iku",
+      "te-kuru",
+      "te-kudasaru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
     ],
     "examples": [
       {
@@ -2996,7 +3170,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "làm xong",
     "note": "Hoàn thành một hành động có độ dài nhất định.",
     "confusables": [
-      "hajimeru"
+      "hajimeru",
+      "dasu"
     ],
     "examples": [
       {
@@ -3031,7 +3206,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "tiếp tục, … mãi",
     "note": "Hành động kéo dài liên tục.",
     "confusables": [
-      "hajimeru"
+      "hajimeru",
+      "dasu"
     ],
     "examples": [
       {
@@ -3099,7 +3275,9 @@ export const GRAMMAR: Grammar[] = [
     "form": "N + しか + V (phủ định)",
     "meaning": "ngoài … ra không",
     "note": "Nhấn mạnh sự ít ỏi; luôn đi với thể phủ định.",
-    "confusables": [],
+    "confusables": [
+      "demo-rei"
+    ],
     "examples": [
       {
         "ja": "かばんにペンが一本＿＿ありません。",
@@ -3206,7 +3384,9 @@ export const GRAMMAR: Grammar[] = [
     "note": "Bị người khác bắt làm việc mình không muốn.",
     "confusables": [
       "shieki",
-      "ukemi"
+      "ukemi",
+      "ku-suru",
+      "o-suru"
     ],
     "examples": [
       {
@@ -3277,7 +3457,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "mới … không lâu",
     "note": "Người nói cảm thấy chưa bao lâu kể từ khi hành động xảy ra.",
     "confusables": [
-      "ta-tokoro"
+      "ta-tokoro",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -3312,7 +3493,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "trong lúc (một thời điểm)",
     "note": "Một việc xảy ra tại một thời điểm nằm trong khoảng thời gian nào đó.",
     "confusables": [
-      "nagara"
+      "nagara",
+      "baai"
     ],
     "examples": [
       {
@@ -3445,7 +3627,11 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "nên",
     "note": "Lời khuyên; dạng Vた nhấn mạnh hơn.",
     "confusables": [
-      "tara-dou"
+      "tara-dou",
+      "darou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -3480,7 +3666,13 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "giống như (văn nói)",
     "note": "Dạng văn nói của 〜ようだ, dùng để so sánh hoặc phỏng đoán.",
     "confusables": [
-      "you-da"
+      "you-da",
+      "rashii",
+      "hazu",
+      "tsumori",
+      "ta-tokoro",
+      "ta-bakari",
+      "tokoro-da"
     ],
     "examples": [
       {
@@ -3546,7 +3738,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "xin cho phép tôi",
     "note": "Xin phép người nghe cho mình làm việc gì.",
     "confusables": [
-      "shieki"
+      "shieki",
+      "nasai"
     ],
     "examples": [
       {
@@ -3612,7 +3805,9 @@ export const GRAMMAR: Grammar[] = [
     "form": "Vます (bỏ ます) + なさい",
     "meaning": "hãy … đi (ra lệnh)",
     "note": "Mệnh lệnh của cha mẹ, thầy cô với con cái, học sinh.",
-    "confusables": [],
+    "confusables": [
+      "ukemi"
+    ],
     "examples": [
       {
         "ja": "早く起き＿＿。",
@@ -3672,6 +3867,1326 @@ export const GRAMMAR: Grammar[] = [
     ]
   },
   {
+    "id": "te-iku",
+    "pattern": "〜ていく",
+    "level": 4,
+    "form": "Vて + いく",
+    "meaning": "… dần đi, … tiếp về sau",
+    "note": "Thay đổi hoặc hành động tiếp diễn từ bây giờ về sau, hoặc rời xa người nói.",
+    "confusables": [
+      "te-kuru",
+      "you-ni-naru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-sashiageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "これからだんだん寒くなって＿＿でしょう。",
+        "answer": "いく",
+        "pieces": [
+          "これから",
+          "だんだん",
+          "寒くなって",
+          "いくでしょう。"
+        ],
+        "vi": "Từ giờ trời chắc sẽ lạnh dần đi."
+      },
+      {
+        "ja": "結婚してもこの仕事を続けて＿＿つもりです。",
+        "answer": "いく",
+        "pieces": [
+          "結婚しても",
+          "この仕事を続けて",
+          "いく",
+          "つもりです。"
+        ],
+        "vi": "Dù kết hôn, tôi vẫn định làm tiếp công việc này."
+      }
+    ]
+  },
+  {
+    "id": "te-kuru",
+    "pattern": "〜てくる",
+    "level": 4,
+    "form": "Vて + くる",
+    "meaning": "… dần lên, … cho tới giờ",
+    "note": "Thay đổi hoặc hành động kéo dài từ trước đến bây giờ, hoặc tiến lại phía người nói.",
+    "confusables": [
+      "te-iku",
+      "hajimeru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "最近、少しずつ日本語が分かって＿＿。",
+        "answer": "きました",
+        "pieces": [
+          "最近、",
+          "少しずつ日本語が",
+          "分かって",
+          "きました。"
+        ],
+        "vi": "Dạo này tôi dần dần hiểu được tiếng Nhật."
+      },
+      {
+        "ja": "この町の人口は十年前から増えて＿＿。",
+        "answer": "きた",
+        "pieces": [
+          "この町の",
+          "人口は",
+          "十年前から増えて",
+          "きた。"
+        ],
+        "vi": "Dân số thị trấn này tăng dần từ mười năm trước đến nay."
+      }
+    ]
+  },
+  {
+    "id": "kanou",
+    "pattern": "〜られる (khả năng)",
+    "level": 4,
+    "form": "Nhóm 1: hàng え + る; nhóm 2: られる; する → できる; 来る → 来られる",
+    "meaning": "biết làm, làm nổi",
+    "note": "Thể khả năng: có năng lực hoặc điều kiện để làm. Tân ngữ thường đổi を thành が.",
+    "confusables": [
+      "koto-ga-dekiru",
+      "ukemi",
+      "sonkei-rareru",
+      "te-iku"
+    ],
+    "examples": [
+      {
+        "ja": "難しい漢字が＿＿ようになりたい。",
+        "answer": "読める",
+        "pieces": [
+          "難しい",
+          "漢字が",
+          "読めるように",
+          "なりたい。"
+        ],
+        "vi": "Tôi muốn đọc được những chữ kanji khó."
+      },
+      {
+        "ja": "明日のパーティーへ＿＿か。",
+        "answer": "来られます",
+        "pieces": [
+          "明日の",
+          "パーティーへ",
+          "来られますか。"
+        ],
+        "vi": "Bạn đến dự bữa tiệc ngày mai được không?"
+      }
+    ]
+  },
+  {
+    "id": "meirei",
+    "pattern": "Thể mệnh lệnh (行け・食べろ)",
+    "level": 4,
+    "form": "Nhóm 1: hàng え; nhóm 2: ろ; する → しろ; 来る → 来い",
+    "meaning": "làm đi! (mệnh lệnh)",
+    "note": "Ra lệnh rất mạnh, hay dùng khi khẩn cấp, cổ vũ hoặc trên biển báo. Không dùng với người trên.",
+    "confusables": [
+      "nasai",
+      "kinshi-na"
+    ],
+    "examples": [
+      {
+        "ja": "危ないから、早く外へ＿＿！",
+        "answer": "逃げろ",
+        "pieces": [
+          "危ないから、",
+          "早く外へ",
+          "逃げろ！"
+        ],
+        "vi": "Nguy hiểm lắm, chạy ra ngoài mau!"
+      },
+      {
+        "ja": "あと少しだから、最後まで＿＿！",
+        "answer": "頑張れ",
+        "pieces": [
+          "あと少しだから、",
+          "最後まで",
+          "頑張れ！"
+        ],
+        "vi": "Chỉ còn chút nữa thôi. Cố lên đến cùng nào!"
+      }
+    ]
+  },
+  {
+    "id": "kinshi-na",
+    "pattern": "〜な (cấm)",
+    "level": 4,
+    "form": "Vる + な",
+    "meaning": "cấm …, đừng có …",
+    "note": "Cấm đoán rất mạnh, hay gặp trên biển báo hoặc khi quát.",
+    "confusables": [
+      "naide-kudasai",
+      "meirei",
+      "te-wa-ikenai"
+    ],
+    "examples": [
+      {
+        "ja": "危ないから、その機械に＿＿！",
+        "answer": "触るな",
+        "pieces": [
+          "危ないから、",
+          "その機械に",
+          "触るな！"
+        ],
+        "vi": "Nguy hiểm! Đừng có đụng vào cái máy đó!"
+      },
+      {
+        "ja": "「ここに車を＿＿」と書いてある。",
+        "answer": "止めるな",
+        "pieces": [
+          "「ここに",
+          "車を",
+          "止めるな」と",
+          "書いてある。"
+        ],
+        "vi": "Có ghi \"Cấm đỗ xe ở đây\"."
+      }
+    ]
+  },
+  {
+    "id": "te-itadaku",
+    "pattern": "〜ていただく",
+    "level": 4,
+    "form": "Vて + いただく",
+    "meaning": "được (người trên) làm giúp",
+    "note": "Dạng khiêm nhường của 〜てもらう, dùng khi người giúp mình là người trên.",
+    "confusables": [
+      "te-morau",
+      "te-kudasaru",
+      "te-sashiageru",
+      "te-ageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "私は先生に作文を直して＿＿。",
+        "answer": "いただきました",
+        "pieces": [
+          "私は",
+          "先生に",
+          "作文を直して",
+          "いただきました。"
+        ],
+        "vi": "Em được thầy sửa bài văn giúp."
+      },
+      {
+        "ja": "私は部長に駅まで送って＿＿。",
+        "answer": "いただいた",
+        "pieces": [
+          "私は",
+          "部長に",
+          "駅まで送って",
+          "いただいた。"
+        ],
+        "vi": "Tôi được trưởng phòng đưa ra tận ga."
+      }
+    ]
+  },
+  {
+    "id": "te-kudasaru",
+    "pattern": "〜てくださる",
+    "level": 4,
+    "form": "Vて + くださる",
+    "meaning": "(người trên) làm cho mình",
+    "note": "Dạng tôn kính của 〜てくれる. Chủ ngữ là người trên đã giúp mình.",
+    "confusables": [
+      "te-kureru",
+      "te-itadaku",
+      "te-sashiageru",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "日本語の先生が私に辞書を貸して＿＿。",
+        "answer": "くださいました",
+        "pieces": [
+          "日本語の",
+          "先生が私に",
+          "辞書を貸して",
+          "くださいました。"
+        ],
+        "vi": "Thầy dạy tiếng Nhật đã cho em mượn từ điển."
+      },
+      {
+        "ja": "社長の奥様が私を駅まで送って＿＿。",
+        "answer": "くださった",
+        "pieces": [
+          "社長の",
+          "奥様が私を",
+          "駅まで送って",
+          "くださった。"
+        ],
+        "vi": "Phu nhân giám đốc đã đưa tôi ra tận ga."
+      }
+    ]
+  },
+  {
+    "id": "te-sashiageru",
+    "pattern": "〜てさしあげる",
+    "level": 4,
+    "form": "Vて + さしあげる",
+    "meaning": "làm giúp (người trên)",
+    "note": "Dạng khiêm nhường của 〜てあげる. Tránh nói thẳng với người trên vì nghe như kể công.",
+    "confusables": [
+      "te-ageru",
+      "te-itadaku",
+      "te-kudasaru",
+      "te-kuru",
+      "te-kureru",
+      "te-morau",
+      "te-mo-kamawanai",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "私はお年寄りの荷物を駅まで運んで＿＿。",
+        "answer": "さしあげました",
+        "pieces": [
+          "私は",
+          "お年寄りの",
+          "荷物を",
+          "駅まで運んで",
+          "さしあげました。"
+        ],
+        "vi": "Tôi đã mang hành lý ra ga giúp một cụ già."
+      },
+      {
+        "ja": "道に迷ったお客様を駅まで案内して＿＿。",
+        "answer": "さしあげた",
+        "pieces": [
+          "道に迷った",
+          "お客様を",
+          "駅まで案内して",
+          "さしあげた。"
+        ],
+        "vi": "Tôi đã dẫn vị khách bị lạc ra tận ga."
+      }
+    ]
+  },
+  {
+    "id": "o-ni-naru",
+    "pattern": "お〜になる",
+    "level": 4,
+    "form": "お + Vます (bỏ ます) + になる",
+    "meaning": "(kính ngữ) người trên làm gì",
+    "note": "Tôn kính hành động của người trên. Không dùng cho bản thân.",
+    "confusables": [
+      "o-suru",
+      "sonkei-rareru",
+      "te-itadaku",
+      "te-kudasaru"
+    ],
+    "examples": [
+      {
+        "ja": "社長はもうお帰り＿＿。",
+        "answer": "になりました",
+        "pieces": [
+          "社長は",
+          "もうお帰り",
+          "になりました。"
+        ],
+        "vi": "Giám đốc đã về rồi ạ."
+      },
+      {
+        "ja": "この本をお読み＿＿か。",
+        "answer": "になりました",
+        "pieces": [
+          "この本を",
+          "お読み",
+          "になりましたか。"
+        ],
+        "vi": "Ngài đã đọc cuốn sách này chưa ạ?"
+      }
+    ]
+  },
+  {
+    "id": "o-suru",
+    "pattern": "お〜する",
+    "level": 4,
+    "form": "お + Vます (bỏ ます) + する; ご + N + する",
+    "meaning": "(khiêm nhường) để tôi làm giúp",
+    "note": "Hạ mình khi làm gì đó cho người trên hoặc cho khách.",
+    "confusables": [
+      "o-ni-naru",
+      "mashou-ka",
+      "ku-suru",
+      "te-itadaku",
+      "te-kudasaru"
+    ],
+    "examples": [
+      {
+        "ja": "その重い荷物をお持ち＿＿。",
+        "answer": "します",
+        "pieces": [
+          "その",
+          "重い荷物を",
+          "お持ち",
+          "します。"
+        ],
+        "vi": "Để tôi xách giúp hành lý nặng đó ạ."
+      },
+      {
+        "ja": "明日の会議の時間をお知らせ＿＿。",
+        "answer": "します",
+        "pieces": [
+          "明日の会議の",
+          "時間を",
+          "お知らせ",
+          "します。"
+        ],
+        "vi": "Tôi xin báo giờ họp ngày mai ạ."
+      }
+    ]
+  },
+  {
+    "id": "sonkei-rareru",
+    "pattern": "〜られる (tôn kính)",
+    "level": 4,
+    "form": "Giống thể bị động: V(ら)れる",
+    "meaning": "(tôn kính) người trên làm, nhẹ hơn お〜になる",
+    "note": "Hình thức giống bị động nhưng để tỏ ý tôn trọng, hay dùng ở công ty.",
+    "confusables": [
+      "ukemi",
+      "o-ni-naru",
+      "kanou",
+      "te-iku",
+      "te-kuru"
+    ],
+    "examples": [
+      {
+        "ja": "先生はいつ国へ＿＿か。",
+        "answer": "帰られます",
+        "pieces": [
+          "先生は",
+          "いつ国へ",
+          "帰られますか。"
+        ],
+        "vi": "Khi nào thầy về nước ạ?"
+      },
+      {
+        "ja": "社長は昨日アメリカへ＿＿。",
+        "answer": "出発されました",
+        "pieces": [
+          "社長は昨日",
+          "アメリカへ",
+          "出発されました。"
+        ],
+        "vi": "Hôm qua giám đốc đã lên đường sang Mỹ."
+      }
+    ]
+  },
+  {
+    "id": "darou",
+    "pattern": "〜だろう",
+    "level": 4,
+    "form": "Thể thường + だろう (Na/N bỏ だ)",
+    "meaning": "có lẽ sẽ (thể thường)",
+    "note": "Dạng thường của 〜でしょう, nêu phỏng đoán của người nói.",
+    "confusables": [
+      "deshou",
+      "kamoshirenai",
+      "hazu",
+      "rashii",
+      "mitai",
+      "you-da",
+      "sou-denbun",
+      "you-to-omou",
+      "hazu-ga-nai",
+      "hitsuyou",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
+    ],
+    "examples": [
+      {
+        "ja": "この雨は明日の朝には止む＿＿。",
+        "answer": "だろう",
+        "pieces": [
+          "この雨は",
+          "明日の朝には止む",
+          "だろう。"
+        ],
+        "vi": "Mưa này chắc sáng mai sẽ tạnh."
+      },
+      {
+        "ja": "彼ならきっと合格する＿＿。",
+        "answer": "だろう",
+        "pieces": [
+          "彼なら",
+          "きっと合格する",
+          "だろう。"
+        ],
+        "vi": "Cậu ấy thì chắc là sẽ đỗ thôi."
+      }
+    ]
+  },
+  {
+    "id": "made-ni",
+    "pattern": "〜までに",
+    "level": 4,
+    "form": "N / Vる + までに",
+    "meaning": "trước (hạn chót), chậm nhất là",
+    "note": "Hạn cuối phải xong một việc. Khác 〜まで, là làm liên tục đến lúc đó.",
+    "confusables": [
+      "mae-ni",
+      "kara-made",
+      "nara",
+      "node",
+      "baai",
+      "shi",
+      "aida-ni"
+    ],
+    "examples": [
+      {
+        "ja": "この宿題は金曜日＿＿出してください。",
+        "answer": "までに",
+        "pieces": [
+          "この宿題は",
+          "金曜日",
+          "までに出してください。"
+        ],
+        "vi": "Bài tập này nộp chậm nhất là thứ Sáu."
+      },
+      {
+        "ja": "父が帰ってくる＿＿部屋を片付けよう。",
+        "answer": "までに",
+        "pieces": [
+          "父が",
+          "帰ってくる",
+          "までに",
+          "部屋を片付けよう。"
+        ],
+        "vi": "Mình dọn phòng cho xong trước khi bố về nào."
+      }
+    ]
+  },
+  {
+    "id": "baai",
+    "pattern": "〜場合は",
+    "level": 4,
+    "form": "Vる・Vた・Vない / Aい / Naな / Nの + 場合は",
+    "meaning": "trong trường hợp",
+    "note": "Nêu một tình huống có thể xảy ra, hay gặp trong thông báo, hướng dẫn.",
+    "confusables": [
+      "toki",
+      "tara",
+      "nara",
+      "aida",
+      "tame-ni",
+      "node"
+    ],
+    "examples": [
+      {
+        "ja": "雨の＿＿、試合を中止します。",
+        "answer": "場合は",
+        "pieces": [
+          "雨の",
+          "場合は、",
+          "試合を中止します。"
+        ],
+        "vi": "Trong trường hợp trời mưa thì trận đấu sẽ bị hủy."
+      },
+      {
+        "ja": "電車に遅れた＿＿、すぐ連絡してください。",
+        "answer": "場合は",
+        "pieces": [
+          "電車に",
+          "遅れた",
+          "場合は、",
+          "すぐ",
+          "連絡してください。"
+        ],
+        "vi": "Trường hợp lỡ tàu thì hãy liên lạc ngay."
+      }
+    ]
+  },
+  {
+    "id": "te-mo-kamawanai",
+    "pattern": "〜てもかまわない",
+    "level": 4,
+    "form": "Vて・Aくて・Na/Nで + もかまわない",
+    "meaning": "… cũng không sao",
+    "note": "Cho phép hoặc nói rằng mình không ngại. Trang trọng hơn 〜てもいい.",
+    "confusables": [
+      "te-mo-ii",
+      "nakute-mo-ii",
+      "te-yokatta",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "いつ遊びに来て＿＿。",
+        "answer": "もかまいません",
+        "pieces": [
+          "いつ",
+          "遊びに来て",
+          "もかまいません。"
+        ],
+        "vi": "Bạn đến chơi lúc nào cũng không sao."
+      },
+      {
+        "ja": "駅から少し遠くて＿＿。",
+        "answer": "もかまわない",
+        "pieces": [
+          "駅から",
+          "少し遠くて",
+          "もかまわない。"
+        ],
+        "vi": "Hơi xa ga cũng không sao."
+      }
+    ]
+  },
+  {
+    "id": "ga-suru",
+    "pattern": "〜がする",
+    "level": 4,
+    "form": "N (音・声・におい・味・気) + がする",
+    "meaning": "có (mùi / tiếng / cảm giác)",
+    "note": "Dùng khi giác quan nhận thấy mùi, tiếng, vị hoặc cảm giác.",
+    "confusables": [],
+    "examples": [
+      {
+        "ja": "台所からいいにおい＿＿。",
+        "answer": "がします",
+        "pieces": [
+          "台所から",
+          "いい",
+          "におい",
+          "がします。"
+        ],
+        "vi": "Từ bếp có mùi thơm bay ra."
+      },
+      {
+        "ja": "隣の部屋で変な音＿＿。",
+        "answer": "がした",
+        "pieces": [
+          "隣の部屋で",
+          "変な音",
+          "がした。"
+        ],
+        "vi": "Phòng bên có tiếng động lạ."
+      }
+    ]
+  },
+  {
+    "id": "dasu",
+    "pattern": "〜だす",
+    "level": 4,
+    "form": "Vます (bỏ ます) + だす",
+    "meaning": "đột nhiên bắt đầu, òa lên",
+    "note": "Nhấn mạnh sự bắt đầu bất ngờ, ngoài ý muốn. Không dùng cho ý định của mình.",
+    "confusables": [
+      "hajimeru"
+    ],
+    "examples": [
+      {
+        "ja": "赤ちゃんが急に泣き＿＿。",
+        "answer": "だした",
+        "pieces": [
+          "赤ちゃんが",
+          "急に泣き",
+          "だした。"
+        ],
+        "vi": "Em bé đột nhiên òa khóc."
+      },
+      {
+        "ja": "空が暗くなって、突然雨が降り＿＿。",
+        "answer": "だした",
+        "pieces": [
+          "空が",
+          "暗くなって、",
+          "突然雨が降り",
+          "だした。"
+        ],
+        "vi": "Trời tối sầm rồi đột nhiên đổ mưa."
+      }
+    ]
+  },
+  {
+    "id": "no-wa",
+    "pattern": "〜のは",
+    "level": 4,
+    "form": "Thể thường (Na/N + な) + のは",
+    "meaning": "việc … thì, chuyện … thì",
+    "note": "Biến cả câu thành danh từ để làm chủ đề.",
+    "confusables": [],
+    "examples": [
+      {
+        "ja": "一人で海外を旅行する＿＿初めてだ。",
+        "answer": "のは",
+        "pieces": [
+          "一人で",
+          "海外を旅行する",
+          "のは",
+          "初めてだ。"
+        ],
+        "vi": "Đây là lần đầu tôi đi du lịch nước ngoài một mình."
+      },
+      {
+        "ja": "うそをつく＿＿悪いことだ。",
+        "answer": "のは",
+        "pieces": [
+          "うそを",
+          "つく",
+          "のは",
+          "悪いことだ。"
+        ],
+        "vi": "Nói dối là chuyện không tốt."
+      }
+    ]
+  },
+  {
+    "id": "ba-ii",
+    "pattern": "〜ばいい",
+    "level": 4,
+    "form": "Vば + いい",
+    "meaning": "chỉ việc … là được, nên làm thế nào",
+    "note": "Hỏi hoặc chỉ cách làm phù hợp.",
+    "confusables": [
+      "tara-dou",
+      "ba-yokatta",
+      "hou-ga-ii"
+    ],
+    "examples": [
+      {
+        "ja": "駅へはどう行け＿＿ですか。",
+        "answer": "ばいい",
+        "pieces": [
+          "駅へは",
+          "どう",
+          "行け",
+          "ばいいですか。"
+        ],
+        "vi": "Muốn ra ga thì đi thế nào ạ?"
+      },
+      {
+        "ja": "分からない時は、先生に聞け＿＿。",
+        "answer": "ばいい",
+        "pieces": [
+          "分からない時は、",
+          "先生に",
+          "聞け",
+          "ばいい。"
+        ],
+        "vi": "Lúc không hiểu thì cứ hỏi thầy cô là được."
+      }
+    ]
+  },
+  {
+    "id": "te-yokatta",
+    "pattern": "〜てよかった",
+    "level": 4,
+    "form": "Vて + よかった; Vなくて + よかった",
+    "meaning": "may mà, mừng vì đã",
+    "note": "Vui hoặc nhẹ nhõm vì chuyện đã xảy ra. Khác 〜ばよかった là tiếc vì đã không làm.",
+    "confusables": [
+      "ba-yokatta",
+      "te-mo-kamawanai",
+      "te-iru-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "試験に合格できて＿＿ね。",
+        "answer": "よかった",
+        "pieces": [
+          "試験に",
+          "合格できて",
+          "よかったね。"
+        ],
+        "vi": "Mừng vì bạn đã thi đỗ nhé."
+      },
+      {
+        "ja": "事故でけがをしなくて＿＿ですね。",
+        "answer": "よかった",
+        "pieces": [
+          "事故で",
+          "けがをしなくて",
+          "よかったですね。"
+        ],
+        "vi": "May mà bạn không bị thương trong vụ tai nạn nhỉ."
+      }
+    ]
+  },
+  {
+    "id": "ku-suru",
+    "pattern": "〜くする・〜にする",
+    "level": 4,
+    "form": "Aく / Naに / Nに + する",
+    "meaning": "làm cho … hơn, biến thành",
+    "note": "Chủ động làm thay đổi trạng thái. 〜くなる・〜になる là tự thay đổi.",
+    "confusables": [
+      "ni-naru",
+      "ni-suru",
+      "o-suru",
+      "sasete-kudasai",
+      "shieki"
+    ],
+    "examples": [
+      {
+        "ja": "音楽の音を少し小さく＿＿。",
+        "answer": "してください",
+        "pieces": [
+          "音楽の",
+          "音を",
+          "少し小さく",
+          "してください。"
+        ],
+        "vi": "Hãy vặn nhỏ nhạc xuống một chút."
+      },
+      {
+        "ja": "髪を切って、もっと短く＿＿。",
+        "answer": "したい",
+        "pieces": [
+          "髪を",
+          "切って、",
+          "もっと短く",
+          "したい。"
+        ],
+        "vi": "Tôi muốn cắt tóc cho ngắn hơn nữa."
+      }
+    ]
+  },
+  {
+    "id": "bakari",
+    "pattern": "〜ばかり",
+    "level": 4,
+    "form": "N + ばかり",
+    "meaning": "toàn là, suốt ngày chỉ",
+    "note": "Chỉ một thứ lặp lại nhiều, thường có ý chê. だけ thì trung tính.",
+    "confusables": [
+      "dake",
+      "bakari-shite",
+      "shika-nai",
+      "ta-bakari",
+      "mitai"
+    ],
+    "examples": [
+      {
+        "ja": "弟は野菜を食べないで、肉＿＿食べている。",
+        "answer": "ばかり",
+        "pieces": [
+          "弟は",
+          "野菜を",
+          "食べないで、",
+          "肉",
+          "ばかり食べている。"
+        ],
+        "vi": "Em trai tôi không ăn rau, toàn ăn thịt."
+      },
+      {
+        "ja": "このクラスは女の子＿＿だ。",
+        "answer": "ばかり",
+        "pieces": [
+          "このクラスは",
+          "女の子",
+          "ばかりだ。"
+        ],
+        "vi": "Lớp này toàn là con gái."
+      }
+    ]
+  },
+  {
+    "id": "aida",
+    "pattern": "〜間 (suốt)",
+    "level": 4,
+    "form": "Vている・Vる / Nの + 間",
+    "meaning": "suốt lúc, trong suốt",
+    "note": "Hành động kéo dài cả khoảng thời gian đó. 〜間に là một việc xảy ra ở một lúc nào đó.",
+    "confusables": [
+      "aida-ni",
+      "uchi-ni",
+      "nagara",
+      "noni",
+      "node"
+    ],
+    "examples": [
+      {
+        "ja": "夏休みの＿＿、ずっと祖母の家にいた。",
+        "answer": "間",
+        "pieces": [
+          "夏休みの",
+          "間、",
+          "ずっと祖母の家に",
+          "いた。"
+        ],
+        "vi": "Suốt kỳ nghỉ hè tôi ở nhà bà."
+      },
+      {
+        "ja": "母が料理をしている＿＿、私はずっとテレビを見ていた。",
+        "answer": "間",
+        "pieces": [
+          "母が",
+          "料理をしている",
+          "間、",
+          "私はずっとテレビを見ていた。"
+        ],
+        "vi": "Trong suốt lúc mẹ nấu ăn, tôi cứ ngồi xem tivi."
+      }
+    ]
+  },
+  {
+    "id": "hitsuyou",
+    "pattern": "〜必要がある",
+    "level": 4,
+    "form": "Vる / Nの + 必要がある",
+    "meaning": "cần phải (có sự cần thiết)",
+    "note": "Nói khách quan rằng việc đó cần thiết. Phủ định: 〜必要はない.",
+    "confusables": [
+      "nakereba",
+      "hou-ga-ii",
+      "koto-ga-aru",
+      "yotei",
+      "tokoro-da"
+    ],
+    "examples": [
+      {
+        "ja": "海外へ行くには、パスポートを取る＿＿。",
+        "answer": "必要がある",
+        "pieces": [
+          "海外へ",
+          "行くには、",
+          "パスポートを",
+          "取る",
+          "必要がある。"
+        ],
+        "vi": "Muốn ra nước ngoài thì cần phải làm hộ chiếu."
+      },
+      {
+        "ja": "試合に勝つには、もっと練習する＿＿。",
+        "answer": "必要がある",
+        "pieces": [
+          "試合に",
+          "勝つには、",
+          "もっと練習する",
+          "必要がある。"
+        ],
+        "vi": "Muốn thắng trận thì cần phải tập luyện nhiều hơn."
+      }
+    ]
+  },
+  {
+    "id": "koto-ga-aru",
+    "pattern": "〜ことがある (có khi)",
+    "level": 4,
+    "form": "Vる / Vない + ことがある",
+    "meaning": "có khi, thỉnh thoảng cũng",
+    "note": "Việc đôi lúc xảy ra. Vた + ことがある lại là \"đã từng\".",
+    "confusables": [
+      "ta-koto-ga-aru",
+      "you-ni-naru",
+      "yotei",
+      "tokoro-da"
+    ],
+    "examples": [
+      {
+        "ja": "私はたまに人の名前を思い出せない＿＿。",
+        "answer": "ことがある",
+        "pieces": [
+          "私は",
+          "たまに人の名前を",
+          "思い出せない",
+          "ことがある。"
+        ],
+        "vi": "Có khi tôi không nhớ ra nổi tên người khác."
+      },
+      {
+        "ja": "私は時々電車で寝てしまう＿＿。",
+        "answer": "ことがある",
+        "pieces": [
+          "私は",
+          "時々電車で",
+          "寝てしまう",
+          "ことがある。"
+        ],
+        "vi": "Thỉnh thoảng tôi cũng ngủ quên trên tàu."
+      }
+    ]
+  },
+  {
+    "id": "tokoro-da",
+    "pattern": "〜ところだ (sắp)",
+    "level": 4,
+    "form": "Vる + ところだ",
+    "meaning": "sắp (làm) ngay đây",
+    "note": "Ngay trước khi bắt đầu, thường đi với これから, 今から.",
+    "confusables": [
+      "ta-tokoro",
+      "te-iru-tokoro",
+      "you-to-suru",
+      "yotei"
+    ],
+    "examples": [
+      {
+        "ja": "私はちょうどこれから昼ご飯を食べる＿＿。",
+        "answer": "ところです",
+        "pieces": [
+          "私はちょうど",
+          "これから昼ご飯を",
+          "食べる",
+          "ところです。"
+        ],
+        "vi": "Tôi đang chuẩn bị ăn trưa đây."
+      },
+      {
+        "ja": "私もちょうど今家を出る＿＿。",
+        "answer": "ところだ",
+        "pieces": [
+          "私もちょうど今",
+          "家を",
+          "出る",
+          "ところだ。"
+        ],
+        "vi": "Tôi cũng sắp ra khỏi nhà ngay đây."
+      }
+    ]
+  },
+  {
+    "id": "te-iru-tokoro",
+    "pattern": "〜ているところだ",
+    "level": 4,
+    "form": "Vて + いるところだ",
+    "meaning": "đúng lúc đang, đang dở tay",
+    "note": "Nhấn mạnh việc đang diễn ra ngay lúc nói.",
+    "confusables": [
+      "te-iru",
+      "tokoro-da",
+      "ta-tokoro"
+    ],
+    "examples": [
+      {
+        "ja": "会議の資料はまだ作って＿＿。",
+        "answer": "いるところです",
+        "pieces": [
+          "会議の",
+          "資料は",
+          "まだ作って",
+          "いるところです。"
+        ],
+        "vi": "Tài liệu họp thì tôi vẫn đang làm dở ạ."
+      },
+      {
+        "ja": "事故の原因は、まだ調べて＿＿。",
+        "answer": "いるところだ",
+        "pieces": [
+          "事故の",
+          "原因は、",
+          "まだ調べて",
+          "いるところだ。"
+        ],
+        "vi": "Nguyên nhân tai nạn vẫn đang được điều tra."
+      }
+    ]
+  },
+  {
+    "id": "yotei",
+    "pattern": "〜予定だ",
+    "level": 4,
+    "form": "Vる / Nの + 予定だ",
+    "meaning": "dự kiến, theo lịch thì",
+    "note": "Kế hoạch đã được quyết định cụ thể.",
+    "confusables": [
+      "tsumori",
+      "koto-ni-naru",
+      "hazu",
+      "you-da"
+    ],
+    "examples": [
+      {
+        "ja": "飛行機は午前九時到着の＿＿。",
+        "answer": "予定です",
+        "pieces": [
+          "飛行機は",
+          "午前九時",
+          "到着の",
+          "予定です。"
+        ],
+        "vi": "Máy bay dự kiến đến lúc 9 giờ sáng."
+      },
+      {
+        "ja": "会議は午後三時からの＿＿。",
+        "answer": "予定だ",
+        "pieces": [
+          "会議は",
+          "午後",
+          "三時からの",
+          "予定だ。"
+        ],
+        "vi": "Theo lịch thì cuộc họp bắt đầu lúc 3 giờ chiều."
+      }
+    ]
+  },
+  {
+    "id": "sa",
+    "pattern": "〜さ",
+    "level": 4,
+    "form": "Aい (bỏ い) / Na + さ",
+    "meaning": "độ …, sự … (danh từ hóa tính từ)",
+    "note": "Biến tính từ thành danh từ chỉ mức độ.",
+    "confusables": [],
+    "examples": [
+      {
+        "ja": "富士山の高＿＿は何メートルですか。",
+        "answer": "さ",
+        "pieces": [
+          "富士山の",
+          "高",
+          "さは",
+          "何メートルですか。"
+        ],
+        "vi": "Núi Phú Sĩ cao bao nhiêu mét?"
+      },
+      {
+        "ja": "この箱の重＿＿を量ってください。",
+        "answer": "さ",
+        "pieces": [
+          "この",
+          "箱の",
+          "重",
+          "さを",
+          "量ってください。"
+        ],
+        "vi": "Hãy cân xem hộp này nặng bao nhiêu."
+      }
+    ]
+  },
+  {
+    "id": "nakute",
+    "pattern": "〜なくて (lý do)",
+    "level": 4,
+    "form": "Vない (bỏ い) + くて; Aくなくて; Na/Nじゃなくて",
+    "meaning": "vì không … nên",
+    "note": "Nguyên nhân dẫn đến cảm xúc hoặc kết quả ở vế sau. Khác 〜ないで là \"mà không làm\".",
+    "confusables": [
+      "naide",
+      "node"
+    ],
+    "examples": [
+      {
+        "ja": "昨日は宿題が終わら＿＿、困りました。",
+        "answer": "なくて",
+        "pieces": [
+          "昨日は",
+          "宿題が",
+          "終わら",
+          "なくて、",
+          "困りました。"
+        ],
+        "vi": "Hôm qua tôi khổ sở vì không làm xong bài tập."
+      },
+      {
+        "ja": "日本語が分から＿＿、一人で泣いた。",
+        "answer": "なくて",
+        "pieces": [
+          "日本語が",
+          "分から",
+          "なくて、",
+          "一人で泣いた。"
+        ],
+        "vi": "Vì không hiểu tiếng Nhật, tôi đã khóc một mình."
+      }
+    ]
+  },
+  {
+    "id": "you-na",
+    "pattern": "〜ような・〜ように (ví von)",
+    "level": 4,
+    "form": "N + の + ような + N / ように + V・A",
+    "meaning": "cứ như là, tựa như",
+    "note": "So sánh một thứ với thứ khác giống nó.",
+    "confusables": [
+      "you-da",
+      "mitai",
+      "rashii-seishitsu",
+      "tame-ni",
+      "you-ni"
+    ],
+    "examples": [
+      {
+        "ja": "まるで夢の＿＿話ですね。",
+        "answer": "ような",
+        "pieces": [
+          "まるで",
+          "夢の",
+          "ような",
+          "話ですね。"
+        ],
+        "vi": "Chuyện cứ như là mơ ấy nhỉ."
+      },
+      {
+        "ja": "彼は子供の＿＿大きな声で笑った。",
+        "answer": "ように",
+        "pieces": [
+          "彼は",
+          "子供の",
+          "ように",
+          "大きな声で笑った。"
+        ],
+        "vi": "Anh ấy cười to như một đứa trẻ."
+      }
+    ]
+  },
+  {
+    "id": "gimon-ka",
+    "pattern": "(từ để hỏi) 〜か",
+    "level": 4,
+    "form": "Từ để hỏi + thể thường (Na/N bỏ だ) + か",
+    "meaning": "(từ để hỏi) … lồng trong câu",
+    "note": "Đưa câu hỏi có từ để hỏi vào giữa câu khác.",
+    "confusables": [
+      "ka-dou-ka"
+    ],
+    "examples": [
+      {
+        "ja": "会議が何時に始まる＿＿教えてください。",
+        "answer": "か",
+        "pieces": [
+          "会議が何時に",
+          "始まる",
+          "か",
+          "教えてください。"
+        ],
+        "vi": "Hãy cho tôi biết mấy giờ cuộc họp bắt đầu."
+      },
+      {
+        "ja": "彼がどこに住んでいる＿＿知りません。",
+        "answer": "か",
+        "pieces": [
+          "彼がどこに",
+          "住んでいる",
+          "か",
+          "知りません。"
+        ],
+        "vi": "Tôi không biết anh ấy sống ở đâu."
+      }
+    ]
+  },
+  {
+    "id": "mo-suuryou",
+    "pattern": "〜も (số lượng)",
+    "level": 4,
+    "form": "Số từ + も",
+    "meaning": "những, tới tận (nhiều quá)",
+    "note": "Nhấn mạnh con số nhiều hơn mình nghĩ.",
+    "confusables": [
+      "mo",
+      "shika-nai",
+      "te-mo"
+    ],
+    "examples": [
+      {
+        "ja": "昨日は十時間＿＿寝てしまった。",
+        "answer": "も",
+        "pieces": [
+          "昨日は",
+          "十時間",
+          "も",
+          "寝てしまった。"
+        ],
+        "vi": "Hôm qua tôi ngủ tới mười tiếng."
+      },
+      {
+        "ja": "駅前で友達を二時間＿＿待った。",
+        "answer": "も",
+        "pieces": [
+          "駅前で友達を",
+          "二時間",
+          "も待った。"
+        ],
+        "vi": "Tôi đợi bạn trước ga những hai tiếng."
+      }
+    ]
+  },
+  {
+    "id": "demo-rei",
+    "pattern": "〜でも (gợi ý)",
+    "level": 4,
+    "form": "N + でも",
+    "meaning": "… hay gì đó",
+    "note": "Nêu một ví dụ nhẹ nhàng khi mời, rủ.",
+    "confusables": [
+      "toka",
+      "te-mo",
+      "mo-suuryou"
+    ],
+    "examples": [
+      {
+        "ja": "疲れたから、お茶＿＿飲みませんか。",
+        "answer": "でも",
+        "pieces": [
+          "疲れたから、",
+          "お茶",
+          "でも",
+          "飲みませんか。"
+        ],
+        "vi": "Mệt rồi, mình uống trà hay gì đó nhé?"
+      },
+      {
+        "ja": "暇な時は、散歩＿＿したらどうですか。",
+        "answer": "でも",
+        "pieces": [
+          "暇な時は、",
+          "散歩",
+          "でも",
+          "したらどうですか。"
+        ],
+        "vi": "Lúc rảnh, bạn thử đi dạo hay làm gì đó xem?"
+      }
+    ]
+  },
+  {
+    "id": "nakunaru",
+    "pattern": "〜なくなる",
+    "level": 4,
+    "form": "Vない (bỏ い) + くなる",
+    "meaning": "không còn … nữa",
+    "note": "Trước đây có, bây giờ thì không.",
+    "confusables": [
+      "you-ni-naru"
+    ],
+    "examples": [
+      {
+        "ja": "足が痛くて、もう歩け＿＿。",
+        "answer": "なくなった",
+        "pieces": [
+          "足が",
+          "痛くて、",
+          "もう歩け",
+          "なくなった。"
+        ],
+        "vi": "Chân đau quá, tôi không đi nổi nữa."
+      },
+      {
+        "ja": "子供が生まれてから、映画を見に行か＿＿。",
+        "answer": "なくなった",
+        "pieces": [
+          "子供が",
+          "生まれてから、",
+          "映画を見に行か",
+          "なくなった。"
+        ],
+        "vi": "Từ khi có con, tôi không còn đi xem phim nữa."
+      }
+    ]
+  },
+  {
     "id": "bakari-shite",
     "pattern": "〜てばかりいる",
     "level": 3,
@@ -3714,7 +5229,12 @@ export const GRAMMAR: Grammar[] = [
     "note": "Kết luận tất yếu khi đã biết lý do.",
     "confusables": [
       "wake-dewanai",
-      "hazu"
+      "hazu",
+      "ni-chigainai",
+      "mono-ka",
+      "beki",
+      "koto-da",
+      "osore-ga-aru"
     ],
     "examples": [
       {
@@ -3749,7 +5269,13 @@ export const GRAMMAR: Grammar[] = [
     "note": "Phủ định một phần, tránh khẳng định tuyệt đối.",
     "confusables": [
       "wake-da",
-      "to-wa-kagiranai"
+      "to-wa-kagiranai",
+      "mono-ka",
+      "ni-kimatte-iru",
+      "to-iu-koto-da",
+      "ni-chigainai",
+      "osore-ga-aru",
+      "koto-ni-natte-iru"
     ],
     "examples": [
       {
@@ -3782,7 +5308,14 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "làm gì có chuyện",
     "note": "Phủ định mạnh; người nói cho là hoàn toàn không thể.",
     "confusables": [
-      "hazu-ga-nai"
+      "hazu-ga-nai",
+      "ni-chigainai",
+      "ni-kimatte-iru",
+      "to-iu-koto-da",
+      "shika-nai-n3",
+      "osore-ga-aru",
+      "beki",
+      "koto-ni-natte-iru"
     ],
     "examples": [
       {
@@ -3817,7 +5350,10 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "tùy theo, do (ai)",
     "note": "Tùy vào N mà khác nhau; hoặc chỉ người thực hiện trong câu bị động.",
     "confusables": [
-      "ni-yoru-to"
+      "ni-yoru-to",
+      "ni-oite",
+      "ni-kawatte",
+      "wo-chuushin-ni"
     ],
     "examples": [
       {
@@ -3923,7 +5459,10 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "trong khi còn",
     "note": "Làm khi trạng thái còn kéo dài, trước khi nó thay đổi.",
     "confusables": [
-      "aida-ni"
+      "aida-ni",
+      "mama",
+      "tabi-ni",
+      "ni-shitagatte"
     ],
     "examples": [
       {
@@ -3956,7 +5495,11 @@ export const GRAMMAR: Grammar[] = [
     "form": "Vた / V (từ điển) / Nの + とおりに",
     "meaning": "đúng như, theo như",
     "note": "Làm theo đúng như đã nghe, đã thấy hoặc được chỉ.",
-    "confusables": [],
+    "confusables": [
+      "ta-tokoro-n3",
+      "mama",
+      "okage-de"
+    ],
     "examples": [
       {
         "ja": "先生が言った＿＿、書いてください。",
@@ -3991,7 +5534,12 @@ export const GRAMMAR: Grammar[] = [
     "confusables": [
       "node",
       "okage-de",
-      "sei-de"
+      "sei-de",
+      "saichuu-ni",
+      "tabi-ni",
+      "kekka",
+      "kawari-ni",
+      "ni-shitagatte"
     ],
     "examples": [
       {
@@ -4060,7 +5608,10 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "về (vấn đề)",
     "note": "Đối tượng của việc nói, nghĩ hoặc tìm hiểu.",
     "confusables": [
-      "ni-taishite"
+      "ni-taishite",
+      "wo-moto-ni",
+      "wo-tooshite",
+      "wo-chuushin-ni"
     ],
     "examples": [
       {
@@ -4095,7 +5646,9 @@ export const GRAMMAR: Grammar[] = [
     "note": "Đối tượng mà hành động hay thái độ hướng tới; cũng dùng để so sánh tương phản.",
     "confusables": [
       "ni-tsuite",
-      "ni-totte"
+      "ni-totte",
+      "ni-kawatte",
+      "ni-kurabete"
     ],
     "examples": [
       {
@@ -4130,7 +5683,9 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "với (ai) mà nói",
     "note": "Đánh giá từ góc nhìn, lập trường của ai đó.",
     "confusables": [
-      "ni-taishite"
+      "ni-taishite",
+      "to-shite",
+      "ni-shite-wa"
     ],
     "examples": [
       {
@@ -4164,7 +5719,9 @@ export const GRAMMAR: Grammar[] = [
     "form": "N + として",
     "meaning": "với tư cách là",
     "note": "Tư cách, vai trò hoặc lập trường.",
-    "confusables": [],
+    "confusables": [
+      "wo-tooshite"
+    ],
     "examples": [
       {
         "ja": "彼は通訳＿＿働いています。",
@@ -4199,7 +5756,12 @@ export const GRAMMAR: Grammar[] = [
     "note": "So sánh với một mốc nào đó.",
     "confusables": [
       "yori-hou",
-      "ni-shite-wa"
+      "ni-shite-wa",
+      "kara-miru-to",
+      "ni-kuwaete",
+      "wa-mochiron",
+      "to-ieba",
+      "ni-oite"
     ],
     "examples": [
       {
@@ -4234,7 +5796,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "ngay cả, thậm chí",
     "note": "Nêu một ví dụ cực đoan để nhấn mạnh.",
     "confusables": [
-      "sae-ba"
+      "sae-ba",
+      "nante"
     ],
     "examples": [
       {
@@ -4270,7 +5833,11 @@ export const GRAMMAR: Grammar[] = [
     "note": "Chỉ cần đúng một điều kiện đó là đủ.",
     "confusables": [
       "sae",
-      "ba"
+      "ba",
+      "koso",
+      "kurai",
+      "nante",
+      "toka"
     ],
     "examples": [
       {
@@ -4305,7 +5872,11 @@ export const GRAMMAR: Grammar[] = [
     "form": "V / Nの + かわりに",
     "meaning": "thay cho, thay vì",
     "note": "Thay người, vật này bằng người, vật khác.",
-    "confusables": [],
+    "confusables": [
+      "okage-de",
+      "sei-de",
+      "tabi-ni"
+    ],
     "examples": [
       {
         "ja": "母の＿＿、私が行きます。",
@@ -4339,7 +5910,10 @@ export const GRAMMAR: Grammar[] = [
     "note": "Nguyên nhân dẫn đến kết quả tốt, kèm lòng biết ơn.",
     "confusables": [
       "sei-de",
-      "tame-riyuu"
+      "tame-riyuu",
+      "kekka",
+      "totan-ni",
+      "tabi-ni"
     ],
     "examples": [
       {
@@ -4374,7 +5948,12 @@ export const GRAMMAR: Grammar[] = [
     "note": "Nguyên nhân dẫn đến kết quả xấu, thường kèm trách móc.",
     "confusables": [
       "okage-de",
-      "tame-riyuu"
+      "tame-riyuu",
+      "kekka",
+      "ue-ni",
+      "kara-koso",
+      "ta-tokoro-n3",
+      "saichuu-ni"
     ],
     "examples": [
       {
@@ -4477,7 +6056,9 @@ export const GRAMMAR: Grammar[] = [
     "form": "(thể thường) + っけ",
     "meaning": "nhỉ (hỏi lại)",
     "note": "Hỏi lại điều mình đã quên hoặc không chắc; văn nói.",
-    "confusables": [],
+    "confusables": [
+      "tte"
+    ],
     "examples": [
       {
         "ja": "会議は何時からだった＿＿。",
@@ -4510,7 +6091,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "nghe bảo (văn nói)",
     "note": "Dạng văn nói của 〜そうだ / 〜と言う.",
     "confusables": [
-      "sou-denbun"
+      "sou-denbun",
+      "to-wa-kagiranai"
     ],
     "examples": [
       {
@@ -4543,7 +6125,10 @@ export const GRAMMAR: Grammar[] = [
     "form": "N + といえば",
     "meaning": "nhắc đến … thì",
     "note": "Nhắc đến chủ đề nào thì liên tưởng ngay đến điều tiêu biểu.",
-    "confusables": [],
+    "confusables": [
+      "koso",
+      "to-shitara"
+    ],
     "examples": [
       {
         "ja": "日本の山＿＿、富士山です。",
@@ -4577,7 +6162,13 @@ export const GRAMMAR: Grammar[] = [
     "note": "Khuyên người nghe không cần làm gì, không cần lo.",
     "confusables": [
       "nakute-mo-ii",
-      "nai-koto-wa-nai"
+      "nai-koto-wa-nai",
+      "shika-nai-n3",
+      "wake-ga-nai",
+      "to-iu-koto-da",
+      "ni-kimatte-iru",
+      "osore-ga-aru",
+      "koto-ni-natte-iru"
     ],
     "examples": [
       {
@@ -4611,7 +6202,11 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "ắt hẳn là",
     "note": "Người nói tin chắc dựa trên trực giác, cảm nhận.",
     "confusables": [
-      "hazu"
+      "hazu",
+      "ni-suginai",
+      "to-iu-koto-da",
+      "mono-ka",
+      "tte"
     ],
     "examples": [
       {
@@ -4644,7 +6239,9 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "chẳng qua là",
     "note": "Nhấn mạnh rằng chỉ ở mức đó, không hơn.",
     "confusables": [
-      "dake"
+      "dake",
+      "ni-kimatte-iru",
+      "to-iu-koto-da"
     ],
     "examples": [
       {
@@ -4678,7 +6275,8 @@ export const GRAMMAR: Grammar[] = [
     "note": "Sự thay đổi cứ tiến mãi theo một hướng, thường là xấu.",
     "confusables": [
       "ba-hodo",
-      "ni-shitagatte"
+      "ni-shitagatte",
+      "ta-tokoro-n3"
     ],
     "examples": [
       {
@@ -4710,7 +6308,11 @@ export const GRAMMAR: Grammar[] = [
     "form": "V (từ điển) / Nの + たびに",
     "meaning": "mỗi lần",
     "note": "Lần nào làm việc đó thì cũng xảy ra điều ở vế sau.",
-    "confusables": [],
+    "confusables": [
+      "to-tomo-ni",
+      "ippou-de",
+      "ni-shitagatte"
+    ],
     "examples": [
       {
         "ja": "この歌を聞く＿＿、国を思い出す。",
@@ -4743,7 +6345,9 @@ export const GRAMMAR: Grammar[] = [
     "form": "Vた / Vない / Aい / Nの + まま",
     "meaning": "để nguyên, cứ thế",
     "note": "Giữ nguyên một trạng thái mà làm việc khác.",
-    "confusables": [],
+    "confusables": [
+      "totan-ni"
+    ],
     "examples": [
       {
         "ja": "電気をつけた＿＿寝てしまった。",
@@ -4776,7 +6380,11 @@ export const GRAMMAR: Grammar[] = [
     "form": "(số lượng) + おきに",
     "meaning": "cứ cách",
     "note": "Lặp lại đều đặn sau mỗi khoảng.",
-    "confusables": [],
+    "confusables": [
+      "kurai",
+      "ni-watatte",
+      "hodo-teido"
+    ],
     "examples": [
       {
         "ja": "バスは十分＿＿来ます。",
@@ -4811,7 +6419,8 @@ export const GRAMMAR: Grammar[] = [
     "note": "Mức độ ở vế sau thay đổi theo vế trước.",
     "confusables": [
       "ippou-da",
-      "ni-shitagatte"
+      "ni-shitagatte",
+      "to-tomo-ni"
     ],
     "examples": [
       {
@@ -5017,7 +6626,12 @@ export const GRAMMAR: Grammar[] = [
     "note": "Thêm một điều cùng hướng vào điều đã nói.",
     "confusables": [
       "shi",
-      "dake-de-naku"
+      "dake-de-naku",
+      "kuse-ni",
+      "kara-koso",
+      "totan-ni",
+      "ta-tokoro-n3",
+      "kekka"
     ],
     "examples": [
       {
@@ -5052,7 +6666,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "so với … mà",
     "note": "Kết quả khác với điều thường được mong đợi ở N.",
     "confusables": [
-      "ni-kurabete"
+      "ni-kurabete",
+      "nante"
     ],
     "examples": [
       {
@@ -5086,7 +6701,14 @@ export const GRAMMAR: Grammar[] = [
     "form": "V (từ điển) / Vない + ものだ",
     "meaning": "vốn dĩ, lẽ thường",
     "note": "Nêu chân lý, lẽ thường hoặc lời khuyên chung.",
-    "confusables": [],
+    "confusables": [
+      "ni-kimatte-iru",
+      "ni-chigainai",
+      "to-iu-koto-da",
+      "osore-ga-aru",
+      "wake-ni-wa-ikanai",
+      "mono-ka"
+    ],
     "examples": [
       {
         "ja": "時間はすぐ過ぎる＿＿。",
@@ -5120,7 +6742,10 @@ export const GRAMMAR: Grammar[] = [
     "note": "Không chỉ điều đó mà còn thêm điều khác.",
     "confusables": [
       "ue-ni",
-      "dake"
+      "dake",
+      "kara-koso",
+      "to-tomo-ni",
+      "kuse-ni"
     ],
     "examples": [
       {
@@ -5155,7 +6780,9 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "không hẳn lúc nào cũng",
     "note": "Thường là vậy nhưng vẫn có ngoại lệ.",
     "confusables": [
-      "wake-dewanai"
+      "wake-dewanai",
+      "to-iu-koto-da",
+      "nante"
     ],
     "examples": [
       {
@@ -5189,7 +6816,11 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "chẳng hạn như",
     "note": "Liệt kê vài ví dụ; văn nói.",
     "confusables": [
-      "ya-nado"
+      "ya-nado",
+      "wa-mochiron",
+      "ni-kuwaete",
+      "ni-kawatte",
+      "to-tomo-ni"
     ],
     "examples": [
       {
@@ -5293,7 +6924,8 @@ export const GRAMMAR: Grammar[] = [
     "meaning": "suýt nữa thì",
     "note": "Việc xấu suýt xảy ra nhưng rốt cuộc đã không xảy ra.",
     "confusables": [
-      "ta-tokoro"
+      "ta-tokoro",
+      "osore-ga-aru"
     ],
     "examples": [
       {
@@ -5327,7 +6959,10 @@ export const GRAMMAR: Grammar[] = [
     "form": "Vた / Nの + 結果",
     "meaning": "kết quả là",
     "note": "Kết quả sau một quá trình; văn viết.",
-    "confusables": [],
+    "confusables": [
+      "saichuu-ni",
+      "tsuide-ni"
+    ],
     "examples": [
       {
         "ja": "よく話し合った＿＿、計画を変えることにした。",
@@ -5349,6 +6984,2110 @@ export const GRAMMAR: Grammar[] = [
           "原因が分かりました。"
         ],
         "vi": "Kết quả điều tra đã tìm ra nguyên nhân."
+      }
+    ]
+  },
+  {
+    "id": "ni-kanshite",
+    "pattern": "〜に関して",
+    "level": 3,
+    "form": "N + に関して; N + に関する + N",
+    "meaning": "liên quan đến, xoay quanh",
+    "note": "Giống 〜について nhưng trang trọng hơn, hay dùng trong báo cáo, thông báo.",
+    "confusables": [
+      "ni-tsuite",
+      "ni-taishite",
+      "tte"
+    ],
+    "examples": [
+      {
+        "ja": "この事件＿＿何か知っていますか。",
+        "answer": "に関して",
+        "pieces": [
+          "この",
+          "事件",
+          "に関して",
+          "何か知っていますか。"
+        ],
+        "vi": "Bạn có biết gì liên quan đến vụ án này không?"
+      },
+      {
+        "ja": "アンケートの結果＿＿質問はありませんか。",
+        "answer": "に関して",
+        "pieces": [
+          "アンケートの",
+          "結果",
+          "に関して",
+          "質問は",
+          "ありませんか。"
+        ],
+        "vi": "Có ai hỏi gì liên quan đến kết quả khảo sát không?"
+      }
+    ]
+  },
+  {
+    "id": "wo-moto-ni",
+    "pattern": "〜をもとに",
+    "level": 3,
+    "form": "N + をもとに(して)",
+    "meaning": "dựa trên, lấy … làm gốc",
+    "note": "Dùng một thứ làm chất liệu, cơ sở để tạo ra thứ khác.",
+    "confusables": [
+      "wo-chuushin-ni",
+      "toori-ni",
+      "wo-kikkake-ni",
+      "ni-shitagatte",
+      "ni-yotte"
+    ],
+    "examples": [
+      {
+        "ja": "この映画は本当にあった話＿＿作られた。",
+        "answer": "をもとに",
+        "pieces": [
+          "この映画は",
+          "本当にあった話",
+          "をもとに",
+          "作られた。"
+        ],
+        "vi": "Phim này được làm dựa trên một câu chuyện có thật."
+      },
+      {
+        "ja": "調査の結果＿＿、新しい計画を立てた。",
+        "answer": "をもとに",
+        "pieces": [
+          "調査の",
+          "結果",
+          "をもとに、",
+          "新しい計画を立てた。"
+        ],
+        "vi": "Chúng tôi lập kế hoạch mới dựa trên kết quả khảo sát."
+      }
+    ]
+  },
+  {
+    "id": "wo-chuushin-ni",
+    "pattern": "〜を中心に",
+    "level": 3,
+    "form": "N + を中心に(して)",
+    "meaning": "lấy … làm trung tâm, chủ yếu quanh",
+    "note": "Thứ quan trọng nhất hoặc nằm ở giữa, xung quanh là những thứ khác.",
+    "confusables": [
+      "wo-moto-ni",
+      "wo-tooshite",
+      "wo-kikkake-ni"
+    ],
+    "examples": [
+      {
+        "ja": "この歌は、若い女性＿＿人気が広がった。",
+        "answer": "を中心に",
+        "pieces": [
+          "この歌は、",
+          "若い女性",
+          "を中心に",
+          "人気が広がった。"
+        ],
+        "vi": "Bài hát này nổi lên chủ yếu trong giới nữ trẻ."
+      },
+      {
+        "ja": "地球は太陽＿＿回っている。",
+        "answer": "を中心に",
+        "pieces": [
+          "地球は",
+          "太陽",
+          "を中心に回っている。"
+        ],
+        "vi": "Trái Đất quay quanh Mặt Trời."
+      }
+    ]
+  },
+  {
+    "id": "wo-tooshite",
+    "pattern": "〜を通して",
+    "level": 3,
+    "form": "N + を通して",
+    "meaning": "thông qua",
+    "note": "Dùng người, việc hay phương tiện nào đó làm trung gian.",
+    "confusables": [
+      "ni-yotte",
+      "wo-chuushin-ni",
+      "wo-kikkake-ni"
+    ],
+    "examples": [
+      {
+        "ja": "私は友達＿＿今の妻と知り合った。",
+        "answer": "を通して",
+        "pieces": [
+          "私は",
+          "友達",
+          "を通して",
+          "今の妻と知り合った。"
+        ],
+        "vi": "Tôi quen vợ tôi bây giờ thông qua bạn bè."
+      },
+      {
+        "ja": "スポーツ＿＿、友達がたくさんできた。",
+        "answer": "を通して",
+        "pieces": [
+          "スポーツ",
+          "を通して、",
+          "友達がたくさんできた。"
+        ],
+        "vi": "Thông qua thể thao, tôi có thêm nhiều bạn."
+      }
+    ]
+  },
+  {
+    "id": "wo-kikkake-ni",
+    "pattern": "〜をきっかけに",
+    "level": 3,
+    "form": "N + をきっかけに(して)",
+    "meaning": "nhân dịp, từ (cơ duyên) đó mà",
+    "note": "Một sự việc trở thành khởi đầu cho thay đổi hoặc hành động mới.",
+    "confusables": [
+      "okage-de",
+      "te-irai",
+      "to-tomo-ni",
+      "ni-kuwaete",
+      "ni-yotte"
+    ],
+    "examples": [
+      {
+        "ja": "留学＿＿、料理を始めました。",
+        "answer": "をきっかけに",
+        "pieces": [
+          "留学",
+          "をきっかけに、",
+          "料理を始めました。"
+        ],
+        "vi": "Từ dịp đi du học mà tôi bắt đầu nấu ăn."
+      },
+      {
+        "ja": "病気＿＿、父はたばこをやめた。",
+        "answer": "をきっかけに",
+        "pieces": [
+          "病気",
+          "をきっかけに、",
+          "父はたばこをやめた。"
+        ],
+        "vi": "Sau trận ốm, bố tôi bỏ thuốc lá luôn."
+      }
+    ]
+  },
+  {
+    "id": "ni-kuwaete",
+    "pattern": "〜に加えて",
+    "level": 3,
+    "form": "N + に加えて",
+    "meaning": "thêm vào đó còn, cộng thêm",
+    "note": "Thêm một thứ nữa vào thứ đã có. Trang trọng.",
+    "confusables": [
+      "ue-ni",
+      "dake-de-naku",
+      "wa-mochiron",
+      "to-tomo-ni"
+    ],
+    "examples": [
+      {
+        "ja": "雨＿＿、風も強くなってきた。",
+        "answer": "に加えて",
+        "pieces": [
+          "雨",
+          "に加えて、",
+          "風も",
+          "強く",
+          "なってきた。"
+        ],
+        "vi": "Đã mưa lại thêm gió mỗi lúc một mạnh."
+      },
+      {
+        "ja": "彼女は英語＿＿、中国語も話せる。",
+        "answer": "に加えて",
+        "pieces": [
+          "彼女は英語",
+          "に加えて、",
+          "中国語も",
+          "話せる。"
+        ],
+        "vi": "Ngoài tiếng Anh, cô ấy còn nói được cả tiếng Trung."
+      }
+    ]
+  },
+  {
+    "id": "ni-kawatte",
+    "pattern": "〜に代わって",
+    "level": 3,
+    "form": "N + に代わって",
+    "meaning": "thay mặt, đảm nhận thay",
+    "note": "Ai hoặc cái gì làm thay vai trò của người, vật khác.",
+    "confusables": [
+      "kawari-ni",
+      "to-shite",
+      "to-tomo-ni",
+      "ni-kuwaete"
+    ],
+    "examples": [
+      {
+        "ja": "病気の部長＿＿、私が会議に出ます。",
+        "answer": "に代わって",
+        "pieces": [
+          "病気の",
+          "部長",
+          "に代わって、",
+          "私が会議に出ます。"
+        ],
+        "vi": "Trưởng phòng bị ốm nên tôi dự họp thay."
+      },
+      {
+        "ja": "将来、人間＿＿ロボットが働くだろう。",
+        "answer": "に代わって",
+        "pieces": [
+          "将来、",
+          "人間",
+          "に代わって",
+          "ロボットが働くだろう。"
+        ],
+        "vi": "Tương lai robot có lẽ sẽ làm việc thay con người."
+      }
+    ]
+  },
+  {
+    "id": "kara-ni-kakete",
+    "pattern": "〜から〜にかけて",
+    "level": 3,
+    "form": "N + から + N + にかけて",
+    "meaning": "khoảng từ … sang đến",
+    "note": "Khoảng thời gian hoặc nơi chốn không có ranh giới rõ ràng.",
+    "confusables": [
+      "kara-made",
+      "ni-watatte"
+    ],
+    "examples": [
+      {
+        "ja": "今夜から明日の朝＿＿、雪が降るでしょう。",
+        "answer": "にかけて",
+        "pieces": [
+          "今夜から",
+          "明日の朝",
+          "にかけて、",
+          "雪が降るでしょう。"
+        ],
+        "vi": "Từ đêm nay sang đến sáng mai chắc trời sẽ có tuyết."
+      },
+      {
+        "ja": "この花は春から夏＿＿咲く。",
+        "answer": "にかけて",
+        "pieces": [
+          "この花は",
+          "春から",
+          "夏",
+          "にかけて咲く。"
+        ],
+        "vi": "Hoa này nở khoảng từ mùa xuân sang mùa hè."
+      }
+    ]
+  },
+  {
+    "id": "ni-watatte",
+    "pattern": "〜にわたって",
+    "level": 3,
+    "form": "N (thời gian, phạm vi) + にわたって",
+    "meaning": "suốt, trải khắp",
+    "note": "Nhấn mạnh thời gian dài hoặc phạm vi rộng.",
+    "confusables": [
+      "kara-ni-kakete",
+      "aida",
+      "ni-oite",
+      "ni-taishite",
+      "wo-tooshite",
+      "wo-chuushin-ni"
+    ],
+    "examples": [
+      {
+        "ja": "長い期間＿＿、調査が行われた。",
+        "answer": "にわたって",
+        "pieces": [
+          "長い",
+          "期間",
+          "にわたって、",
+          "調査が行われた。"
+        ],
+        "vi": "Cuộc khảo sát được tiến hành suốt một thời gian dài."
+      },
+      {
+        "ja": "台風は広い地域＿＿被害を与えた。",
+        "answer": "にわたって",
+        "pieces": [
+          "台風は",
+          "広い地域",
+          "にわたって被害を与えた。"
+        ],
+        "vi": "Bão gây thiệt hại trên khắp một vùng rộng."
+      }
+    ]
+  },
+  {
+    "id": "ni-tsurete",
+    "pattern": "〜につれて",
+    "level": 3,
+    "form": "Vる / N + につれて",
+    "meaning": "càng … thì dần dần càng",
+    "note": "Một thay đổi kéo theo thay đổi khác. Vế sau không dùng ý định.",
+    "confusables": [
+      "ni-shitagatte",
+      "ba-hodo",
+      "to-tomo-ni",
+      "tabi-ni",
+      "uchi-ni",
+      "hodo-teido",
+      "hodo-wa-nai"
+    ],
+    "examples": [
+      {
+        "ja": "年を取る＿＿、体力が落ちてくる。",
+        "answer": "につれて",
+        "pieces": [
+          "年を",
+          "取る",
+          "につれて、",
+          "体力が落ちてくる。"
+        ],
+        "vi": "Càng có tuổi thì thể lực càng giảm."
+      },
+      {
+        "ja": "暗くなる＿＿、町の明かりが増えていった。",
+        "answer": "につれて",
+        "pieces": [
+          "暗くなる",
+          "につれて、",
+          "町の明かりが増えていった。"
+        ],
+        "vi": "Trời càng tối thì đèn trong phố càng sáng nhiều."
+      }
+    ]
+  },
+  {
+    "id": "to-tomo-ni",
+    "pattern": "〜とともに",
+    "level": 3,
+    "form": "N / Vる + とともに",
+    "meaning": "cùng chung với, song song với",
+    "note": "Cùng ai đó, hoặc hai thay đổi xảy ra cùng lúc. Văn viết.",
+    "confusables": [
+      "to-issho",
+      "ni-tsurete",
+      "ni-shitagatte",
+      "to-shite",
+      "ni-yotte",
+      "wo-tooshite"
+    ],
+    "examples": [
+      {
+        "ja": "正月は家族＿＿過ごすつもりだ。",
+        "answer": "とともに",
+        "pieces": [
+          "正月は",
+          "家族",
+          "とともに過ごす",
+          "つもりだ。"
+        ],
+        "vi": "Tết tôi định ở bên gia đình."
+      },
+      {
+        "ja": "医学の進歩＿＿、人の命は長くなった。",
+        "answer": "とともに",
+        "pieces": [
+          "医学の",
+          "進歩",
+          "とともに、",
+          "人の命は長くなった。"
+        ],
+        "vi": "Y học tiến bộ, tuổi thọ con người cũng tăng theo."
+      }
+    ]
+  },
+  {
+    "id": "tsuide-ni",
+    "pattern": "〜ついでに",
+    "level": 3,
+    "form": "Vる・Vた / Nの + ついでに",
+    "meaning": "tiện thể",
+    "note": "Nhân làm việc chính thì làm luôn việc khác.",
+    "confusables": [
+      "nagara",
+      "tabi-ni",
+      "kawari-ni",
+      "saichuu-ni"
+    ],
+    "examples": [
+      {
+        "ja": "買い物に行く＿＿、手紙を出してきて。",
+        "answer": "ついでに",
+        "pieces": [
+          "買い物に",
+          "行く",
+          "ついでに、",
+          "手紙を出してきて。"
+        ],
+        "vi": "Đi chợ thì tiện thể gửi thư giúp mình nhé."
+      },
+      {
+        "ja": "散歩の＿＿、パンを買ってきた。",
+        "answer": "ついでに",
+        "pieces": [
+          "散歩の",
+          "ついでに、",
+          "パンを買ってきた。"
+        ],
+        "vi": "Đi dạo tiện thể tôi mua luôn bánh mì về."
+      }
+    ]
+  },
+  {
+    "id": "saichuu-ni",
+    "pattern": "〜最中に",
+    "level": 3,
+    "form": "Vている / Nの + 最中に",
+    "meaning": "đang giữa lúc",
+    "note": "Đúng lúc cao điểm của một việc thì chuyện khác chen vào.",
+    "confusables": [
+      "aida-ni",
+      "totan-ni",
+      "te-iru-tokoro",
+      "tabi-ni",
+      "uchi-ni"
+    ],
+    "examples": [
+      {
+        "ja": "会議の＿＿、電話が鳴ってしまった。",
+        "answer": "最中に",
+        "pieces": [
+          "会議の",
+          "最中に、",
+          "電話が鳴って",
+          "しまった。"
+        ],
+        "vi": "Đang giữa cuộc họp thì điện thoại reo."
+      },
+      {
+        "ja": "シャワーを浴びている＿＿地震が起きた。",
+        "answer": "最中に",
+        "pieces": [
+          "シャワーを",
+          "浴びている",
+          "最中に",
+          "地震が起きた。"
+        ],
+        "vi": "Đang tắm dở thì có động đất."
+      }
+    ]
+  },
+  {
+    "id": "totan-ni",
+    "pattern": "〜とたんに",
+    "level": 3,
+    "form": "Vた + とたんに",
+    "meaning": "vừa mới … thì lập tức",
+    "note": "Ngay sau một việc, việc bất ngờ xảy ra. Vế sau không phải ý định của mình.",
+    "confusables": [
+      "to-joken",
+      "saichuu-ni",
+      "ta-tokoro",
+      "tame-riyuu",
+      "sei-de",
+      "kekka",
+      "ta-tokoro-n3",
+      "kara-koso"
+    ],
+    "examples": [
+      {
+        "ja": "窓を開けた＿＿、虫が入ってきた。",
+        "answer": "とたんに",
+        "pieces": [
+          "窓を",
+          "開けた",
+          "とたんに、",
+          "虫が入ってきた。"
+        ],
+        "vi": "Vừa mở cửa sổ là côn trùng bay vào ngay."
+      },
+      {
+        "ja": "立ち上がった＿＿、頭が痛くなった。",
+        "answer": "とたんに",
+        "pieces": [
+          "立ち上がった",
+          "とたんに、",
+          "頭が痛くなった。"
+        ],
+        "vi": "Vừa đứng dậy thì đầu đau nhói."
+      }
+    ]
+  },
+  {
+    "id": "kuse-ni",
+    "pattern": "〜くせに",
+    "level": 3,
+    "form": "Thể thường (Naな / Nの) + くせに",
+    "meaning": "đã … lại còn, … thế mà (chê trách)",
+    "note": "Giống 〜のに nhưng có ý chê, trách, coi thường.",
+    "confusables": [
+      "noni",
+      "wari-ni",
+      "mama",
+      "uchi-ni"
+    ],
+    "examples": [
+      {
+        "ja": "何も知らない＿＿、偉そうなことを言うな。",
+        "answer": "くせに",
+        "pieces": [
+          "何も",
+          "知らない",
+          "くせに、",
+          "偉そうなことを言うな。"
+        ],
+        "vi": "Chẳng biết gì mà đừng có lên mặt."
+      },
+      {
+        "ja": "彼は大人の＿＿、注射が怖くて泣いた。",
+        "answer": "くせに",
+        "pieces": [
+          "彼は大人の",
+          "くせに、",
+          "注射が怖くて",
+          "泣いた。"
+        ],
+        "vi": "Anh ấy lớn đầu rồi mà còn khóc vì sợ tiêm."
+      }
+    ]
+  },
+  {
+    "id": "wari-ni",
+    "pattern": "〜わりに",
+    "level": 3,
+    "form": "Thể thường (Naな / Nの) + わりに(は)",
+    "meaning": "tuy … nhưng lại (không tương xứng)",
+    "note": "Kết quả không tương xứng với mức độ ở vế trước.",
+    "confusables": [
+      "ni-shite-wa",
+      "kuse-ni",
+      "noni",
+      "ue-ni",
+      "ippou-de",
+      "dake-de-naku"
+    ],
+    "examples": [
+      {
+        "ja": "この店は値段が安い＿＿、味がいい。",
+        "answer": "わりに",
+        "pieces": [
+          "この店は値段が",
+          "安い",
+          "わりに、",
+          "味がいい。"
+        ],
+        "vi": "Quán này giá rẻ mà lại ngon."
+      },
+      {
+        "ja": "弟はよく食べる＿＿、全然太らない。",
+        "answer": "わりに",
+        "pieces": [
+          "弟はよく",
+          "食べる",
+          "わりに、",
+          "全然太らない。"
+        ],
+        "vi": "Em trai tôi ăn nhiều mà chẳng béo chút nào."
+      }
+    ]
+  },
+  {
+    "id": "wa-mochiron",
+    "pattern": "〜はもちろん",
+    "level": 3,
+    "form": "N + はもちろん",
+    "meaning": "… thì khỏi nói, đến cả",
+    "note": "Điều đương nhiên thì khỏi bàn, cả điều khác cũng vậy.",
+    "confusables": [
+      "dake-de-naku",
+      "ni-kuwaete",
+      "sae"
+    ],
+    "examples": [
+      {
+        "ja": "この店は休みの日＿＿、平日も込んでいる。",
+        "answer": "はもちろん",
+        "pieces": [
+          "この店は休みの日",
+          "はもちろん、",
+          "平日も",
+          "込んでいる。"
+        ],
+        "vi": "Quán này ngày nghỉ thì khỏi nói, ngày thường cũng đông."
+      },
+      {
+        "ja": "彼は漢字＿＿、ひらがなも読めない。",
+        "answer": "はもちろん",
+        "pieces": [
+          "彼は漢字",
+          "はもちろん、",
+          "ひらがなも",
+          "読めない。"
+        ],
+        "vi": "Kanji thì khỏi nói, đến hiragana anh ấy cũng không đọc được."
+      }
+    ]
+  },
+  {
+    "id": "darake",
+    "pattern": "〜だらけ",
+    "level": 3,
+    "form": "N + だらけ",
+    "meaning": "đầy (thứ khó chịu), bê bết",
+    "note": "Có quá nhiều thứ không hay, gây ấn tượng xấu.",
+    "confusables": [
+      "bakari",
+      "ppoi",
+      "bakari-shite"
+    ],
+    "examples": [
+      {
+        "ja": "雨の中で遊んで、服が泥＿＿になった。",
+        "answer": "だらけ",
+        "pieces": [
+          "雨の中で遊んで、",
+          "服が",
+          "泥",
+          "だらけになった。"
+        ],
+        "vi": "Chơi dưới mưa nên quần áo bê bết bùn đất."
+      },
+      {
+        "ja": "このレポートは字の間違い＿＿だ。",
+        "answer": "だらけ",
+        "pieces": [
+          "このレポートは",
+          "字の",
+          "間違い",
+          "だらけだ。"
+        ],
+        "vi": "Bài báo cáo này đầy lỗi chính tả."
+      }
+    ]
+  },
+  {
+    "id": "gachi",
+    "pattern": "〜がち",
+    "level": 3,
+    "form": "Vます (bỏ ます) / N + がち",
+    "meaning": "dễ bị, có xu hướng (xấu)",
+    "note": "Dễ rơi vào một tình trạng không tốt nhiều lần.",
+    "confusables": [
+      "gimi",
+      "ppoi",
+      "yasui",
+      "kake",
+      "darake",
+      "bakari-shite"
+    ],
+    "examples": [
+      {
+        "ja": "冬は外に出ないので、運動不足になり＿＿だ。",
+        "answer": "がち",
+        "pieces": [
+          "冬は",
+          "外に出ないので、",
+          "運動不足になり",
+          "がちだ。"
+        ],
+        "vi": "Mùa đông ít ra ngoài nên dễ bị thiếu vận động."
+      },
+      {
+        "ja": "妹は小さい時、病気＿＿だった。",
+        "answer": "がち",
+        "pieces": [
+          "妹は小さい時、",
+          "病気",
+          "がちだった。"
+        ],
+        "vi": "Hồi nhỏ em gái tôi hay ốm."
+      }
+    ]
+  },
+  {
+    "id": "gimi",
+    "pattern": "〜気味",
+    "level": 3,
+    "form": "Vます (bỏ ます) / N + 気味",
+    "meaning": "hơi có vẻ (không khỏe)",
+    "note": "Cảm thấy hơi có dấu hiệu không tốt.",
+    "confusables": [
+      "gachi",
+      "ppoi"
+    ],
+    "examples": [
+      {
+        "ja": "今日は風邪＿＿なので、早く帰ります。",
+        "answer": "気味",
+        "pieces": [
+          "今日は風邪",
+          "気味なので、",
+          "早く",
+          "帰ります。"
+        ],
+        "vi": "Hôm nay tôi hơi có vẻ cảm nên về sớm."
+      },
+      {
+        "ja": "最近仕事が忙しくて、疲れ＿＿だ。",
+        "answer": "気味",
+        "pieces": [
+          "最近仕事が",
+          "忙しくて、",
+          "疲れ",
+          "気味だ。"
+        ],
+        "vi": "Dạo này việc nhiều nên tôi hơi mệt."
+      }
+    ]
+  },
+  {
+    "id": "kiru",
+    "pattern": "〜きる・〜きれない",
+    "level": 3,
+    "form": "Vます (bỏ ます) + きる / きれない",
+    "meaning": "làm hết sạch, … không xuể",
+    "note": "Làm trọn vẹn đến cùng. 〜きれない: nhiều quá không làm hết được.",
+    "confusables": [
+      "owaru"
+    ],
+    "examples": [
+      {
+        "ja": "四十二キロを最後まで走り＿＿。",
+        "answer": "きった",
+        "pieces": [
+          "四十二キロを",
+          "最後まで走り",
+          "きった。"
+        ],
+        "vi": "Tôi đã chạy trọn 42 cây số đến cùng."
+      },
+      {
+        "ja": "料理が多すぎて、一人では食べ＿＿。",
+        "answer": "きれない",
+        "pieces": [
+          "料理が",
+          "多すぎて、",
+          "一人では食べ",
+          "きれない。"
+        ],
+        "vi": "Đồ ăn nhiều quá, một mình ăn không xuể."
+      }
+    ]
+  },
+  {
+    "id": "kake",
+    "pattern": "〜かけ・〜かける",
+    "level": 3,
+    "form": "Vます (bỏ ます) + かけの + N / かける",
+    "meaning": "đang … dở, mới … nửa chừng",
+    "note": "Đã bắt đầu nhưng chưa xong.",
+    "confusables": [
+      "hajimeru",
+      "te-iru-tokoro",
+      "naosu"
+    ],
+    "examples": [
+      {
+        "ja": "机の上に飲み＿＿のコーヒーがある。",
+        "answer": "かけ",
+        "pieces": [
+          "机の",
+          "上に",
+          "飲み",
+          "かけの",
+          "コーヒーがある。"
+        ],
+        "vi": "Trên bàn có cốc cà phê uống dở."
+      },
+      {
+        "ja": "彼は何か言い＿＿、やめた。",
+        "answer": "かけて",
+        "pieces": [
+          "彼は何か",
+          "言い",
+          "かけて、",
+          "やめた。"
+        ],
+        "vi": "Anh ấy định nói gì đó rồi lại thôi."
+      }
+    ]
+  },
+  {
+    "id": "naosu",
+    "pattern": "〜なおす",
+    "level": 3,
+    "form": "Vます (bỏ ます) + なおす",
+    "meaning": "làm lại (cho tốt hơn)",
+    "note": "Làm lại một lần nữa để sửa cho tốt.",
+    "confusables": [
+      "tsuzukeru"
+    ],
+    "examples": [
+      {
+        "ja": "字が汚かったので、もう一度書き＿＿。",
+        "answer": "なおした",
+        "pieces": [
+          "字が",
+          "汚かったので、",
+          "もう一度",
+          "書き",
+          "なおした。"
+        ],
+        "vi": "Chữ xấu quá nên tôi viết lại lần nữa."
+      },
+      {
+        "ja": "よく考え＿＿返事をします。",
+        "answer": "なおして",
+        "pieces": [
+          "よく",
+          "考え",
+          "なおして",
+          "返事をします。"
+        ],
+        "vi": "Tôi sẽ nghĩ lại kỹ rồi trả lời."
+      }
+    ]
+  },
+  {
+    "id": "au",
+    "pattern": "〜あう",
+    "level": 3,
+    "form": "Vます (bỏ ます) + あう",
+    "meaning": "… lẫn nhau, cùng nhau",
+    "note": "Hai bên cùng làm với nhau hoặc cho nhau.",
+    "confusables": [
+      "naosu"
+    ],
+    "examples": [
+      {
+        "ja": "困った時は、みんなで助け＿＿。",
+        "answer": "あおう",
+        "pieces": [
+          "困った",
+          "時は、",
+          "みんなで助け",
+          "あおう。"
+        ],
+        "vi": "Lúc khó khăn, mọi người hãy giúp đỡ lẫn nhau."
+      },
+      {
+        "ja": "二人は将来について何時間も話し＿＿。",
+        "answer": "あった",
+        "pieces": [
+          "二人は",
+          "将来について何時間も",
+          "話し",
+          "あった。"
+        ],
+        "vi": "Hai người đã bàn với nhau hàng giờ về tương lai."
+      }
+    ]
+  },
+  {
+    "id": "beki",
+    "pattern": "〜べきだ",
+    "level": 3,
+    "form": "Vる + べきだ (する → するべき / すべき)",
+    "meaning": "đúng ra phải, phải nên",
+    "note": "Ý kiến mạnh: làm vậy mới đúng. Phủ định là 〜べきではない.",
+    "confusables": [
+      "hou-ga-ii",
+      "nakereba",
+      "koto-da",
+      "shika-nai-n3",
+      "mono-da",
+      "koto-ni-natte-iru",
+      "koto-wa-nai",
+      "ni-chigainai",
+      "ni-kimatte-iru"
+    ],
+    "examples": [
+      {
+        "ja": "悪いことをしたら、すぐに謝る＿＿。",
+        "answer": "べきだ",
+        "pieces": [
+          "悪いことを",
+          "したら、",
+          "すぐに謝る",
+          "べきだ。"
+        ],
+        "vi": "Làm sai thì phải xin lỗi ngay mới đúng."
+      },
+      {
+        "ja": "私はもっと早く彼に謝る＿＿。",
+        "answer": "べきだった",
+        "pieces": [
+          "私は",
+          "もっと早く彼に",
+          "謝る",
+          "べきだった。"
+        ],
+        "vi": "Đáng lẽ tôi phải xin lỗi anh ấy sớm hơn."
+      }
+    ]
+  },
+  {
+    "id": "shika-nai-n3",
+    "pattern": "〜しかない",
+    "level": 3,
+    "form": "Vる + しかない",
+    "meaning": "chỉ còn cách",
+    "note": "Không còn lựa chọn nào khác.",
+    "confusables": [
+      "shika-nai",
+      "nakereba",
+      "wake-ni-wa-ikanai",
+      "beki",
+      "koto-da",
+      "wake-da",
+      "mono-da",
+      "to-iu-koto-da",
+      "ni-chigainai",
+      "ni-kimatte-iru"
+    ],
+    "examples": [
+      {
+        "ja": "電車がないから、歩いて帰る＿＿。",
+        "answer": "しかない",
+        "pieces": [
+          "電車が",
+          "ないから、",
+          "歩いて",
+          "帰る",
+          "しかない。"
+        ],
+        "vi": "Hết tàu rồi, chỉ còn cách đi bộ về."
+      },
+      {
+        "ja": "ここまで来たら、最後までやる＿＿。",
+        "answer": "しかない",
+        "pieces": [
+          "ここまで来たら、",
+          "最後まで",
+          "やる",
+          "しかない。"
+        ],
+        "vi": "Đã đến nước này thì chỉ còn cách làm đến cùng."
+      }
+    ]
+  },
+  {
+    "id": "wake-ni-wa-ikanai",
+    "pattern": "〜わけにはいかない",
+    "level": 3,
+    "form": "Vる / Vない + わけにはいかない",
+    "meaning": "không thể … được (vì lương tâm)",
+    "note": "Về đạo lý hay trách nhiệm thì không thể làm vậy, dù muốn.",
+    "confusables": [
+      "wake-ga-nai",
+      "shika-nai-n3",
+      "te-wa-ikenai",
+      "koto-wa-nai",
+      "wake-dewanai",
+      "mono-ka"
+    ],
+    "examples": [
+      {
+        "ja": "明日は試験だから、今日は遊ぶ＿＿。",
+        "answer": "わけにはいかない",
+        "pieces": [
+          "明日は",
+          "試験だから、",
+          "今日は遊ぶ",
+          "わけにはいかない。"
+        ],
+        "vi": "Mai thi rồi nên hôm nay không thể đi chơi được."
+      },
+      {
+        "ja": "友達との約束だから、誰にも話す＿＿。",
+        "answer": "わけにはいかない",
+        "pieces": [
+          "友達との",
+          "約束だから、",
+          "誰にも",
+          "話す",
+          "わけにはいかない。"
+        ],
+        "vi": "Đã hứa với bạn nên tôi không thể kể với ai được."
+      }
+    ]
+  },
+  {
+    "id": "koto-da",
+    "pattern": "〜ことだ",
+    "level": 3,
+    "form": "Vる / Vない + ことだ",
+    "meaning": "điều cần làm là, tốt nhất là",
+    "note": "Lời khuyên, thường từ người trên.",
+    "confusables": [
+      "beki",
+      "hou-ga-ii",
+      "koto-wa-nai",
+      "shika-nai-n3",
+      "mono-da"
+    ],
+    "examples": [
+      {
+        "ja": "風邪を治したいなら、ゆっくり休む＿＿。",
+        "answer": "ことだ",
+        "pieces": [
+          "風邪を",
+          "治したいなら、",
+          "ゆっくり休む",
+          "ことだ。"
+        ],
+        "vi": "Muốn khỏi cảm thì tốt nhất là nghỉ ngơi cho kỹ."
+      },
+      {
+        "ja": "上手になりたければ、毎日練習する＿＿。",
+        "answer": "ことだ",
+        "pieces": [
+          "上手に",
+          "なりたければ、",
+          "毎日練習する",
+          "ことだ。"
+        ],
+        "vi": "Muốn giỏi thì điều cần làm là luyện tập mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "mono-ka",
+    "pattern": "〜ものか",
+    "level": 3,
+    "form": "Vる / Aい / Naな + ものか",
+    "meaning": "đời nào, nhất định không",
+    "note": "Phủ định rất mạnh theo cảm xúc. Văn nói hay dùng 〜もんか.",
+    "confusables": [
+      "wake-ga-nai",
+      "hazu-ga-nai",
+      "koto-wa-nai",
+      "wake-ni-wa-ikanai"
+    ],
+    "examples": [
+      {
+        "ja": "あんなまずい店、二度と行く＿＿。",
+        "answer": "ものか",
+        "pieces": [
+          "あんな",
+          "まずい店、",
+          "二度と行く",
+          "ものか。"
+        ],
+        "vi": "Cái quán dở tệ đó, đời nào tôi quay lại."
+      },
+      {
+        "ja": "あんな人に二度とお金を貸す＿＿。",
+        "answer": "ものか",
+        "pieces": [
+          "あんな",
+          "人に二度と",
+          "お金を貸す",
+          "ものか。"
+        ],
+        "vi": "Hạng người đó, đời nào tôi cho mượn tiền lần nữa."
+      }
+    ]
+  },
+  {
+    "id": "to-iu-yori",
+    "pattern": "〜というより",
+    "level": 3,
+    "form": "Thể thường / N + というより",
+    "meaning": "nói là … thì đúng hơn là",
+    "note": "Cách nói thứ hai sát hơn cách thứ nhất.",
+    "confusables": [
+      "yori-hou",
+      "wake-dewanai",
+      "dake-de-naku",
+      "ni-totte",
+      "ni-shite-wa"
+    ],
+    "examples": [
+      {
+        "ja": "今日は涼しい＿＿寒いくらいだ。",
+        "answer": "というより",
+        "pieces": [
+          "今日は",
+          "涼しい",
+          "というより",
+          "寒いくらいだ。"
+        ],
+        "vi": "Hôm nay phải nói là lạnh chứ không còn là mát nữa."
+      },
+      {
+        "ja": "彼は先生＿＿友達のような人だ。",
+        "answer": "というより",
+        "pieces": [
+          "彼は先生",
+          "というより",
+          "友達の",
+          "ような人だ。"
+        ],
+        "vi": "Thầy ấy giống một người bạn hơn là thầy giáo."
+      }
+    ]
+  },
+  {
+    "id": "to-iu-koto-da",
+    "pattern": "〜ということだ",
+    "level": 3,
+    "form": "Thể thường + ということだ",
+    "meaning": "nghe đâu là, tức là",
+    "note": "Truyền lại tin nghe được, hoặc giải thích ý nghĩa.",
+    "confusables": [
+      "sou-denbun",
+      "tte",
+      "wake-da",
+      "osore-ga-aru"
+    ],
+    "examples": [
+      {
+        "ja": "ニュースによると、来月からバス代が上がる＿＿。",
+        "answer": "ということだ",
+        "pieces": [
+          "ニュースに",
+          "よると、",
+          "来月から",
+          "バス代が上がる",
+          "ということだ。"
+        ],
+        "vi": "Theo tin tức, nghe đâu từ tháng sau giá vé xe buýt sẽ tăng."
+      },
+      {
+        "ja": "電気が消えている。つまり、留守だ＿＿。",
+        "answer": "ということだ",
+        "pieces": [
+          "電気が",
+          "消えている。",
+          "つまり、",
+          "留守だ",
+          "ということだ。"
+        ],
+        "vi": "Đèn tắt, tức là không có ai ở nhà."
+      }
+    ]
+  },
+  {
+    "id": "to-iu-no-wa",
+    "pattern": "〜というのは",
+    "level": 3,
+    "form": "N + というのは",
+    "meaning": "(định nghĩa) … nghĩa là, cái gọi là",
+    "note": "Đưa ra từ hay điều cần giải thích, định nghĩa.",
+    "confusables": [
+      "to-iu",
+      "no-wa",
+      "tte",
+      "to-ieba"
+    ],
+    "examples": [
+      {
+        "ja": "「デジカメ」＿＿デジタルカメラのことだ。",
+        "answer": "というのは",
+        "pieces": [
+          "「デジカメ」",
+          "というのは",
+          "デジタルカメラの",
+          "ことだ。"
+        ],
+        "vi": "\"Dejikame\" nghĩa là máy ảnh kỹ thuật số."
+      },
+      {
+        "ja": "「満員」＿＿、人がいっぱいだという意味だ。",
+        "answer": "というのは",
+        "pieces": [
+          "「満員」",
+          "というのは、",
+          "人が",
+          "いっぱいだという意味だ。"
+        ],
+        "vi": "\"Man'in\" có nghĩa là đông kín người."
+      }
+    ]
+  },
+  {
+    "id": "nante",
+    "pattern": "〜なんて",
+    "level": 3,
+    "form": "N / thể thường + なんて",
+    "meaning": "… cơ đấy (ngạc nhiên), mấy thứ như (coi nhẹ)",
+    "note": "Tỏ ý ngạc nhiên, hoặc coi nhẹ. Văn nói.",
+    "confusables": [
+      "toka",
+      "koso",
+      "tte",
+      "to-iu-no-wa"
+    ],
+    "examples": [
+      {
+        "ja": "一人で全部食べた＿＿、信じられない。",
+        "answer": "なんて",
+        "pieces": [
+          "一人で全部",
+          "食べた",
+          "なんて、",
+          "信じられない。"
+        ],
+        "vi": "Một mình ăn hết sạch cơ đấy, không tin nổi."
+      },
+      {
+        "ja": "こんな所で先生に会う＿＿、びっくりした。",
+        "answer": "なんて",
+        "pieces": [
+          "こんな所で",
+          "先生に会う",
+          "なんて、",
+          "びっくりした。"
+        ],
+        "vi": "Không ngờ lại gặp thầy ở chỗ này, tôi giật cả mình."
+      }
+    ]
+  },
+  {
+    "id": "hodo-teido",
+    "pattern": "〜ほど (mức độ)",
+    "level": 3,
+    "form": "Vる・Vない / N + ほど",
+    "meaning": "đến mức, đến nỗi",
+    "note": "Diễn tả mức độ bằng một ví dụ cụ thể.",
+    "confusables": [
+      "kurai",
+      "hodo-nai",
+      "ba-hodo",
+      "hodo-wa-nai"
+    ],
+    "examples": [
+      {
+        "ja": "今日は立っていられない＿＿疲れた。",
+        "answer": "ほど",
+        "pieces": [
+          "今日は",
+          "立って",
+          "いられない",
+          "ほど疲れた。"
+        ],
+        "vi": "Hôm nay tôi mệt đến mức đứng không nổi."
+      },
+      {
+        "ja": "その話は涙が出る＿＿おかしかった。",
+        "answer": "ほど",
+        "pieces": [
+          "その話は",
+          "涙が",
+          "出る",
+          "ほどおかしかった。"
+        ],
+        "vi": "Chuyện đó buồn cười đến chảy cả nước mắt."
+      }
+    ]
+  },
+  {
+    "id": "hodo-wa-nai",
+    "pattern": "〜ほど〜はない",
+    "level": 3,
+    "form": "N + ほど + … N + はない",
+    "meaning": "không gì … bằng, là nhất trên đời",
+    "note": "Đề cao một thứ là nhất. Theo cảm nhận của người nói.",
+    "confusables": [
+      "hodo-nai",
+      "ichiban",
+      "kurai",
+      "hodo-teido",
+      "ba-hodo"
+    ],
+    "examples": [
+      {
+        "ja": "母の料理＿＿おいしいものはない。",
+        "answer": "ほど",
+        "pieces": [
+          "母の",
+          "料理",
+          "ほど",
+          "おいしいものはない。"
+        ],
+        "vi": "Không gì ngon bằng món mẹ nấu."
+      },
+      {
+        "ja": "試験＿＿嫌なものはない。",
+        "answer": "ほど",
+        "pieces": [
+          "試験",
+          "ほど",
+          "嫌な",
+          "ものは",
+          "ない。"
+        ],
+        "vi": "Không gì đáng ghét bằng thi cử."
+      }
+    ]
+  },
+  {
+    "id": "kurai",
+    "pattern": "〜くらい (coi nhẹ)",
+    "level": 3,
+    "form": "N / Vる + くらい",
+    "meaning": "ít ra cũng, chỉ cỡ … thôi mà",
+    "note": "Coi điều đó là mức tối thiểu, chuyện nhỏ.",
+    "confusables": [
+      "hodo-teido",
+      "hodo-wa-nai",
+      "sae",
+      "nante",
+      "toka"
+    ],
+    "examples": [
+      {
+        "ja": "忙しくても、電話＿＿できるでしょう。",
+        "answer": "くらい",
+        "pieces": [
+          "忙しくても、",
+          "電話",
+          "くらい",
+          "できる",
+          "でしょう。"
+        ],
+        "vi": "Bận thì bận, ít ra cũng gọi được cuộc điện thoại chứ."
+      },
+      {
+        "ja": "自分の部屋＿＿自分で掃除しなさい。",
+        "answer": "くらい",
+        "pieces": [
+          "自分の",
+          "部屋",
+          "くらい",
+          "自分で掃除しなさい。"
+        ],
+        "vi": "Ít ra phòng mình thì cũng tự dọn đi."
+      }
+    ]
+  },
+  {
+    "id": "koso",
+    "pattern": "〜こそ",
+    "level": 3,
+    "form": "N + こそ",
+    "meaning": "chính … mới, nhất định … mới",
+    "note": "Nhấn mạnh đúng thứ đó chứ không phải thứ khác.",
+    "confusables": [
+      "kara-koso",
+      "sae",
+      "kurai"
+    ],
+    "examples": [
+      {
+        "ja": "去年は負けたが、今年＿＿勝ちたい。",
+        "answer": "こそ",
+        "pieces": [
+          "去年は",
+          "負けたが、",
+          "今年",
+          "こそ",
+          "勝ちたい。"
+        ],
+        "vi": "Năm ngoái thua rồi, năm nay nhất định phải thắng."
+      },
+      {
+        "ja": "「すみません」「いいえ、私の方＿＿すみません」",
+        "answer": "こそ",
+        "pieces": [
+          "「すみません」",
+          "「いいえ、",
+          "私の方",
+          "こそ",
+          "すみません」"
+        ],
+        "vi": "\"Xin lỗi anh.\" \"Không, chính tôi mới phải xin lỗi.\""
+      }
+    ]
+  },
+  {
+    "id": "kara-koso",
+    "pattern": "〜からこそ",
+    "level": 3,
+    "form": "Thể thường + からこそ",
+    "meaning": "chính vì",
+    "note": "Nhấn mạnh đó mới là lý do thật sự.",
+    "confusables": [
+      "kara-riyuu",
+      "node",
+      "koso",
+      "tame-riyuu",
+      "okage-de",
+      "kekka"
+    ],
+    "examples": [
+      {
+        "ja": "あなたを大切に思う＿＿、注意するのだ。",
+        "answer": "からこそ",
+        "pieces": [
+          "あなたを",
+          "大切に思う",
+          "からこそ、",
+          "注意するのだ。"
+        ],
+        "vi": "Chính vì quý em nên tôi mới nhắc."
+      },
+      {
+        "ja": "みんなの協力があった＿＿、成功できた。",
+        "answer": "からこそ",
+        "pieces": [
+          "みんなの",
+          "協力があった",
+          "からこそ、",
+          "成功できた。"
+        ],
+        "vi": "Chính vì có mọi người chung sức mới thành công được."
+      }
+    ]
+  },
+  {
+    "id": "wo-komete",
+    "pattern": "〜をこめて",
+    "level": 3,
+    "form": "N (心・愛・感謝) + をこめて",
+    "meaning": "dồn hết (tình cảm), bằng cả",
+    "note": "Làm việc gì với trọn tình cảm.",
+    "confusables": [
+      "to-tomo-ni",
+      "to-shite"
+    ],
+    "examples": [
+      {
+        "ja": "彼女は心＿＿手紙を書いた。",
+        "answer": "をこめて",
+        "pieces": [
+          "彼女は",
+          "心",
+          "をこめて",
+          "手紙を書いた。"
+        ],
+        "vi": "Cô ấy viết lá thư bằng cả tấm lòng."
+      },
+      {
+        "ja": "感謝の気持ち＿＿両親に花を贈った。",
+        "answer": "をこめて",
+        "pieces": [
+          "感謝の",
+          "気持ち",
+          "をこめて",
+          "両親に花を贈った。"
+        ],
+        "vi": "Tôi tặng hoa cho bố mẹ với trọn lòng biết ơn."
+      }
+    ]
+  },
+  {
+    "id": "muke",
+    "pattern": "〜向け",
+    "level": 3,
+    "form": "N + 向け(の / に)",
+    "meaning": "dành riêng cho, nhắm tới (đối tượng)",
+    "note": "Làm ra với đối tượng đó trong đầu. 〜向き là hợp với, dù không cố ý.",
+    "confusables": [
+      "muki",
+      "ni-totte",
+      "darake"
+    ],
+    "examples": [
+      {
+        "ja": "これは子供＿＿に書かれた本です。",
+        "answer": "向け",
+        "pieces": [
+          "これは",
+          "子供",
+          "向けに",
+          "書かれた",
+          "本です。"
+        ],
+        "vi": "Đây là cuốn sách được viết dành riêng cho trẻ em."
+      },
+      {
+        "ja": "外国人＿＿の日本料理の教室がある。",
+        "answer": "向け",
+        "pieces": [
+          "外国人",
+          "向けの",
+          "日本料理の教室がある。"
+        ],
+        "vi": "Có lớp dạy nấu món Nhật dành cho người nước ngoài."
+      }
+    ]
+  },
+  {
+    "id": "muki",
+    "pattern": "〜向き",
+    "level": 3,
+    "form": "N + 向き(の / だ)",
+    "meaning": "hợp với (loại người)",
+    "note": "Có tính chất hợp với đối tượng đó.",
+    "confusables": [
+      "muke",
+      "ni-totte",
+      "bakari-shite",
+      "darake"
+    ],
+    "examples": [
+      {
+        "ja": "この山は低くて安全なので、初心者＿＿だ。",
+        "answer": "向き",
+        "pieces": [
+          "この山は",
+          "低くて",
+          "安全なので、",
+          "初心者",
+          "向きだ。"
+        ],
+        "vi": "Núi này thấp và an toàn nên hợp với người mới."
+      },
+      {
+        "ja": "一日中座っている仕事は、私＿＿ではない。",
+        "answer": "向き",
+        "pieces": [
+          "一日中",
+          "座っている",
+          "仕事は、",
+          "私",
+          "向きではない。"
+        ],
+        "vi": "Việc ngồi cả ngày không hợp với tôi."
+      }
+    ]
+  },
+  {
+    "id": "ni-oite",
+    "pattern": "〜において",
+    "level": 3,
+    "form": "N + において; N + における + N",
+    "meaning": "(trang trọng) ở, trong lĩnh vực",
+    "note": "Nơi chốn, thời điểm, lĩnh vực. Văn viết, trang trọng hơn 〜で.",
+    "confusables": [
+      "de-basho",
+      "ni-kanshite",
+      "wo-chuushin-ni",
+      "ni-totte",
+      "ni-taishite"
+    ],
+    "examples": [
+      {
+        "ja": "会議は東京＿＿行われる予定だ。",
+        "answer": "において",
+        "pieces": [
+          "会議は",
+          "東京",
+          "において行われる",
+          "予定だ。"
+        ],
+        "vi": "Hội nghị dự kiến được tổ chức tại Tokyo."
+      },
+      {
+        "ja": "科学の世界＿＿、彼の発見はとても大きい。",
+        "answer": "において",
+        "pieces": [
+          "科学の",
+          "世界",
+          "において、",
+          "彼の発見はとても大きい。"
+        ],
+        "vi": "Trong giới khoa học, phát hiện của ông ấy rất lớn."
+      }
+    ]
+  },
+  {
+    "id": "tatoe-te-mo",
+    "pattern": "たとえ〜ても",
+    "level": 3,
+    "form": "たとえ + Vて・Aくて・N/Naで + も",
+    "meaning": "cho dù … đi nữa",
+    "note": "Giả định trường hợp cực đoan mà kết luận vẫn không đổi.",
+    "confusables": [
+      "te-mo"
+    ],
+    "examples": [
+      {
+        "ja": "＿＿雨が降っても、試合は行います。",
+        "answer": "たとえ",
+        "pieces": [
+          "たとえ",
+          "雨が降っても、",
+          "試合は行います。"
+        ],
+        "vi": "Cho dù trời mưa đi nữa thì trận đấu vẫn diễn ra."
+      },
+      {
+        "ja": "＿＿みんなが反対しても、私はやめない。",
+        "answer": "たとえ",
+        "pieces": [
+          "たとえ",
+          "みんなが反対しても、",
+          "私はやめない。"
+        ],
+        "vi": "Cho dù mọi người phản đối đi nữa, tôi cũng không bỏ."
+      }
+    ]
+  },
+  {
+    "id": "te-hajimete",
+    "pattern": "〜てはじめて",
+    "level": 3,
+    "form": "Vて + はじめて",
+    "meaning": "phải đến khi … mới",
+    "note": "Nhờ trải qua việc đó mới nhận ra điều trước đây không biết.",
+    "confusables": [
+      "te-kara",
+      "te-kara-denai-to",
+      "te-irai",
+      "koso"
+    ],
+    "examples": [
+      {
+        "ja": "親になって＿＿、親の気持ちが分かった。",
+        "answer": "はじめて",
+        "pieces": [
+          "親に",
+          "なって",
+          "はじめて、",
+          "親の気持ちが分かった。"
+        ],
+        "vi": "Phải đến khi làm cha mẹ tôi mới hiểu lòng cha mẹ."
+      },
+      {
+        "ja": "病気になって＿＿、健康の大切さに気づいた。",
+        "answer": "はじめて",
+        "pieces": [
+          "病気に",
+          "なって",
+          "はじめて、",
+          "健康の大切さに気づいた。"
+        ],
+        "vi": "Phải đến khi ốm tôi mới nhận ra sức khỏe quý thế nào."
+      }
+    ]
+  },
+  {
+    "id": "te-irai",
+    "pattern": "〜て以来",
+    "level": 3,
+    "form": "Vて / N + 以来",
+    "meaning": "kể từ khi … đến nay",
+    "note": "Tình trạng kéo dài từ lúc đó đến bây giờ.",
+    "confusables": [
+      "te-kara",
+      "te-hajimete"
+    ],
+    "examples": [
+      {
+        "ja": "日本に来て＿＿、一度も国へ帰っていない。",
+        "answer": "以来",
+        "pieces": [
+          "日本に",
+          "来て",
+          "以来、",
+          "一度も",
+          "国へ帰っていない。"
+        ],
+        "vi": "Từ khi sang Nhật đến nay tôi chưa về nước lần nào."
+      },
+      {
+        "ja": "卒業して＿＿、彼とは会っていない。",
+        "answer": "以来",
+        "pieces": [
+          "卒業して",
+          "以来、",
+          "彼とは会っていない。"
+        ],
+        "vi": "Từ khi tốt nghiệp đến nay tôi chưa gặp lại anh ấy."
+      }
+    ]
+  },
+  {
+    "id": "koto-ni-natte-iru",
+    "pattern": "〜ことになっている",
+    "level": 3,
+    "form": "Vる / Vない + ことになっている",
+    "meaning": "theo quy định thì, đã hẹn là",
+    "note": "Quy định, lịch hẹn đã có sẵn.",
+    "confusables": [
+      "koto-ni-naru",
+      "yotei",
+      "mono-da",
+      "koto-da",
+      "shika-nai-n3",
+      "to-iu-koto-da",
+      "wake-da",
+      "tte"
+    ],
+    "examples": [
+      {
+        "ja": "この部屋に入る時は、靴を脱ぐ＿＿。",
+        "answer": "ことになっている",
+        "pieces": [
+          "この部屋に",
+          "入る時は、",
+          "靴を脱ぐ",
+          "ことになっている。"
+        ],
+        "vi": "Theo quy định, vào phòng này phải cởi giày."
+      },
+      {
+        "ja": "すみません、今日は三時に友達と会う＿＿。",
+        "answer": "ことになっています",
+        "pieces": [
+          "すみません、",
+          "今日は三時に",
+          "友達と会う",
+          "ことになっています。"
+        ],
+        "vi": "Xin lỗi, hôm nay tôi đã hẹn gặp bạn lúc 3 giờ."
+      }
+    ]
+  },
+  {
+    "id": "you-ga-nai",
+    "pattern": "〜ようがない",
+    "level": 3,
+    "form": "Vます (bỏ ます) + ようがない",
+    "meaning": "không có cách nào (để)",
+    "note": "Muốn làm nhưng không có phương pháp.",
+    "confusables": [
+      "wake-ni-wa-ikanai",
+      "kiru"
+    ],
+    "examples": [
+      {
+        "ja": "住所が分からないので、手紙の出し＿＿。",
+        "answer": "ようがない",
+        "pieces": [
+          "住所が",
+          "分からないので、",
+          "手紙の",
+          "出し",
+          "ようがない。"
+        ],
+        "vi": "Không biết địa chỉ nên không có cách nào gửi thư."
+      },
+      {
+        "ja": "ここまで壊れると、もう直し＿＿。",
+        "answer": "ようがない",
+        "pieces": [
+          "ここまで",
+          "壊れると、",
+          "もう直し",
+          "ようがない。"
+        ],
+        "vi": "Hỏng đến mức này thì hết cách sửa."
+      }
+    ]
+  },
+  {
+    "id": "osore-ga-aru",
+    "pattern": "〜おそれがある",
+    "level": 3,
+    "form": "Vる / Nの + おそれがある",
+    "meaning": "e có nguy cơ",
+    "note": "Khả năng xảy ra chuyện xấu, hay gặp trong tin tức.",
+    "confusables": [
+      "kamoshirenai",
+      "koto-ga-aru",
+      "ni-chigainai",
+      "ni-kimatte-iru"
+    ],
+    "examples": [
+      {
+        "ja": "大きい波が来る＿＿ので、海に近づかないでください。",
+        "answer": "おそれがある",
+        "pieces": [
+          "大きい",
+          "波が来る",
+          "おそれがあるので、",
+          "海に近づかないでください。"
+        ],
+        "vi": "Có nguy cơ sóng lớn ập vào nên đừng lại gần biển."
+      },
+      {
+        "ja": "この薬は眠くなる＿＿ので、運転する前に飲まないでください。",
+        "answer": "おそれがある",
+        "pieces": [
+          "この薬は眠くなる",
+          "おそれがあるので、",
+          "運転する前に",
+          "飲まないでください。"
+        ],
+        "vi": "Thuốc này có nguy cơ gây buồn ngủ nên đừng uống trước khi lái xe."
+      }
+    ]
+  },
+  {
+    "id": "furi-wo-suru",
+    "pattern": "〜ふりをする",
+    "level": 3,
+    "form": "Thể thường (Naな / Nの) + ふりをする",
+    "meaning": "giả vờ",
+    "note": "Làm ra vẻ như thật nhưng không phải.",
+    "confusables": [
+      "garu"
+    ],
+    "examples": [
+      {
+        "ja": "弟は寝ている＿＿、話を聞いていた。",
+        "answer": "ふりをして",
+        "pieces": [
+          "弟は寝ている",
+          "ふりをして、",
+          "話を",
+          "聞いていた。"
+        ],
+        "vi": "Em trai tôi giả vờ ngủ rồi nghe chuyện."
+      },
+      {
+        "ja": "分からないのに、つい分かった＿＿しまった。",
+        "answer": "ふりをして",
+        "pieces": [
+          "分からないのに、",
+          "つい分かった",
+          "ふりをしてしまった。"
+        ],
+        "vi": "Không hiểu mà tôi lỡ giả vờ hiểu."
+      }
+    ]
+  },
+  {
+    "id": "ni-kimatte-iru",
+    "pattern": "〜に決まっている",
+    "level": 3,
+    "form": "Thể thường (Na/N bỏ だ) + に決まっている",
+    "meaning": "rõ ràng là, còn phải nói",
+    "note": "Tin chắc hoàn toàn theo cảm nhận của người nói. Văn nói.",
+    "confusables": [
+      "ni-chigainai",
+      "hazu",
+      "wake-da",
+      "beki"
+    ],
+    "examples": [
+      {
+        "ja": "そんなに食べたら、おなかが痛くなる＿＿。",
+        "answer": "に決まっている",
+        "pieces": [
+          "そんなに",
+          "食べたら、",
+          "おなかが痛くなる",
+          "に決まっている。"
+        ],
+        "vi": "Ăn cỡ đó thì đau bụng là cái chắc."
+      },
+      {
+        "ja": "あんなに練習したのだから、試合に勝つ＿＿。",
+        "answer": "に決まっている",
+        "pieces": [
+          "あんなに練習したのだから、",
+          "試合に",
+          "勝つ",
+          "に決まっている。"
+        ],
+        "vi": "Tập nhiều đến thế cơ mà, thắng là cái chắc."
+      }
+    ]
+  },
+  {
+    "id": "hanmen",
+    "pattern": "〜反面",
+    "level": 3,
+    "form": "Thể thường (Naな・である) + 反面",
+    "meaning": "mặt khác thì lại",
+    "note": "Một thứ có hai mặt trái ngược nhau.",
+    "confusables": [
+      "ippou-de",
+      "wari-ni",
+      "ue-ni",
+      "dake-de-naku",
+      "tame-riyuu",
+      "kuse-ni"
+    ],
+    "examples": [
+      {
+        "ja": "この薬はよく効く＿＿、眠くなる。",
+        "answer": "反面",
+        "pieces": [
+          "この薬はよく",
+          "効く",
+          "反面、",
+          "眠くなる。"
+        ],
+        "vi": "Thuốc này rất hiệu nghiệm nhưng mặt khác lại gây buồn ngủ."
+      },
+      {
+        "ja": "都会の生活は便利な＿＿、お金がかかる。",
+        "answer": "反面",
+        "pieces": [
+          "都会の生活は便利な",
+          "反面、",
+          "お金が",
+          "かかる。"
+        ],
+        "vi": "Sống ở thành phố thì tiện, nhưng mặt khác lại tốn tiền."
+      }
+    ]
+  },
+  {
+    "id": "ippou-de",
+    "pattern": "〜一方で",
+    "level": 3,
+    "form": "Thể thường (Naな・である) + 一方で",
+    "meaning": "trong khi đó thì, song song đó",
+    "note": "Đối chiếu hai mặt, hai việc cùng tồn tại.",
+    "confusables": [
+      "hanmen",
+      "ippou-da",
+      "to-tomo-ni",
+      "ni-tsurete",
+      "ni-shitagatte",
+      "kawari-ni",
+      "ue-ni",
+      "dake-de-naku",
+      "tsuide-ni"
+    ],
+    "examples": [
+      {
+        "ja": "子供が減る＿＿、お年寄りは増えている。",
+        "answer": "一方で",
+        "pieces": [
+          "子供が",
+          "減る",
+          "一方で、",
+          "お年寄りは増えている。"
+        ],
+        "vi": "Trẻ em giảm trong khi đó người già lại tăng."
+      },
+      {
+        "ja": "彼は医者として働く＿＿、小説も書いている。",
+        "answer": "一方で",
+        "pieces": [
+          "彼は医者として",
+          "働く",
+          "一方で、",
+          "小説も",
+          "書いている。"
+        ],
+        "vi": "Anh ấy làm bác sĩ, song song đó còn viết tiểu thuyết."
+      }
+    ]
+  },
+  {
+    "id": "kara-miru-to",
+    "pattern": "〜から見ると",
+    "level": 3,
+    "form": "N + から見ると",
+    "meaning": "nhìn từ góc độ",
+    "note": "Đánh giá từ lập trường, quan điểm nào đó.",
+    "confusables": [
+      "ni-totte",
+      "ni-yoru-to"
+    ],
+    "examples": [
+      {
+        "ja": "外国人＿＿、日本の習慣は不思議かもしれない。",
+        "answer": "から見ると",
+        "pieces": [
+          "外国人",
+          "から見ると、",
+          "日本の習慣は不思議かもしれない。"
+        ],
+        "vi": "Nhìn từ góc độ người nước ngoài, phong tục Nhật có thể hơi lạ."
+      },
+      {
+        "ja": "親＿＿、子供はいつまでも子供だ。",
+        "answer": "から見ると",
+        "pieces": [
+          "親",
+          "から見ると、",
+          "子供はいつまでも",
+          "子供だ。"
+        ],
+        "vi": "Trong mắt cha mẹ, con cái mãi là trẻ con."
+      }
+    ]
+  },
+  {
+    "id": "tara-ii-noni",
+    "pattern": "〜たらいいのに",
+    "level": 3,
+    "form": "Vた・Aかった・Na/Nだった + らいいのに",
+    "meaning": "ước gì, giá mà được",
+    "note": "Mong điều trái với thực tế, hoặc tiếc cho người khác.",
+    "confusables": [
+      "ba-yokatta",
+      "ba-ii"
+    ],
+    "examples": [
+      {
+        "ja": "毎日日曜日だっ＿＿。",
+        "answer": "たらいいのに",
+        "pieces": [
+          "毎日",
+          "日曜日だっ",
+          "たらいいのに。"
+        ],
+        "vi": "Ước gì ngày nào cũng là Chủ nhật."
+      },
+      {
+        "ja": "もっと背が高かっ＿＿。",
+        "answer": "たらいいのに",
+        "pieces": [
+          "もっと",
+          "背が高かっ",
+          "たらいいのに。"
+        ],
+        "vi": "Giá mà mình cao hơn nữa."
+      }
+    ]
+  },
+  {
+    "id": "ta-tokoro-n3",
+    "pattern": "〜たところ",
+    "level": 3,
+    "form": "Vた + ところ",
+    "meaning": "thử … thì thấy",
+    "note": "Làm một việc xong thì biết được kết quả. Trang trọng.",
+    "confusables": [
+      "tara",
+      "ta-tokoro",
+      "kekka",
+      "tame-riyuu",
+      "okage-de",
+      "kara-koso"
+    ],
+    "examples": [
+      {
+        "ja": "先生に相談した＿＿、すぐに返事をくれた。",
+        "answer": "ところ",
+        "pieces": [
+          "先生に",
+          "相談した",
+          "ところ、",
+          "すぐに返事をくれた。"
+        ],
+        "vi": "Tôi hỏi ý kiến thầy thì thầy trả lời ngay."
+      },
+      {
+        "ja": "店に電話した＿＿、今日は休みだった。",
+        "answer": "ところ",
+        "pieces": [
+          "店に",
+          "電話した",
+          "ところ、",
+          "今日は休みだった。"
+        ],
+        "vi": "Gọi điện đến quán thử thì hôm nay quán nghỉ."
       }
     ]
   }

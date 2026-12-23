@@ -143,6 +143,7 @@ test("real grammar questions never offer an answer of a linked look-alike", () =
   for (const it of grammar) for (let s = 0; s < 6; s++) {
     const q = buildQuestion("grammar", { pool: [it], all: ITEMS, progress: emptyProgress(), recent: [], rand: seeded(s) });
     const bad = linked(it);
+    expect(new Set(q.options).size, `${it.grammar!.id}: links must leave 3 wrong options`).toBe(4);
     for (const o of q.options!) if (o !== q.answer) expect(bad.has(o), `${it.grammar!.id}: ${o}`).toBe(false);
   }
 });
