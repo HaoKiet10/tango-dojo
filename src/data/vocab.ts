@@ -16677,5 +16677,940 @@ export const VOCAB: Vocab[] = [
       "ja": "白い服と色の付いた服は、一緒にしないで＿＿洗ってください。",
       "vi": "Đồ trắng và đồ màu xin giặt riêng, đừng giặt chung."
     }
+  },
+  {
+    "word": "俳優",
+    "reading": "はいゆう",
+    "meaning": "diễn viên",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "映画やドラマで役を演じる＿＿になりたくて、弟は演劇の学校に通っている。",
+      "vi": "Em trai tôi học trường kịch vì muốn trở thành diễn viên phim điện ảnh và phim truyền hình."
+    }
+  },
+  {
+    "word": "監督",
+    "reading": "かんとく",
+    "meaning": "đạo diễn; huấn luyện viên trưởng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "映画の＿＿は、俳優の演技やカメラの動きを決めて、作品を作り上げる人だ。",
+      "vi": "Đạo diễn phim là người quyết định diễn xuất của diễn viên và chuyển động máy quay để tạo nên tác phẩm."
+    }
+  },
+  {
+    "word": "教師",
+    "reading": "きょうし",
+    "meaning": "giáo viên (nghề nghiệp), nhà giáo",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "姉は高校の＿＿として、生徒に英語を教えている。",
+      "vi": "Chị tôi là giáo viên cấp ba, dạy tiếng Anh cho học sinh."
+    }
+  },
+  {
+    "word": "教授",
+    "reading": "きょうじゅ",
+    "meaning": "giáo sư",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "大学の＿＿になるには、長い間研究を続けて、論文をたくさん書かなければならない。",
+      "vi": "Muốn trở thành giáo sư đại học thì phải nghiên cứu nhiều năm và viết nhiều bài báo khoa học."
+    }
+  },
+  {
+    "word": "委員",
+    "reading": "いいん",
+    "meaning": "ủy viên, thành viên ban",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "図書＿＿の仕事は、休み時間に本の貸し出しをすることだ。",
+      "vi": "Việc của thành viên ban thư viện là cho mượn sách trong giờ ra chơi."
+    }
+  },
+  {
+    "word": "大臣",
+    "reading": "だいじん",
+    "meaning": "bộ trưởng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "総理＿＿は、国会で新しい経済政策について説明した。",
+      "vi": "Thủ tướng đã giải thích về chính sách kinh tế mới tại Quốc hội."
+    }
+  },
+  {
+    "word": "都市",
+    "reading": "とし",
+    "meaning": "đô thị, thành phố lớn",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "東京、大阪、名古屋は日本の三大＿＿と呼ばれ、多くの人が住んでいる。",
+      "vi": "Tokyo, Osaka và Nagoya được gọi là ba đô thị lớn của Nhật, có rất đông người sinh sống."
+    }
+  },
+  {
+    "word": "日光",
+    "reading": "にっこう",
+    "meaning": "ánh nắng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "この植物は＿＿が必要なので、窓の近くの明るい場所に置いている。",
+      "vi": "Cây này cần ánh nắng nên tôi đặt ở chỗ sáng gần cửa sổ."
+    }
+  },
+  {
+    "word": "光",
+    "reading": "ひかり",
+    "meaning": "ánh sáng, tia sáng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "真っ暗な部屋に、ドアの隙間から細い＿＿が差し込んでいる。",
+      "vi": "Một tia sáng mảnh lọt qua khe cửa vào căn phòng tối om."
+    }
+  },
+  {
+    "word": "時期",
+    "reading": "じき",
+    "meaning": "thời kỳ, giai đoạn",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "三月の終わりから四月の初めは、引っ越し会社にとって一年で最も忙しい＿＿だ。",
+      "vi": "Từ cuối tháng 3 đến đầu tháng 4 là giai đoạn bận nhất năm của các công ty chuyển nhà."
+    }
+  },
+  {
+    "word": "時刻",
+    "reading": "じこく",
+    "meaning": "giờ (mấy giờ mấy phút), thời điểm",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "駅の＿＿表を見ると、次の電車は八時十五分だった。",
+      "vi": "Xem bảng giờ tàu ở ga thì chuyến tiếp theo là 8 giờ 15."
+    }
+  },
+  {
+    "word": "休日",
+    "reading": "きゅうじつ",
+    "meaning": "ngày không đi làm",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "土曜も日曜も働いたので、来週の水曜日に代わりの＿＿をもらった。",
+      "vi": "Tôi làm cả thứ Bảy lẫn Chủ nhật nên được nghỉ bù vào thứ Tư tuần sau."
+    }
+  },
+  {
+    "word": "当時",
+    "reading": "とうじ",
+    "meaning": "lúc bấy giờ, hồi đó",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "十年前、パリに住んでいた。＿＿の私はまだ学生で、お金がなかった。",
+      "vi": "Mười năm trước tôi sống ở Paris. Hồi đó tôi còn là sinh viên, không có tiền."
+    }
+  },
+  {
+    "word": "録音",
+    "reading": "ろくおん",
+    "meaning": "ghi âm",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "先生の許可をもらって授業を＿＿し、家でもう一度聞いた。",
+      "vi": "Tôi xin phép thầy ghi âm giờ học rồi về nhà nghe lại."
+    }
+  },
+  {
+    "word": "食品",
+    "reading": "しょくひん",
+    "meaning": "đồ thực phẩm, hàng thực phẩm",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "インスタント＿＿ばかり食べていると、体によくない。",
+      "vi": "Toàn ăn đồ ăn liền thì không tốt cho sức khỏe."
+    }
+  },
+  {
+    "word": "小麦",
+    "reading": "こむぎ",
+    "meaning": "lúa mì",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "パンやうどんは、＿＿の粉から作られる。",
+      "vi": "Bánh mì và mì udon được làm từ bột lúa mì."
+    }
+  },
+  {
+    "word": "味噌",
+    "reading": "みそ",
+    "meaning": "tương miso",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "母は毎朝、豆腐とわかめの＿＿汁を作ってくれる。",
+      "vi": "Sáng nào mẹ cũng nấu canh miso đậu phụ rong biển cho tôi."
+    }
+  },
+  {
+    "word": "肌",
+    "reading": "はだ",
+    "meaning": "làn da",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "冬は空気が乾燥して、顔の＿＿が荒れやすい。",
+      "vi": "Mùa đông không khí khô nên da mặt dễ bị khô ráp."
+    }
+  },
+  {
+    "word": "舌",
+    "reading": "した",
+    "meaning": "cái lưỡi",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "猫の＿＿はざらざらしていて、なめられると少し痛い。",
+      "vi": "Lưỡi mèo ram ráp, bị liếm thì hơi đau."
+    }
+  },
+  {
+    "word": "意志",
+    "reading": "いし",
+    "meaning": "ý chí",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "彼は＿＿の強い人で、たばこをやめると決めた日から一本も吸っていない。",
+      "vi": "Anh ấy là người có ý chí mạnh, từ ngày quyết bỏ thuốc lá chưa hút một điếu nào."
+    }
+  },
+  {
+    "word": "愛情",
+    "reading": "あいじょう",
+    "meaning": "tình yêu thương",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "子供は、親からたっぷり＿＿を注がれて育つと、人を信じられるようになる。",
+      "vi": "Trẻ lớn lên trong tình yêu thương tràn đầy của cha mẹ thì sẽ biết tin người."
+    }
+  },
+  {
+    "word": "能力",
+    "reading": "のうりょく",
+    "meaning": "năng lực, khả năng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "犬は、匂いをかぎ分ける＿＿が人間よりずっと高い。",
+      "vi": "Chó có khả năng phân biệt mùi cao hơn con người rất nhiều."
+    }
+  },
+  {
+    "word": "長所",
+    "reading": "ちょうしょ",
+    "meaning": "điểm mạnh, ưu điểm",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "面接で「あなたの＿＿と短所を教えてください」と言われた。",
+      "vi": "Khi phỏng vấn, tôi được hỏi: \"Hãy cho biết điểm mạnh và điểm yếu của bạn\"."
+    }
+  },
+  {
+    "word": "短所",
+    "reading": "たんしょ",
+    "meaning": "điểm yếu, nhược điểm",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "私の長所は明るいところで、＿＿は忘れ物が多いところだ。",
+      "vi": "Điểm mạnh của tôi là vui vẻ, còn điểm yếu là hay để quên đồ."
+    }
+  },
+  {
+    "word": "損",
+    "reading": "そん",
+    "meaning": "thiệt, lỗ",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "一万円で買った物が七千円でしか売れず、三千円の＿＿をした。",
+      "vi": "Món đồ mua một vạn yên mà chỉ bán được bảy nghìn yên nên tôi lỗ ba nghìn yên."
+    }
+  },
+  {
+    "word": "得",
+    "reading": "とく",
+    "meaning": "có lợi, hời",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "セールの日に買えば、普段より五千円も＿＿をする。",
+      "vi": "Mua vào ngày giảm giá thì hời hơn ngày thường tận năm nghìn yên."
+    }
+  },
+  {
+    "word": "平等",
+    "reading": "びょうどう",
+    "meaning": "bình đẳng",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "男女＿＿の社会を作るために、働き方を見直す会社が増えている。",
+      "vi": "Ngày càng nhiều công ty xem lại cách làm việc để tạo ra xã hội nam nữ bình đẳng."
+    }
+  },
+  {
+    "word": "礼儀",
+    "reading": "れいぎ",
+    "meaning": "lễ nghi, phép lịch sự",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "人と話しながらずっとスマホを見ているのは、＿＿に反する。",
+      "vi": "Vừa nói chuyện với người khác vừa nhìn điện thoại suốt là trái với phép lịch sự."
+    }
+  },
+  {
+    "word": "文字",
+    "reading": "もじ",
+    "meaning": "ký tự, văn tự",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "ひらがなもカタカナも、漢字から作られた＿＿だ。",
+      "vi": "Cả hiragana lẫn katakana đều là chữ viết được tạo ra từ chữ Hán."
+    }
+  },
+  {
+    "word": "課題",
+    "reading": "かだい",
+    "meaning": "bài được giao, vấn đề cần giải quyết",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "大学の授業で、五ページのレポートを書く＿＿が出た。",
+      "vi": "Trong giờ học ở đại học, chúng tôi được giao bài viết báo cáo năm trang."
+    }
+  },
+  {
+    "word": "芸術",
+    "reading": "げいじゅつ",
+    "meaning": "nghệ thuật",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "絵や彫刻を学ぶために、＿＿大学に入った。",
+      "vi": "Tôi vào đại học nghệ thuật để học hội họa và điêu khắc."
+    }
+  },
+  {
+    "word": "停車",
+    "reading": "ていしゃ",
+    "meaning": "dừng xe, đỗ lại (tàu xe)",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "この急行電車は、次の駅には＿＿しませんので、ご注意ください。",
+      "vi": "Tàu nhanh này không dừng ở ga tiếp theo, xin quý khách lưu ý."
+    }
+  },
+  {
+    "word": "衝突",
+    "reading": "しょうとつ",
+    "meaning": "va chạm, đâm nhau",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "雨の夜、交差点でトラックと乗用車が＿＿する事故があった。",
+      "vi": "Đêm mưa, ở ngã tư xảy ra tai nạn xe tải và ô tô con đâm nhau."
+    }
+  },
+  {
+    "word": "横断",
+    "reading": "おうだん",
+    "meaning": "sự băng qua, việc sang đường",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "道を渡るときは、必ず＿＿歩道を渡りましょう。",
+      "vi": "Khi sang đường, nhất định hãy đi trên vạch qua đường."
+    }
+  },
+  {
+    "word": "歩道",
+    "reading": "ほどう",
+    "meaning": "vỉa hè",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "歩く人が安全に通れるように、車道の横に＿＿が作られた。",
+      "vi": "Người ta làm vỉa hè bên cạnh lòng đường để người đi bộ đi lại an toàn."
+    }
+  },
+  {
+    "word": "発展",
+    "reading": "はってん",
+    "meaning": "sự phát triển lớn mạnh (kinh tế hay thành phố)",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "交通が便利になったおかげで、小さな村が大きな都市へと＿＿した。",
+      "vi": "Nhờ giao thông thuận tiện, ngôi làng nhỏ đã phát triển thành một đô thị lớn."
+    }
+  },
+  {
+    "word": "開始",
+    "reading": "かいし",
+    "meaning": "sự bắt đầu, khai mạc",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "試験＿＿の合図があるまで、問題用紙を開いてはいけません。",
+      "vi": "Chưa có hiệu lệnh bắt đầu thi thì không được mở đề."
+    }
+  },
+  {
+    "word": "終了",
+    "reading": "しゅうりょう",
+    "meaning": "sự kết thúc, bế mạc",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "人気の商品が全部売れてしまい、セールは予定より早く＿＿した。",
+      "vi": "Hàng được ưa chuộng bán hết sạch nên đợt giảm giá kết thúc sớm hơn dự định."
+    }
+  },
+  {
+    "word": "建築",
+    "reading": "けんちく",
+    "meaning": "kiến trúc, xây cất",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "この寺は、日本で最も古い木造＿＿の一つだ。",
+      "vi": "Ngôi chùa này là một trong những công trình kiến trúc bằng gỗ cổ nhất Nhật Bản."
+    }
+  },
+  {
+    "word": "指示",
+    "reading": "しじ",
+    "meaning": "chỉ thị, sự chỉ dẫn",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "地震のとき、「階段で外に出てください」という係の人の＿＿に従って、みんなで避難した。",
+      "vi": "Lúc động đất, mọi người cùng sơ tán theo chỉ dẫn của người phụ trách: \"Hãy ra ngoài bằng cầu thang bộ\"."
+    }
+  },
+  {
+    "word": "差",
+    "reading": "さ",
+    "meaning": "mức chênh lệch",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "一点の＿＿で試合に負けてしまい、とても悔しかった。",
+      "vi": "Thua trận chỉ vì chênh lệch một điểm nên tôi rất cay cú."
+    }
+  },
+  {
+    "word": "全体",
+    "reading": "ぜんたい",
+    "meaning": "toàn thể, toàn bộ",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "一部の人だけでなく、クラス＿＿で文化祭の準備をした。",
+      "vi": "Không chỉ một vài người mà toàn thể lớp cùng chuẩn bị cho lễ hội văn hóa."
+    }
+  },
+  {
+    "word": "一部",
+    "reading": "いちぶ",
+    "meaning": "một phần",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "難しい問題だったので、最後まで解けたのはごく＿＿の学生だけで、ほとんどの人は途中で諦めた。",
+      "vi": "Đề khó nên chỉ một phần rất nhỏ sinh viên giải được đến cùng, còn hầu hết đều bỏ giữa chừng."
+    }
+  },
+  {
+    "word": "中央",
+    "reading": "ちゅうおう",
+    "meaning": "vị trí giữa, trung ương",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "どの席からも同じ距離になるように、ステージは会場の＿＿に作られた。",
+      "vi": "Sân khấu được dựng ở giữa hội trường để cách đều mọi chỗ ngồi."
+    }
+  },
+  {
+    "word": "周囲",
+    "reading": "しゅうい",
+    "meaning": "chu vi, vùng xung quanh",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "この池は＿＿が二百メートルなので、五周走ると一キロになる。",
+      "vi": "Cái ao này có chu vi 200 mét nên chạy năm vòng là được một cây số."
+    }
+  },
+  {
+    "word": "幅",
+    "reading": "はば",
+    "meaning": "bề rộng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "この机は＿＿が百二十センチ、高さが七十センチだ。",
+      "vi": "Cái bàn này rộng 120 cm, cao 70 cm."
+    }
+  },
+  {
+    "word": "例外",
+    "reading": "れいがい",
+    "meaning": "ngoại lệ",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "「書く」は「書いて」になるが、「行く」は＿＿で、「行って」になる。",
+      "vi": "\"Kaku\" thành \"kaite\", nhưng \"iku\" là ngoại lệ, thành \"itte\"."
+    }
+  },
+  {
+    "word": "基礎",
+    "reading": "きそ",
+    "meaning": "nền móng, kiến thức cơ sở",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "難しい問題を解く前に、まず数学の＿＿を固めることが大切だ。",
+      "vi": "Trước khi giải bài khó, điều quan trọng là phải nắm thật chắc kiến thức cơ sở của môn toán."
+    }
+  },
+  {
+    "word": "応用",
+    "reading": "おうよう",
+    "meaning": "ứng dụng, vận dụng",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "宇宙開発の技術が、今では布団や靴などにも＿＿されている。",
+      "vi": "Công nghệ phát triển cho ngành vũ trụ nay được ứng dụng cả vào chăn nệm, giày dép."
+    }
+  },
+  {
+    "word": "防止",
+    "reading": "ぼうし",
+    "meaning": "sự phòng ngừa",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "人が線路に落ちないように、駅のホームに事故＿＿のためのドアが付けられた。",
+      "vi": "Để không ai rơi xuống đường ray, người ta đã lắp cửa phòng ngừa tai nạn ở sân ga."
+    }
+  },
+  {
+    "word": "動かす",
+    "reading": "うごかす",
+    "meaning": "làm cho chuyển động, xê dịch (đồ vật)",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "ピアノを上手に弾くには、十本の指を速く自由に＿＿練習が必要だ。",
+      "vi": "Muốn chơi piano giỏi thì phải luyện cho mười ngón tay chuyển động thật nhanh và linh hoạt."
+    }
+  },
+  {
+    "word": "得る",
+    "reading": "える",
+    "meaning": "có được, giành được",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "子供の写真を撮るときは、前もって親の許可を＿＿必要がある。",
+      "vi": "Khi chụp ảnh trẻ em, cần có được sự cho phép của cha mẹ từ trước."
+    }
+  },
+  {
+    "word": "下ろす",
+    "reading": "おろす",
+    "meaning": "hạ xuống, rút (tiền)",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "重い荷物を高い棚から床に＿＿ときは、腰に気をつけてください。",
+      "vi": "Khi hạ đồ nặng từ kệ cao xuống sàn, hãy cẩn thận cái lưng."
+    }
+  },
+  {
+    "word": "悲しむ",
+    "reading": "かなしむ",
+    "meaning": "đau buồn, thương xót",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "家族を亡くした人が＿＿のは当然だから、無理に励まさなくてもいい。",
+      "vi": "Người mất người thân đau buồn là lẽ đương nhiên, không cần cố động viên họ."
+    }
+  },
+  {
+    "word": "切れる",
+    "reading": "きれる",
+    "meaning": "bị đứt; hết hạn, hết pin",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "古い糸は弱くなっていて、強く引っ張ると真ん中から＿＿。",
+      "vi": "Chỉ cũ đã yếu nên kéo mạnh là đứt ngay ở giữa."
+    }
+  },
+  {
+    "word": "好む",
+    "reading": "このむ",
+    "meaning": "ưa thích, chuộng",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "この魚は冷たい水を＿＿ので、北の海にしかいない。",
+      "vi": "Loài cá này ưa nước lạnh nên chỉ có ở biển phía bắc."
+    }
+  },
+  {
+    "word": "覚ます",
+    "reading": "さます",
+    "meaning": "làm cho tỉnh (ngủ), khiến tỉnh táo",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "朝、濃いコーヒーを飲むのは、目を＿＿ためだ。",
+      "vi": "Buổi sáng tôi uống cà phê đặc là để cho tỉnh ngủ."
+    }
+  },
+  {
+    "word": "占める",
+    "reading": "しめる",
+    "meaning": "chiếm (tỉ lệ hay vị trí)",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "この国では、六十五歳以上の人が人口の約三割を＿＿。",
+      "vi": "Ở nước này, người từ 65 tuổi trở lên chiếm khoảng 30% dân số."
+    }
+  },
+  {
+    "word": "縮める",
+    "reading": "ちぢめる",
+    "meaning": "rút ngắn, thu nhỏ lại",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "新しい道ができれば、空港までの時間を三十分＿＿ことができる。",
+      "vi": "Nếu có đường mới thì có thể rút ngắn thời gian tới sân bay ba mươi phút."
+    }
+  },
+  {
+    "word": "載る",
+    "reading": "のる",
+    "meaning": "được đăng (lên báo hay sách)",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "来週の新聞に、私の書いた記事が＿＿予定だ。",
+      "vi": "Bài tôi viết dự kiến được đăng trên báo tuần sau."
+    }
+  },
+  {
+    "word": "学ぶ",
+    "reading": "まなぶ",
+    "meaning": "học hỏi, tiếp thu",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "高校を卒業したら留学して、外国の大学で法律を＿＿のが私の夢だ。",
+      "vi": "Ước mơ của tôi là học xong cấp ba thì đi du học, học luật ở một trường đại học nước ngoài."
+    }
+  },
+  {
+    "word": "満ちる",
+    "reading": "みちる",
+    "meaning": "đầy lên, tràn ngập",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "潮が＿＿と、この島へは船でしか行けなくなる。",
+      "vi": "Khi thủy triều lên thì chỉ có thể tới đảo này bằng thuyền."
+    }
+  },
+  {
+    "word": "用いる",
+    "reading": "もちいる",
+    "meaning": "dùng tới, áp dụng (trang trọng)",
+    "pos": "v",
+    "level": 3,
+    "sentence": {
+      "ja": "数学では、わからない数を表すときに、xなどの文字を＿＿。",
+      "vi": "Trong toán học, để biểu thị số chưa biết người ta dùng các chữ như x."
+    }
+  },
+  {
+    "word": "可愛い",
+    "reading": "かわいい",
+    "meaning": "dễ thương, đáng yêu",
+    "pos": "i",
+    "level": 3,
+    "sentence": {
+      "ja": "祖父にとって、孫は目に入れても痛くないほど＿＿。",
+      "vi": "Với ông tôi, đứa cháu đáng yêu đến mức cưng như trứng mỏng."
+    }
+  },
+  {
+    "word": "醜い",
+    "reading": "みにくい",
+    "meaning": "xấu xí",
+    "pos": "i",
+    "level": 3,
+    "sentence": {
+      "ja": "アンデルセンの「＿＿アヒルの子」は、いじめられていた子が、最後に美しい白鳥になる話だ。",
+      "vi": "\"Vịt con xấu xí\" của Andersen kể về chú vịt con bị bắt nạt, cuối cùng trở thành thiên nga xinh đẹp."
+    }
+  },
+  {
+    "word": "重大",
+    "reading": "じゅうだい",
+    "meaning": "trọng đại, có hậu quả nặng nề",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "薬の量を間違えるのは、命にかかわる＿＿なミスだ。",
+      "vi": "Nhầm liều lượng thuốc là lỗi nghiêm trọng, có thể nguy hiểm đến tính mạng."
+    }
+  },
+  {
+    "word": "一般的",
+    "reading": "いっぱんてき",
+    "meaning": "phổ biến, mang tính chung",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "日本では珍しいが、私の国では、昼に家へ帰って食事をするのが＿＿だ。",
+      "vi": "Ở Nhật thì hiếm, nhưng ở nước tôi, buổi trưa về nhà ăn cơm là chuyện phổ biến."
+    }
+  },
+  {
+    "word": "個人的",
+    "reading": "こじんてき",
+    "meaning": "mang tính cá nhân, riêng tư",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "これは会社の考えではなく、私の＿＿な意見です。",
+      "vi": "Đây không phải quan điểm của công ty mà là ý kiến cá nhân của tôi."
+    }
+  },
+  {
+    "word": "伝統的",
+    "reading": "でんとうてき",
+    "meaning": "mang tính truyền thống",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "この祭りの踊りは最近作られたものではなく、江戸時代から続く＿＿なものだ。",
+      "vi": "Điệu múa của lễ hội này không phải mới có gần đây mà là điệu múa truyền thống có từ thời Edo."
+    }
+  },
+  {
+    "word": "誠実",
+    "reading": "せいじつ",
+    "meaning": "chân thành, giữ chữ tín",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "彼は約束を必ず守り、だれに対してもうそをつかない＿＿な人だ。",
+      "vi": "Anh ấy là người chân thành, luôn giữ lời hứa và không nói dối ai."
+    }
+  },
+  {
+    "word": "明確",
+    "reading": "めいかく",
+    "meaning": "rành mạch, rõ ràng dứt khoát",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "「できるだけ早く」ではなく、「五日までに」と＿＿に伝えたほうがいい。",
+      "vi": "Đừng nói \"càng sớm càng tốt\" mà nên nói rõ ràng là \"chậm nhất ngày mồng 5\"."
+    }
+  },
+  {
+    "word": "奇妙",
+    "reading": "きみょう",
+    "meaning": "kỳ quái, quái lạ",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "だれもいないはずの部屋から、＿＿な音が聞こえてきた。",
+      "vi": "Từ căn phòng đáng lẽ không có ai vọng ra âm thanh kỳ quái."
+    }
+  },
+  {
+    "word": "急激",
+    "reading": "きゅうげき",
+    "meaning": "đột ngột và mạnh",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "冷たい風が吹き始めると気温が＿＿に下がり、一時間で十度も低くなった。",
+      "vi": "Gió lạnh vừa nổi lên thì nhiệt độ giảm đột ngột, chỉ một tiếng đã thấp đi tới mười độ."
+    }
+  },
+  {
+    "word": "純粋",
+    "reading": "じゅんすい",
+    "meaning": "thuần khiết, tinh khiết",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "何も混ざっていない＿＿な水は、電気をほとんど通さない。",
+      "vi": "Nước tinh khiết không lẫn gì cả thì hầu như không dẫn điện."
+    }
+  },
+  {
+    "word": "同様",
+    "reading": "どうよう",
+    "meaning": "tương tự, cũng như",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "去年と＿＿に、今年も夏祭りは八月に行われる。",
+      "vi": "Cũng như năm ngoái, năm nay lễ hội mùa hè được tổ chức vào tháng 8."
+    }
+  },
+  {
+    "word": "不可能",
+    "reading": "ふかのう",
+    "meaning": "bất khả thi, không thể nào làm được",
+    "pos": "na",
+    "level": 3,
+    "sentence": {
+      "ja": "一日で漢字を千字覚えるのは、ほとんど＿＿だ。",
+      "vi": "Nhớ một nghìn chữ Hán trong một ngày thì gần như bất khả thi."
+    }
+  },
+  {
+    "word": "一般に",
+    "reading": "いっぱんに",
+    "meaning": "nhìn chung, nói chung",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "女性は＿＿男性より長生きだが、もちろん例外もある。",
+      "vi": "Nhìn chung phụ nữ sống lâu hơn đàn ông, nhưng tất nhiên cũng có ngoại lệ."
+    }
+  },
+  {
+    "word": "至急",
+    "reading": "しきゅう",
+    "meaning": "khẩn cấp, gấp rút",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "人が倒れていて、意識がありません。＿＿救急車を呼んでください。",
+      "vi": "Có người ngã gục, bất tỉnh rồi. Hãy gọi xe cấp cứu gấp!"
+    }
+  },
+  {
+    "word": "一生",
+    "reading": "いっしょう",
+    "meaning": "cả đời, trọn đời",
+    "pos": "n",
+    "level": 3,
+    "sentence": {
+      "ja": "オリンピックに出られるのは、＿＿に一度あるかないかのチャンスだ。",
+      "vi": "Được dự Olympic là cơ hội cả đời chưa chắc có một lần."
+    }
+  },
+  {
+    "word": "少々",
+    "reading": "しょうしょう",
+    "meaning": "một lát, chút ít (lịch sự)",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "店員が「ただ今調べますので、＿＿お待ちください」と言った。",
+      "vi": "Nhân viên nói: \"Tôi kiểm tra ngay, xin quý khách chờ một lát\"."
+    }
+  },
+  {
+    "word": "多少",
+    "reading": "たしょう",
+    "meaning": "ít nhiều, phần nào",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "百円や二百円ぐらいなら、＿＿高くても、おいしいほうのパンを買いたい。",
+      "vi": "Nếu chỉ một hai trăm yên thì dù đắt hơn ít nhiều, tôi vẫn muốn mua loại bánh mì ngon hơn."
+    }
+  },
+  {
+    "word": "相当",
+    "reading": "そうとう",
+    "meaning": "đáng kể, tương đối nhiều",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "一人で家を建てるのは簡単ではない。＿＿の時間とお金がかかるだろう。",
+      "vi": "Tự mình xây nhà không hề dễ. Chắc sẽ tốn tương đối nhiều thời gian và tiền bạc."
+    }
+  },
+  {
+    "word": "案外",
+    "reading": "あんがい",
+    "meaning": "hóa ra lại, ngoài dự đoán",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "難しそうに見えたが、やってみたら＿＿簡単だった。",
+      "vi": "Trông có vẻ khó nhưng làm thử thì hóa ra lại dễ."
+    }
+  },
+  {
+    "word": "仮に",
+    "reading": "かりに",
+    "meaning": "giả sử, nếu như",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "＿＿人間に鳥のような羽があったら、道も橋も要らなかっただろう。",
+      "vi": "Giả sử con người có đôi cánh như chim thì chắc đã chẳng cần đến đường sá hay cầu cống."
+    }
+  },
+  {
+    "word": "早めに",
+    "reading": "はやめに",
+    "meaning": "sớm hơn một chút",
+    "pos": "adv",
+    "level": 3,
+    "sentence": {
+      "ja": "道が込むかもしれないので、いつもより＿＿家を出たほうがいい。",
+      "vi": "Đường có thể đông nên hãy ra khỏi nhà sớm hơn mọi khi một chút."
+    }
   }
 ];

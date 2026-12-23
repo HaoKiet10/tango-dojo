@@ -2875,5 +2875,179 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "lâu dài, mãi mãi",
     "on": "エイ",
     "kun": "なが(い)"
+  },
+  "俳": {
+    "hanViet": "BÀI",
+    "meaning": "diễn viên; thơ haiku",
+    "on": "ハイ",
+    "kun": ""
+  },
+  "監": {
+    "hanViet": "GIÁM",
+    "meaning": "giám sát",
+    "on": "カン",
+    "kun": ""
+  },
+  "督": {
+    "hanViet": "ĐỐC",
+    "meaning": "đốc thúc, chỉ huy",
+    "on": "トク",
+    "kun": ""
+  },
+  "委": {
+    "hanViet": "ỦY",
+    "meaning": "giao phó",
+    "on": "イ",
+    "kun": "ゆだ(ねる)"
+  },
+  "臣": {
+    "hanViet": "THẦN",
+    "meaning": "bề tôi, quan",
+    "on": "シン、ジン",
+    "kun": ""
+  },
+  "麦": {
+    "hanViet": "MẠCH",
+    "meaning": "lúa mì, lúa mạch",
+    "on": "バク",
+    "kun": "むぎ"
+  },
+  "噌": {
+    "hanViet": "TĂNG",
+    "meaning": "tương miso (trong 味噌)",
+    "on": "ソ",
+    "kun": ""
+  },
+  "肌": {
+    "hanViet": "CƠ",
+    "meaning": "da",
+    "on": "キ",
+    "kun": "はだ"
+  },
+  "舌": {
+    "hanViet": "THIỆT",
+    "meaning": "lưỡi",
+    "on": "ゼツ",
+    "kun": "した"
+  },
+  "志": {
+    "hanViet": "CHÍ",
+    "meaning": "ý chí",
+    "on": "シ",
+    "kun": "こころざ(す)"
+  },
+  "損": {
+    "hanViet": "TỔN",
+    "meaning": "tổn thất, thiệt hại",
+    "on": "ソン",
+    "kun": "そこ(なう)"
+  },
+  "儀": {
+    "hanViet": "NGHI",
+    "meaning": "nghi lễ",
+    "on": "ギ",
+    "kun": ""
+  },
+  "芸": {
+    "hanViet": "NGHỆ",
+    "meaning": "nghệ thuật, tài nghệ",
+    "on": "ゲイ",
+    "kun": ""
+  },
+  "衝": {
+    "hanViet": "XUNG",
+    "meaning": "đâm vào, xung đột",
+    "on": "ショウ",
+    "kun": ""
+  },
+  "了": {
+    "hanViet": "LIỄU",
+    "meaning": "xong; hiểu rõ",
+    "on": "リョウ",
+    "kun": ""
+  },
+  "築": {
+    "hanViet": "TRÚC",
+    "meaning": "xây dựng",
+    "on": "チク",
+    "kun": "きず(く)"
+  },
+  "央": {
+    "hanViet": "ƯƠNG",
+    "meaning": "chính giữa",
+    "on": "オウ",
+    "kun": ""
+  },
+  "幅": {
+    "hanViet": "PHÚC",
+    "meaning": "bề rộng",
+    "on": "フク",
+    "kun": "はば"
+  },
+  "礎": {
+    "hanViet": "SỞ",
+    "meaning": "đá móng, nền tảng",
+    "on": "ソ",
+    "kun": "いしずえ"
+  },
+  "占": {
+    "hanViet": "CHIÊM, CHIẾM",
+    "meaning": "chiếm giữ; bói",
+    "on": "セン",
+    "kun": "し(める)、うらな(う)"
+  },
+  "載": {
+    "hanViet": "TẢI",
+    "meaning": "chở; đăng lên báo",
+    "on": "サイ",
+    "kun": "の(る)、の(せる)"
+  },
+  "醜": {
+    "hanViet": "XÚ",
+    "meaning": "xấu xí",
+    "on": "シュウ",
+    "kun": "みにく(い)"
+  },
+  "般": {
+    "hanViet": "BAN",
+    "meaning": "loại; nói chung",
+    "on": "ハン",
+    "kun": ""
+  },
+  "誠": {
+    "hanViet": "THÀNH",
+    "meaning": "chân thành",
+    "on": "セイ",
+    "kun": "まこと"
+  },
+  "奇": {
+    "hanViet": "KỲ",
+    "meaning": "kỳ lạ",
+    "on": "キ",
+    "kun": ""
+  },
+  "妙": {
+    "hanViet": "DIỆU",
+    "meaning": "kỳ diệu; lạ lùng",
+    "on": "ミョウ",
+    "kun": ""
+  },
+  "粋": {
+    "hanViet": "TÚY",
+    "meaning": "tinh túy",
+    "on": "スイ",
+    "kun": "いき"
+  },
+  "至": {
+    "hanViet": "CHÍ",
+    "meaning": "đến, tới mức",
+    "on": "シ",
+    "kun": "いた(る)"
+  },
+  "仮": {
+    "hanViet": "GIẢ",
+    "meaning": "tạm thời; giả định",
+    "on": "カ",
+    "kun": "かり"
   }
 };
