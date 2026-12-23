@@ -392,12 +392,12 @@ test("every near-synonym is a word in the deck, in one kind of word per group", 
 });
 
 test("Điền chỗ trống never offers a near-synonym of the answer", () => {
+  const vocab = ITEMS.filter((i) => i.deck === "vocab");
   for (const group of NEAR_SYNONYMS) {
-    const kind = VOCAB.find((v) => v.word === group[0])!.pos;
-    const others = ITEMS.filter(
-      (i) => i.deck === "vocab" && i.pos === kind && !nearSynonyms(group[0]).has(i.word),
-    ).slice(0, 4);
-    const pool = [...ITEMS.filter((i) => i.deck === "vocab" && group.includes(i.word)), ...others];
+    const members = vocab.filter((i) => group.includes(i.word));
+    const near = nearSynonyms(group[0]); // once per group: the list is long, and the deck longer
+    const others = vocab.filter((i) => i.pos === members[0].pos && !near.has(i.word)).slice(0, 4);
+    const pool = [...members, ...others];
     for (let s = 0; s < 20; s++) {
       const q = buildQuestion("fill", {
         pool,
@@ -406,8 +406,9 @@ test("Điền chỗ trống never offers a near-synonym of the answer", () => {
         recent: [],
         rand: seeded(s),
       });
+      const wrong = nearSynonyms(q.answer!);
       expect(
-        q.options!.filter((o) => nearSynonyms(q.answer!).has(o)),
+        q.options!.filter((o) => wrong.has(o)),
         q.answer,
       ).toEqual([]);
       expect(new Set(q.options).size).toBe(4);
