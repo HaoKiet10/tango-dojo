@@ -157,7 +157,7 @@ test("the Next button stays on screen when the explanation grows late, unless th
   await page.getByTestId("idk-button").click();
   await expectReachable(page, "next-button");
   await growAnswer(page);
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(400);   // let the growth settle; Next also ignores taps in the first 300 ms
   await expectReachable(page, "next-button");
 
   await page.getByTestId("next-button").click();
