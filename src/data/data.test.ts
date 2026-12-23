@@ -13,16 +13,16 @@ test("counts match the audited data", () => {
   expect(KANJI).toHaveLength(617);
   expect(KANJI.filter(k => k.level === 3)).toHaveLength(368);
   expect(KANJI.filter(k => k.level === 5)).toHaveLength(99);
-  expect(VOCAB).toHaveLength(905);
+  expect(VOCAB).toHaveLength(1073);
   expect(VOCAB.filter(v => v.level === 5).length).toBeGreaterThanOrEqual(250);
-  expect(Object.keys(KANJI_INFO)).toHaveLength(272);
+  expect(Object.keys(KANJI_INFO)).toHaveLength(325);
   expect(GRAMMAR).toHaveLength(156);
   expect(GRAMMAR.filter(g => g.level === 3)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 5)).toHaveLength(49);
   expect(GRAMMAR.filter(g => g.level === 4)).toHaveLength(58);
   expect(KANJI.filter(k => k.level === 4)).toHaveLength(150);
-  expect(VOCAB.filter(v => v.level === 4)).toHaveLength(395);
-  expect(ITEMS).toHaveLength(1522 + GRAMMAR.length);
+  expect(VOCAB.filter(v => v.level === 4)).toHaveLength(505);
+  expect(ITEMS).toHaveLength(1690 + GRAMMAR.length);
 });
 
 test("readings are hiragana only", () => {

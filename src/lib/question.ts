@@ -1,5 +1,6 @@
 import type { Deck, GrammarExample, Item } from "../data/types";
 import type { JlptKind } from "../data/jlpt/types";
+import { nearSynonyms } from "../data/synonyms";
 import { distractors, gapFor, pickWeighted, shuffle, type Rand } from "./picker";
 import { bag, CHOICE_KINDS, MATCH_PAIRS, MIXED_BAG } from "./tuning";
 import type { LevelFilter, Mode, Progress } from "./progress";
@@ -122,8 +123,10 @@ export function buildQuestion(mode: ConcreteMode, ctx: QuestionContext): Questio
       const withSentence = pool.filter(i => i.sentence);
       const it = one(withSentence.length ? withSentence : all.filter(i => i.sentence));
       const field = (i: Item) => i.word;
+      const near = nearSynonyms(it.word);
+      const fits = (i: Item) => i.pos === it.pos && !near.has(i.word);
       const options = shuffle([it.word, ...distractors(it, field, 3,
-        pool.filter(i => i.pos === it.pos), all.filter(i => i.pos === it.pos), rand)], rand);
+        pool.filter(fits), all.filter(fits), rand)], rand);
       return { mode, items: [it], options, answer: it.word };
     }
     case "match": {

@@ -1,5 +1,7 @@
 import { ITEMS } from "../data/items";
 import { JLPT_ITEMS } from "../data/jlpt";
+import { NEAR_SYNONYMS, nearSynonyms } from "../data/synonyms";
+import { VOCAB } from "../data/vocab";
 import { emptyProgress } from "./progress";
 import { poolFor } from "./picker";
 import { availableModes, barePattern, playableMode, buildQuestion, choiceField, fullSentence, isKanjiFirst, pickMode, defaultMode, jlptOnly } from "./question";
@@ -258,4 +260,25 @@ test("the default type is the first one a deck has at that level", () => {
   expect(defaultMode("kanji", "4")).toBe("choice");
   expect(defaultMode("vocab", "5")).toBe("choice");
   expect(defaultMode("reading", "5")).toBe("dokkai");
+});
+
+test("every near-synonym is a word in the deck, in one kind of word per group", () => {
+  const pos = new Map(VOCAB.map(v => [v.word, v.pos]));
+  for (const group of NEAR_SYNONYMS) {
+    expect(group.filter(w => !pos.has(w)), group.join()).toEqual([]);
+    expect(new Set(group.map(w => pos.get(w))).size, group.join()).toBe(1);
+  }
+});
+
+test("Điền chỗ trống never offers a near-synonym of the answer", () => {
+  for (const group of NEAR_SYNONYMS) {
+    const kind = VOCAB.find(v => v.word === group[0])!.pos;
+    const others = ITEMS.filter(i => i.deck === "vocab" && i.pos === kind && !nearSynonyms(group[0]).has(i.word)).slice(0, 4);
+    const pool = [...ITEMS.filter(i => i.deck === "vocab" && group.includes(i.word)), ...others];
+    for (let s = 0; s < 20; s++) {
+      const q = buildQuestion("fill", { pool, all: ITEMS, progress: emptyProgress(), recent: [], rand: seeded(s) });
+      expect(q.options!.filter(o => nearSynonyms(q.answer!).has(o)), q.answer).toEqual([]);
+      expect(new Set(q.options).size).toBe(4);
+    }
+  }
 });
