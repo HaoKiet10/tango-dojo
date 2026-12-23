@@ -1345,5 +1345,293 @@ export const KANJI_INFO: Record<string, KanjiInfo> = {
     "meaning": "rảnh rỗi",
     "on": "カ",
     "kun": "ひま"
+  },
+  "喫": {
+    "hanViet": "KHIẾT",
+    "meaning": "ăn uống, hút",
+    "on": "キツ",
+    "kun": ""
+  },
+  "鉛": {
+    "hanViet": "DUYÊN",
+    "meaning": "chì",
+    "on": "エン",
+    "kun": "なまり"
+  },
+  "筆": {
+    "hanViet": "BÚT",
+    "meaning": "bút lông",
+    "on": "ヒツ",
+    "kun": "ふで"
+  },
+  "豚": {
+    "hanViet": "ĐỒN",
+    "meaning": "con lợn",
+    "on": "トン",
+    "kun": "ぶた"
+  },
+  "瓶": {
+    "hanViet": "BÌNH",
+    "meaning": "cái chai, lọ",
+    "on": "ビン",
+    "kun": ""
+  },
+  "奥": {
+    "hanViet": "ÁO",
+    "meaning": "bên trong, sâu",
+    "on": "オウ",
+    "kun": "おく"
+  },
+  "廊": {
+    "hanViet": "LANG",
+    "meaning": "hành lang",
+    "on": "ロウ",
+    "kun": ""
+  },
+  "濯": {
+    "hanViet": "TRẠC",
+    "meaning": "giặt, rửa",
+    "on": "タク",
+    "kun": ""
+  },
+  "咲": {
+    "hanViet": "TIẾU",
+    "meaning": "hoa nở",
+    "on": "ショウ",
+    "kun": "さ(く)"
+  },
+  "舎": {
+    "hanViet": "XÁ",
+    "meaning": "nhà, quán xá",
+    "on": "シャ",
+    "kun": ""
+  },
+  "贈": {
+    "hanViet": "TẶNG",
+    "meaning": "tặng",
+    "on": "ゾウ",
+    "kun": "おく(る)"
+  },
+  "看": {
+    "hanViet": "KHÁN",
+    "meaning": "trông nom",
+    "on": "カン",
+    "kun": ""
+  },
+  "護": {
+    "hanViet": "HỘ",
+    "meaning": "bảo vệ, che chở",
+    "on": "ゴ",
+    "kun": ""
+  },
+  "雲": {
+    "hanViet": "VÂN",
+    "meaning": "mây",
+    "on": "ウン",
+    "kun": "くも"
+  },
+  "玄": {
+    "hanViet": "HUYỀN",
+    "meaning": "huyền bí, sâu xa",
+    "on": "ゲン",
+    "kun": ""
+  },
+  "砂": {
+    "hanViet": "SA",
+    "meaning": "cát",
+    "on": "サ",
+    "kun": "すな"
+  },
+  "卒": {
+    "hanViet": "TỐT",
+    "meaning": "kết thúc, tốt nghiệp",
+    "on": "ソツ",
+    "kun": ""
+  },
+  "棚": {
+    "hanViet": "BẰNG",
+    "meaning": "cái kệ",
+    "on": "ホウ",
+    "kun": "たな"
+  },
+  "血": {
+    "hanViet": "HUYẾT",
+    "meaning": "máu",
+    "on": "ケツ",
+    "kun": "ち"
+  },
+  "射": {
+    "hanViet": "XẠ",
+    "meaning": "bắn",
+    "on": "シャ",
+    "kun": "い(る)"
+  },
+  "袋": {
+    "hanViet": "ĐẠI",
+    "meaning": "cái túi",
+    "on": "タイ",
+    "kun": "ふくろ"
+  },
+  "展": {
+    "hanViet": "TRIỂN",
+    "meaning": "mở rộng, trưng bày",
+    "on": "テン",
+    "kun": ""
+  },
+  "覧": {
+    "hanViet": "LÃM",
+    "meaning": "xem",
+    "on": "ラン",
+    "kun": ""
+  },
+  "匂": {
+    "hanViet": "MÙI",
+    "meaning": "mùi (chữ do Nhật tạo)",
+    "on": "",
+    "kun": "にお(う)"
+  },
+  "喉": {
+    "hanViet": "HẦU",
+    "meaning": "cổ họng",
+    "on": "コウ",
+    "kun": "のど"
+  },
+  "林": {
+    "hanViet": "LÂM",
+    "meaning": "rừng thưa",
+    "on": "リン",
+    "kun": "はやし"
+  },
+  "森": {
+    "hanViet": "SÂM",
+    "meaning": "rừng rậm",
+    "on": "シン",
+    "kun": "もり"
+  },
+  "復": {
+    "hanViet": "PHỤC",
+    "meaning": "lặp lại, trở lại",
+    "on": "フク",
+    "kun": ""
+  },
+  "星": {
+    "hanViet": "TINH",
+    "meaning": "ngôi sao",
+    "on": "セイ",
+    "kun": "ほし"
+  },
+  "輪": {
+    "hanViet": "LUÂN",
+    "meaning": "bánh xe, vòng",
+    "on": "リン",
+    "kun": "わ"
+  },
+  "腕": {
+    "hanViet": "OẢN",
+    "meaning": "cánh tay",
+    "on": "ワン",
+    "kun": "うで"
+  },
+  "線": {
+    "hanViet": "TUYẾN",
+    "meaning": "đường kẻ, tuyến",
+    "on": "セン",
+    "kun": ""
+  },
+  "糸": {
+    "hanViet": "MỊCH",
+    "meaning": "sợi chỉ",
+    "on": "シ",
+    "kun": "いと"
+  },
+  "裏": {
+    "hanViet": "LÝ",
+    "meaning": "mặt sau",
+    "on": "リ",
+    "kun": "うら"
+  },
+  "祝": {
+    "hanViet": "CHÚC",
+    "meaning": "chúc mừng",
+    "on": "シュク",
+    "kun": "いわ(う)"
+  },
+  "祭": {
+    "hanViet": "TẾ",
+    "meaning": "lễ hội",
+    "on": "サイ",
+    "kun": "まつ(り)"
+  },
+  "踊": {
+    "hanViet": "DŨNG",
+    "meaning": "nhảy múa",
+    "on": "ヨウ",
+    "kun": "おど(る)"
+  },
+  "触": {
+    "hanViet": "XÚC",
+    "meaning": "chạm, sờ",
+    "on": "ショク",
+    "kun": "さわ(る)"
+  },
+  "捨": {
+    "hanViet": "XẢ",
+    "meaning": "vứt bỏ",
+    "on": "シャ",
+    "kun": "す(てる)"
+  },
+  "滑": {
+    "hanViet": "HOẠT",
+    "meaning": "trơn, trượt",
+    "on": "カツ",
+    "kun": "すべ(る)"
+  },
+  "釣": {
+    "hanViet": "ĐIẾU",
+    "meaning": "câu cá",
+    "on": "チョウ",
+    "kun": "つ(る)"
+  },
+  "替": {
+    "hanViet": "THẾ",
+    "meaning": "thay thế",
+    "on": "タイ",
+    "kun": "か(える)"
+  },
+  "塗": {
+    "hanViet": "ĐỒ",
+    "meaning": "bôi, sơn",
+    "on": "ト",
+    "kun": "ぬ(る)"
+  },
+  "換": {
+    "hanViet": "HOÁN",
+    "meaning": "đổi, tráo",
+    "on": "カン",
+    "kun": "か(える)"
+  },
+  "薄": {
+    "hanViet": "BẠC",
+    "meaning": "mỏng, nhạt",
+    "on": "ハク",
+    "kun": "うす(い)"
+  },
+  "厚": {
+    "hanViet": "HẬU",
+    "meaning": "dày",
+    "on": "コウ",
+    "kun": "あつ(い)"
+  },
+  "丸": {
+    "hanViet": "HOÀN",
+    "meaning": "tròn",
+    "on": "ガン",
+    "kun": "まる(い)"
+  },
+  "角": {
+    "hanViet": "GIÁC",
+    "meaning": "góc, sừng",
+    "on": "カク",
+    "kun": "かど"
   }
 };
