@@ -218,8 +218,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "昨日、変な＿＿を見た。",
-      "vi": "Tối qua tôi đã mơ một giấc mơ kỳ lạ."
+      "ja": "昨日の夜、怖い＿＿を見て、途中で目が覚めてしまいました。",
+      "vi": "Đêm qua tôi mơ thấy ác mộng nên tỉnh giấc giữa chừng."
     }
   },
   {
@@ -614,8 +614,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 3,
     "sentence": {
-      "ja": "あの二人はどういう＿＿ですか。",
-      "vi": "Hai người đó có quan hệ thế nào?"
+      "ja": "この事故は雪とは＿＿がなく、運転手のスピードの出しすぎが原因だった。",
+      "vi": "Vụ tai nạn này không liên quan đến tuyết mà là do tài xế chạy quá tốc độ."
     }
   },
   {
@@ -812,8 +812,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 3,
     "sentence": {
-      "ja": "若い人も＿＿に関心を持つべきだ。",
-      "vi": "Người trẻ cũng nên quan tâm đến chính trị."
+      "ja": "将来は＿＿家になって国会で働きたいので、大学で法律を勉強している。",
+      "vi": "Sau này tôi muốn làm chính trị gia, làm việc ở Quốc hội nên đang học luật ở đại học."
     }
   },
   {
@@ -1373,8 +1373,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "大学で日本の＿＿を勉強しています。",
-      "vi": "Tôi đang học lịch sử Nhật Bản ở đại học."
+      "ja": "このお寺は千年以上の＿＿がある、とても古い建物です。",
+      "vi": "Ngôi chùa này là một công trình rất cổ, có lịch sử hơn một nghìn năm."
     }
   },
   {
@@ -1406,8 +1406,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "＿＿は今年八十歳になります。",
-      "vi": "Ông tôi năm nay tròn tám mươi tuổi."
+      "ja": "父の父、つまり私の＿＿は、今年八十歳になります。",
+      "vi": "Bố của bố, tức là ông tôi, năm nay tròn tám mươi tuổi."
     }
   },
   {
@@ -1417,8 +1417,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "＿＿は毎朝公園を散歩します。",
-      "vi": "Bà tôi đi dạo trong công viên mỗi sáng."
+      "ja": "母の母、つまり私の＿＿は、毎朝公園を散歩します。",
+      "vi": "Mẹ của mẹ, tức là bà tôi, sáng nào cũng đi dạo trong công viên."
     }
   },
   {
@@ -1439,8 +1439,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "＿＿は絵を描くのが上手です。",
-      "vi": "Con gái tôi vẽ tranh giỏi."
+      "ja": "私には子供が二人います。息子は高校生で、＿＿は小学生です。",
+      "vi": "Tôi có hai con. Con trai học cấp ba, còn con gái học tiểu học."
     }
   },
   {
@@ -1505,8 +1505,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "夏は＿＿が多くて困る。",
-      "vi": "Mùa hè nhiều côn trùng thật phiền."
+      "ja": "庭で見つけた＿＿は、足が六本あって、羽もありました。",
+      "vi": "Con bọ tôi thấy ngoài vườn có sáu chân và có cả cánh."
     }
   },
   {
@@ -1538,8 +1538,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "日本の＿＿は世界で有名です。",
-      "vi": "Công nghệ của Nhật nổi tiếng thế giới."
+      "ja": "科学＿＿が進んで、人は月まで行けるようになりました。",
+      "vi": "Khoa học kỹ thuật phát triển nên con người đã lên được tới mặt trăng."
     }
   },
   {
@@ -1604,8 +1604,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "東京は＿＿がとても多い。",
-      "vi": "Tokyo có dân số rất đông."
+      "ja": "世界の＿＿は、今、八十億人以上です。",
+      "vi": "Dân số thế giới hiện nay là hơn tám tỷ người."
     }
   },
   {
@@ -2737,8 +2737,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 3,
     "sentence": {
-      "ja": "時間を守るのは＿＿だ。",
-      "vi": "Đúng giờ là lẽ thường."
+      "ja": "夜中の二時に人の家へ電話をかけるなんて、＿＿外れだ。",
+      "vi": "Hai giờ sáng mà gọi điện đến nhà người ta thì đúng là không biết lẽ thường."
     }
   },
   {
@@ -2891,8 +2891,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 3,
     "sentence": {
-      "ja": "どんな＿＿がありますか。",
-      "vi": "Anh có triệu chứng gì?"
+      "ja": "熱やせきなどの＿＿が三日以上続いたら、病院へ行ったほうがいい。",
+      "vi": "Nếu các triệu chứng như sốt, ho kéo dài trên ba ngày thì nên đi bệnh viện."
     }
   },
   {
@@ -7896,8 +7896,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "＿＿は難しかったですが、だんだん分かるようになりました。",
-      "vi": "Lúc đầu thì khó, nhưng dần dần tôi đã hiểu."
+      "ja": "この映画は＿＿から最後まで面白くて、一度も眠くなりませんでした。",
+      "vi": "Phim này hay từ đầu đến cuối, tôi không buồn ngủ lúc nào cả."
     }
   },
   {
