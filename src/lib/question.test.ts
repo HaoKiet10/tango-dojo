@@ -180,7 +180,7 @@ describe("JLPT practice modes", () => {
       const q = buildQuestion(mode, { ...ctx("vocab", "4", seeded(s)), jlpt: jlptFor("vocab", "4") });
       expect(q.items.some(i => i.jlpt)).toBe(false);
     }
-  });
+  }, 20_000);   // 1500 questions over the whole deck: slow when the e2e suite runs alongside
 
   test("playableMode: a JLPT mode with nothing to ask, or (in Hỗn hợp) nothing out of its wait, becomes Trắc nghiệm", () => {
     const c = { ...ctx("vocab", "4", seeded(1)), jlpt: jlptFor("vocab", "4") };

@@ -6,7 +6,7 @@ import { seeded } from "../test/seeded";
 test("poolFor filters deck and level", () => {
   expect(poolFor(ITEMS, "kanji", "4")).toHaveLength(150);
   expect(poolFor(ITEMS, "kanji", "3")).toHaveLength(368);
-  expect(poolFor(ITEMS, "vocab", "both")).toHaveLength(1073);
+  expect(poolFor(ITEMS, "vocab", "both")).toHaveLength(1287);
 });
 
 test("weight: unseen 2, missed capped at 3, learned 0.4, just shown 0", () => {
