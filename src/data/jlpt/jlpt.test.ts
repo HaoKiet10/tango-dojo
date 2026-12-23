@@ -35,8 +35,8 @@ test("levels: 表記 and ★ at N5/N4/N3", () => {
 
 test("question counts per kind and level", () => {
   const count = (qs: typeof HYOUKI, level: number) => qs.filter(q => q.level === level).length;
-  expect([count(HYOUKI, 5), count(HYOUKI, 4), count(HYOUKI, 3)]).toEqual([24, 24, 24]);
-  expect([count(STAR, 5), count(STAR, 4), count(STAR, 3)]).toEqual([8, 16, 16]);
+  expect([count(HYOUKI, 5), count(HYOUKI, 4), count(HYOUKI, 3)]).toEqual([40, 40, 40]);
+  expect([count(STAR, 5), count(STAR, 4), count(STAR, 3)]).toEqual([20, 30, 30]);
 });
 
 test("言い換え (N5/N4/N3) and 用法 (N4/N3, not part of N5) are vocab items with their own prefixes", () => {
@@ -51,13 +51,13 @@ test("言い換え (N5/N4/N3) and 用法 (N4/N3, not part of N5) are vocab items
 
 test("言い換え and 用法 counts per level", () => {
   const count = (qs: typeof IIKAE, level: number) => qs.filter(q => q.level === level).length;
-  expect([count(IIKAE, 5), count(IIKAE, 4), count(IIKAE, 3)]).toEqual([24, 24, 24]);
-  expect([count(YOUHOU, 4), count(YOUHOU, 3)]).toEqual([16, 16]);
+  expect([count(IIKAE, 5), count(IIKAE, 4), count(IIKAE, 3)]).toEqual([40, 40, 40]);
+  expect([count(YOUHOU, 4), count(YOUHOU, 3)]).toEqual([30, 30]);
 });
 
-test("passages: 文章の文法 4 at N5 and 6 at N4/N3, Đọc hiểu with the planned mix", () => {
+test("passages: 文章の文法 6 at N5 and 9 at N4/N3, Đọc hiểu with the planned mix", () => {
   const n = (ps: JlptPassage[], level: number, kind?: string) => ps.filter(p => p.level === level && (!kind || p.kind === kind)).length;
-  expect([n(BUNSHOU, 5), n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([4, 6, 6]);
+  expect([n(BUNSHOU, 5), n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([6, 9, 9]);
   for (const p of BUNSHOU) expect(p.questions.length).toBeGreaterThanOrEqual(4);
   expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([8, 6, 6]);
   expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([6, 6, 4, 4]);
