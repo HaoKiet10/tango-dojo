@@ -59,9 +59,9 @@ test("passages: 文章の文法 6 at N5 and 9 at N4/N3, Đọc hiểu with the p
   const n = (ps: JlptPassage[], level: number, kind?: string) => ps.filter(p => p.level === level && (!kind || p.kind === kind)).length;
   expect([n(BUNSHOU, 5), n(BUNSHOU, 4), n(BUNSHOU, 3)]).toEqual([6, 9, 9]);
   for (const p of BUNSHOU) expect(p.questions.length).toBeGreaterThanOrEqual(4);
-  expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([8, 6, 6]);
-  expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([6, 6, 4, 4]);
-  expect([n(DOKKAI, 5, "short"), n(DOKKAI, 5, "medium"), n(DOKKAI, 5, "info")]).toEqual([4, 2, 2]);
+  expect([n(DOKKAI, 4, "short"), n(DOKKAI, 4, "medium"), n(DOKKAI, 4, "info")]).toEqual([11, 9, 8]);
+  expect([n(DOKKAI, 3, "short"), n(DOKKAI, 3, "medium"), n(DOKKAI, 3, "long"), n(DOKKAI, 3, "info")]).toEqual([10, 9, 6, 6]);
+  expect([n(DOKKAI, 5, "short"), n(DOKKAI, 5, "medium"), n(DOKKAI, 5, "info")]).toEqual([8, 5, 5]);
   const per = { short: 1, medium: 3, long: 4, info: 2 } as const;
   const perN5 = { short: 1, medium: 2, info: 1 } as const;   // N5 passages are shorter, with fewer questions
   for (const p of DOKKAI) expect(p.questions.length).toBe((p.level === 5 ? perN5 : per)[p.kind as keyof typeof perN5]);
