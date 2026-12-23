@@ -4,11 +4,11 @@ Every number below lives in [`src/lib/tuning.ts`](../src/lib/tuning.ts). To chan
 
 1. Edit a number in `tuning.ts`.
 2. Run `npm run sim` to see what it does (table below).
-3. Run `npm run check`, then push to main. The site updates in about 3 minutes.
+3. Run `npm run check`, then push to main. GitHub reruns every check, so the site updates in 5 to 8 minutes.
 
 ## The four steps
 
-**1. The pool.** Your settings choose the words: deck + level. Vocab N4 is 172 words, grammar N5 is 49 patterns.
+**1. The pool.** Your settings choose the words: deck + level. Vocab N4 is 505 words, grammar N5 is 49 patterns.
 
 **2. The question type.** A fixed mode always uses that type. **Hỗn hợp** draws one from `MIXED_BAG`:
 
@@ -19,7 +19,7 @@ Every number below lives in [`src/lib/tuning.ts`](../src/lib/tuning.ts). To chan
 | Grammar  | grammar ×2, order ×1, choice ×1, star (★) ×1, bunshou (文章の文法) ×1                                    |
 | Đọc hiểu | dokkai (読解) ×1                                                                                         |
 
-表記, 言い換え, 用法, ★, 文章の文法 and reading questions come from their own list (a passage asks one of its questions at random each time). The Đọc hiểu deck's passages are its whole pool, so with 10 passages a level its gap is a third of that: 3 questions (6 at Tất cả). (`src/data/jlpt/`), never mixed into the other modes. They wait out the same 12-question gap; in Hỗn hợp, if every one of them is still waiting, a Trắc nghiệm question is asked instead.
+表記, 言い換え, 用法, ★, 文章の文法 and reading questions come from their own list (`src/data/jlpt/`), never mixed into the other modes. A passage asks one of its questions at random each time. The Đọc hiểu deck's passages are its whole pool, so at N5, with 18 passages, its gap is a third of that: 6 questions. They wait out the same 12-question gap; in Hỗn hợp, if every one of them is still waiting, a Trắc nghiệm question is asked instead.
 
 A Trắc nghiệm question then draws what it asks for from `CHOICE_KINDS`: meaning, Hán Việt, "which word" or reading.
 
@@ -39,7 +39,7 @@ Không biết counts as a miss, the same as any wrong answer. Nothing is schedul
 
 The last 12 questions are saved, so a refresh doesn't let a word straight back. Changing deck or level starts a fresh memory.
 
-Wrong options in multiple choice are plain random picks. They don't use tickets and don't count as asked.
+Wrong options are plain random picks. They don't use tickets and don't count as asked. Điền chỗ trống has one more rule: a word that would also be right in the blank (`src/data/synonyms.ts`) is never offered as a wrong option.
 
 ## `npm run sim`
 
@@ -47,10 +47,10 @@ The simulation plays 3000 questions per set. One word is missed every time it co
 
 | Set        | Words | Mode     | Fewest questions between repeats | Missed word every | Known word every |
 | ---------- | ----- | -------- | -------------------------------- | ----------------- | ---------------- |
-| Vocab N4   | 172   | one type | 12                               | ~35               | ~176             |
-| Vocab N4   | 172   | Hỗn hợp  | 12                               | ~28               | ~126             |
-| Kanji N5   | 99    | Hỗn hợp  | 12                               | ~20               | ~69              |
-| Grammar N5 | 49    | one type | 12                               | ~19               | ~51              |
+| Vocab N4   | 505   | one type | 12                               | ~97               | ~509             |
+| Vocab N4   | 505   | Hỗn hợp  | 12                               | ~107              | ~482             |
+| Kanji N5   | 99    | Hỗn hợp  | 12                               | ~22               | ~69              |
+| Grammar N5 | 49    | one type | 12                               | ~17               | ~51              |
 
 **What to turn:**
 

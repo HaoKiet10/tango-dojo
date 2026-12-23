@@ -25,6 +25,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run format:check
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e # builds the site and serves it via playwright.config webServer
