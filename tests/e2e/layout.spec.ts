@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { answerAny, expectNoHorizontalOverflow, expectReachable, expectTapTargets, gotoPractice } from "./helpers";
 
 const MODES = {
@@ -148,6 +148,30 @@ for (const route of ["grammar", "progress", "kana", "learn", "settings"]) {
     expect(errors).toEqual([]);
   });
 }
+
+/** The explanation getting taller after the scroll, as when its Japanese font arrives late. */
+const growAnswer = (page: Page) => page.getByTestId("verdict").evaluate(el => { el.style.paddingBottom = "300px"; });
+
+test("the Next button stays on screen when the explanation grows late, unless the learner has scrolled", async ({ page }) => {
+  await gotoPractice(page, { deck: "vocab", mode: "type", level: "both" });
+  await page.getByTestId("idk-button").click();
+  await expectReachable(page, "next-button");
+  await growAnswer(page);
+  await page.waitForTimeout(100);
+  await expectReachable(page, "next-button");
+
+  await page.getByTestId("next-button").click();
+  await page.getByTestId("idk-button").click();
+  await expectReachable(page, "next-button");
+  await page.mouse.move(200, 300);
+  await page.mouse.wheel(0, -2000);
+  const top = () => page.evaluate(() => Math.round(document.querySelector("h1")!.getBoundingClientRect().top));
+  await page.waitForTimeout(500);
+  const before = await top();
+  await growAnswer(page);
+  await page.waitForTimeout(600);
+  expect(await top()).toBe(before);
+});
 
 for (const [deck, mode] of [["vocab", "type"], ["grammar", "order"]] as const) {
   test(`Không biết on ${deck} · ${mode} shows the answer and waits for Next`, async ({ page }) => {

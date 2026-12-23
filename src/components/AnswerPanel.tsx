@@ -12,9 +12,18 @@ export function AnswerPanel({ correct, onNext, children }: { correct: boolean; o
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = Date.now();
-    const frame = requestAnimationFrame(() => ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" }));
+    const show = () => ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    const frame = requestAnimationFrame(show);
     button.current?.focus({ preventScroll: true });
-    return () => cancelAnimationFrame(frame);
+    // The page can still grow after that scroll (a Japanese font arriving late) and push Next off the screen:
+    // follow it until the learner scrolls or presses something themself.
+    const page = ref.current?.parentElement;
+    const grown = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(show);
+    if (page) grown?.observe(page);
+    const stop = () => grown?.disconnect();
+    const own = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    for (const e of own) window.addEventListener(e, stop, { passive: true });
+    return () => { cancelAnimationFrame(frame); stop(); for (const e of own) window.removeEventListener(e, stop); };
   }, []);
   // A second tap or Enter right after answering must not skip the explanation unseen.
   const next = () => { if (Date.now() - shownAt.current >= 300) onNext(); };
