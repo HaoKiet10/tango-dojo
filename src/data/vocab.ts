@@ -218,8 +218,8 @@ export const VOCAB: Vocab[] = [
     "pos": "n",
     "level": 4,
     "sentence": {
-      "ja": "昨日の夜、怖い＿＿を見て、途中で目が覚めてしまいました。",
-      "vi": "Đêm qua tôi mơ thấy ác mộng nên tỉnh giấc giữa chừng."
+      "ja": "昨日の夜、寝ているときに怖い＿＿を見て、途中で目が覚めてしまいました。",
+      "vi": "Đêm qua đang ngủ thì tôi mơ thấy ác mộng nên tỉnh giấc giữa chừng."
     }
   },
   {
